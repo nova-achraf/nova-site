@@ -205,6 +205,8 @@
       <div>TAQSS<small>طقس العالم · دقة عالية</small></div>
     </div>
     <div class="spacer"></div>
+    <a class="icon-btn" id="dlBtn" href="taqss-offline.html" download="taqss.html"
+       title="نزّل نسخة تخدم على أي جهاز">⬇</a>
     <button class="icon-btn" id="installBtn" title="ثبّت التطبيق" style="display:none">⤓</button>
     <button class="icon-btn" id="unitBtn" title="بدّل الوحدة">°C</button>
     <button class="icon-btn" id="worldBtn" title="كل دول العالم">🌍</button>
@@ -541,6 +543,8 @@ async function loadByCoords(lat, lon){
 /* ================= world data ================= */
 async function loadWorld(){
   if(state.world) return state.world;
+  // offline single-file build: countries/cities are embedded
+  if(window.__TAQSS_DATA__){ state.world = window.__TAQSS_DATA__; return state.world; }
   try{
     const cached = JSON.parse(localStorage.getItem("azw_world") || "null");
     if(cached) state.world = cached;
