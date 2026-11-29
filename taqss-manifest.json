@@ -1,9 +1,9 @@
 {
-  "name": "ATMOS — طقس العالم بدقة",
-  "short_name": "ATMOS",
+  "name": "TAQSS — طقس العالم بدقة",
+  "short_name": "TAQSS",
   "description": "طقس عالمي دقيق: كل دول العالم ومدنها، الجهات الأربع، 7 أيام، ومقارنة 3 موديلات مناخية.",
-  "id": "/nova-site/atmos.html",
-  "start_url": "atmos.html?source=pwa",
+  "id": "/nova-site/taqss.html",
+  "start_url": "taqss.html?source=pwa",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "fullscreen"],

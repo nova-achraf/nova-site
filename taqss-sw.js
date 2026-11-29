@@ -1,6 +1,6 @@
-/* ATMOS — shell cache only. Weather/geo APIs always go to the network. */
-const CACHE = "atmos-v1";
-const SHELL = ["./atmos.html", "./atmos-manifest.json", "./atmos-cities.json",
+/* TAQSS — shell cache only. Weather/geo APIs always go to the network. */
+const CACHE = "taqss-v1";
+const SHELL = ["./taqss.html", "./taqss-manifest.json", "./taqss-cities.json",
                "./azami-icon-192.png", "./azami-icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -10,7 +10,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE && (k.startsWith("atmos-") || k.startsWith("azami-weather"))).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && (k.startsWith("taqss-") || k.startsWith("azami-weather"))).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -27,7 +27,7 @@ self.addEventListener("fetch", e => {
         const copy = r.clone();
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
         return r;
-      }).catch(() => caches.match(req).then(m => m || caches.match("./atmos.html")))
+      }).catch(() => caches.match(req).then(m => m || caches.match("./taqss.html")))
     );
     return;
   }
