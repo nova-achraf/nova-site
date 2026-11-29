@@ -1,0 +1,20 @@
+{
+  "name": "طقس العالم — AZAMI Weather",
+  "short_name": "طقس AZAMI",
+  "description": "طقس عالمي دقيق: أي مدينة، 7 أيام، ومقارنة 3 موديلات مناخية.",
+  "id": "/nova-site/weather.html",
+  "start_url": "weather.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1020",
+  "theme_color": "#0B1020",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["weather", "utilities"],
+  "icons": [
+    { "src": "azami-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "azami-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "azami-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
