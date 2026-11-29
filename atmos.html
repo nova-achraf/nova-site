@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATMOS — طقس العالم بدقة</title>
+<meta name="description" content="ATMOS: تطبيق طقس عالمي دقيق — كل دول العالم ومدنها، الجهات الأربع، 7 أيام، ومقارنة 3 موديلات. بلا مفتاح وبلا تسجيل، قابل للتثبيت والمشاركة.">
+<link rel="canonical" href="https://nova-achraf.github.io/nova-site/atmos.html">
+<meta name="theme-color" content="#0B1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ATMOS">
+<meta property="og:title" content="ATMOS — طقس العالم بدقة">
+<meta property="og:description" content="كل دول العالم ومدنها، توقعات دقيقة ومقارنة موديلات.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nova-achraf.github.io/nova-site/azami-icon-512.png">
+<link rel="manifest" href="atmos-manifest.json">
+<link rel="icon" href="azami-icon-192.png">
+<link rel="apple-touch-icon" href="azami-icon-180.png">
+<style>
+  :root{
+    --sky1:#0B1020; --sky2:#16224a; --sky3:#2a3b6b;
+    --ink:#F3F6FF; --ink-dim:#A9B4D0; --line:rgba(255,255,255,.10);
+    --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.09);
+    --accent:#7FB2FF; --warm:#FFB35C; --cool:#6FE3D0; --rain:#8AB4FF;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic","Tahoma",sans-serif;
+    color:var(--ink);min-height:100vh;overflow-x:hidden;
+    background:
+      radial-gradient(1100px 700px at 82% -10%, rgba(127,178,255,.30), transparent 60%),
+      radial-gradient(900px 600px at 8% 8%, rgba(111,227,208,.16), transparent 62%),
+      linear-gradient(175deg,var(--sky1),var(--sky2) 55%,var(--sky3));
+    background-attachment:fixed;transition:background 1.1s ease;
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(circle at 70% 12%, rgba(255,255,255,.10), transparent 45%)}
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:16px 14px 46px}
+
+  header{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:2px;font-size:16px}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent);
+    animation:pulse 3s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.45;transform:scale(.85)}}
+  .brand small{display:block;font-weight:400;font-size:9.5px;color:var(--ink-dim);letter-spacing:1.4px}
+  .spacer{flex:1}
+  .icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    height:37px;min-width:37px;padding:0 10px;border-radius:13px;
+    background:var(--glass);border:1px solid var(--line);color:var(--ink);
+    font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.18s;text-decoration:none}
+  .icon-btn:active{transform:scale(.94)}
+  .icon-btn:hover{background:var(--glass2)}
+  .icon-btn.primary{background:linear-gradient(135deg,rgba(127,178,255,.34),rgba(111,227,208,.22));
+    border-color:rgba(127,178,255,.45)}
+
+  .search{position:relative;margin-bottom:14px}
+  .search input{width:100%;height:50px;border-radius:16px;padding:0 46px 0 14px;
+    background:var(--glass);border:1px solid var(--line);color:var(--ink);
+    font:inherit;font-size:15px;outline:none;transition:.2s}
+  .search input::placeholder{color:var(--ink-dim)}
+  .search input:focus{border-color:rgba(127,178,255,.65);background:rgba(255,255,255,.09);
+    box-shadow:0 0 0 3px rgba(127,178,255,.12)}
+  .search .pin{position:absolute;inset-inline-end:6px;top:7px}
+  .sugg{position:absolute;z-index:40;top:57px;inset-inline:0;
+    background:rgba(18,24,46,.98);backdrop-filter:blur(18px);
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.55);display:none;max-height:320px;overflow-y:auto}
+  .sugg.on{display:block}
+  .sugg button{display:flex;width:100%;gap:10px;align-items:center;text-align:start;
+    padding:11px 13px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.05);
+    color:var(--ink);font:inherit;cursor:pointer}
+  .sugg button:last-child{border-bottom:0}
+  .sugg button:hover,.sugg button:focus{background:rgba(127,178,255,.15);outline:none}
+  .sugg .flag{font-size:17px;min-width:22px}
+  .sugg .nm{font-size:14.5px;font-weight:600}
+  .sugg .rg{font-size:11.5px;color:var(--ink-dim);margin-top:2px}
+  .sugg .empty{padding:14px;font-size:13px;color:var(--ink-dim);text-align:center}
+
+  .hero{position:relative;overflow:hidden;border-radius:26px;padding:20px 18px 16px;
+    background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.045));
+    border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.34)}
+  .hero .glow{position:absolute;width:300px;height:300px;border-radius:50%;filter:blur(64px);
+    background:rgba(127,178,255,.42);top:-130px;inset-inline-end:-80px;pointer-events:none;
+    animation:float 9s ease-in-out infinite}
+  @keyframes float{50%{transform:translate(-18px,16px) scale(1.08)}}
+  .loc{display:flex;align-items:center;gap:7px;font-size:14.5px;color:#DCE6FF;font-weight:600;position:relative}
+  .loc .sub{color:var(--ink-dim);font-weight:400;font-size:12px}
+  .main{display:flex;align-items:center;gap:14px;margin-top:8px;position:relative}
+  .temp{font-size:72px;font-weight:200;line-height:1;letter-spacing:-3px;font-variant-numeric:tabular-nums}
+  .temp sup{font-size:24px;font-weight:400;letter-spacing:0;vertical-align:super;margin-inline-start:2px}
+  .cond{display:flex;flex-direction:column;gap:3px}
+  .cond .big{font-size:42px;line-height:1}
+  .cond .txt{font-size:15px;font-weight:600;color:#E7EEFF}
+  .feels{font-size:12.5px;color:var(--ink-dim)}
+  .hi-lo{display:flex;gap:12px;margin-top:10px;font-size:13px;color:#CFDBF7;flex-wrap:wrap;position:relative}
+  .hi-lo b{color:#fff;font-weight:700}
+  .updated{margin-top:11px;font-size:11.5px;color:var(--ink-dim);display:flex;align-items:center;gap:6px;flex-wrap:wrap;position:relative}
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+    background:rgba(111,227,208,.14);border:1px solid rgba(111,227,208,.32);color:#9FF3E4;font-size:10.5px;font-weight:600}
+  .badge.warn{background:rgba(255,179,92,.14);border-color:rgba(255,179,92,.34);color:#FFD3A0}
+  .hero-actions{display:flex;gap:7px;margin-top:12px;position:relative;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:11px;
+    background:rgba(255,255,255,.10);border:1px solid var(--line);color:#EAF1FF;
+    font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:.16s}
+  .pill:hover{background:rgba(255,255,255,.18)}
+  .pill:active{transform:scale(.95)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+  @media(max-width:420px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .m{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:11px 11px 9px}
+  .m .k{font-size:11px;color:var(--ink-dim);display:flex;align-items:center;gap:5px}
+  .m .v{font-size:18.5px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+  .m .v small{font-size:11px;font-weight:400;color:var(--ink-dim);margin-inline-start:2px}
+  .m .bar{height:3px;border-radius:3px;background:rgba(255,255,255,.11);margin-top:7px;overflow:hidden}
+  .m .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cool),var(--accent))}
+
+  .card{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:14px 13px;margin-top:12px}
+  .ch{display:flex;align-items:baseline;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+  .ch h2{margin:0;font-size:14px;font-weight:700;letter-spacing:.2px}
+  .ch span{font-size:11.5px;color:var(--ink-dim)}
+  .ch .spacer{flex:1}
+
+  .hours{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;scroll-snap-type:x mandatory}
+  .hours::-webkit-scrollbar{display:none}
+  .h{flex:0 0 61px;scroll-snap-align:start;text-align:center;border-radius:14px;padding:9px 4px;
+     background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06)}
+  .h.now{background:rgba(127,178,255,.20);border-color:rgba(127,178,255,.45)}
+  .h .t{font-size:11px;color:var(--ink-dim)}
+  .h .i{font-size:19px;margin:5px 0 3px}
+  .h .d{font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums}
+  .h .p{font-size:10.5px;color:var(--rain);height:13px}
+
+  .day{display:grid;grid-template-columns:62px 28px 1fr 88px;align-items:center;gap:8px;padding:9px 0;
+       border-bottom:1px solid rgba(255,255,255,.055)}
+  .day:last-child{border-bottom:0}
+  .day .n{font-size:13px;font-weight:600}
+  .day .n small{display:block;font-size:10px;color:var(--ink-dim);font-weight:400}
+  .day .ic{font-size:19px;text-align:center}
+  .track{position:relative;height:6px;border-radius:4px;background:rgba(255,255,255,.10);overflow:hidden}
+  .track i{position:absolute;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,var(--cool),var(--warm))}
+  .day .vv{font-size:12px;color:#D8E3FF;text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .day .vv b{color:#fff}
+
+  .models{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .mo{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+  .mo .nm{font-size:10.5px;color:var(--ink-dim);letter-spacing:.4px}
+  .mo .t{font-size:18.5px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+  .agree{margin-top:10px;font-size:12px;color:var(--ink-dim);line-height:1.65}
+  .agree b{color:#fff}
+
+  .foot{margin-top:16px;text-align:center;font-size:11px;color:var(--ink-dim);line-height:1.8}
+  .foot a{color:var(--accent);text-decoration:none}
+  .skeleton{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border-radius:8px;color:transparent!important}
+  .skeleton::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);animation:sh 1.25s infinite}
+  @keyframes sh{100%{transform:translateX(-100%)}}
+  .toast{position:fixed;inset-inline:14px;bottom:20px;z-index:120;max-width:520px;margin:0 auto;
+    padding:12px 15px;border-radius:14px;background:rgba(24,30,52,.97);border:1px solid var(--line);
+    color:#E9F0FF;font-size:13px;box-shadow:0 18px 40px rgba(0,0,0,.55);
+    transform:translateY(160%);transition:transform .32s cubic-bezier(.22,1,.36,1)}
+  .toast.on{transform:translateY(0)}
+
+  .sheet{position:fixed;inset:0;z-index:100;background:rgba(7,10,20,.9);backdrop-filter:blur(16px);
+    display:flex;flex-direction:column;transform:translateY(101%);transition:transform .34s cubic-bezier(.22,1,.36,1)}
+  .sheet.on{transform:translateY(0)}
+  .sheet-head{padding:14px 14px 8px;display:flex;align-items:center;gap:9px;max-width:760px;margin:0 auto;width:100%}
+  .sheet-head h2{margin:0;font-size:15px;font-weight:700}
+  .sheet-head .cnt{font-size:11px;color:var(--ink-dim);font-weight:400}
+  .sheet-body{flex:1;overflow-y:auto;padding:0 14px 40px;max-width:760px;margin:0 auto;width:100%;
+    -webkit-overflow-scrolling:touch}
+  .wsearch{position:relative;margin:6px 0 10px}
+  .wsearch input{width:100%;height:44px;border-radius:14px;padding:0 13px;background:var(--glass);
+    border:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;outline:none}
+  .wsearch input:focus{border-color:rgba(127,178,255,.6)}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;height:31px;padding:0 12px;border-radius:999px;background:var(--glass);
+    border:1px solid var(--line);color:#DCE6FF;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:.16s}
+  .chip.on{background:rgba(127,178,255,.28);border-color:rgba(127,178,255,.6);color:#fff}
+  .sec-title{font-size:11.5px;color:var(--ink-dim);margin:14px 2px 7px;letter-spacing:.4px}
+  .crow{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;margin-bottom:6px;
+    background:var(--glass);border:1px solid var(--line);border-radius:14px;color:var(--ink);
+    font:inherit;text-align:start;cursor:pointer;transition:.16s}
+  .crow:hover{background:var(--glass2);transform:translateX(-2px)}
+  .crow .f{font-size:20px}
+  .crow .t{flex:1;font-size:14px;font-weight:600}
+  .crow .t small{display:block;font-size:11px;color:var(--ink-dim);font-weight:400;margin-top:2px}
+  .crow .arrow{color:var(--ink-dim);font-size:15px}
+  .dir-badge{font-size:10px;padding:3px 7px;border-radius:8px;background:rgba(255,255,255,.09);
+    border:1px solid var(--line);color:#CBD8F6;white-space:nowrap}
+  .back-row{display:flex;align-items:center;gap:8px;margin:4px 0 10px}
+  .empty-note{padding:24px 10px;text-align:center;font-size:13px;color:var(--ink-dim)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <div>ATMOS<small>طقس العالم · دقة عالية</small></div>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="installBtn" title="ثبّت التطبيق" style="display:none">⤓</button>
+    <button class="icon-btn" id="unitBtn" title="بدّل الوحدة">°C</button>
+    <button class="icon-btn" id="worldBtn" title="كل دول العالم">🌍</button>
+    <button class="icon-btn" id="refBtn" title="تحديث">↻</button>
+  </header>
+
+  <div class="search">
+    <input id="q" type="search" placeholder="قلّب على مدينة ولا دولة…" autocomplete="off" enterkeyhint="search" aria-label="بحث">
+    <button class="icon-btn pin" id="goBtn" title="بحث">↵</button>
+    <div class="sugg" id="sugg" role="listbox"></div>
+  </div>
+
+  <section class="hero" id="hero">
+    <div class="glow"></div>
+    <div class="loc"><span>📍</span><span id="cityName" class="skeleton">جار التحميل…</span><span class="sub" id="cityMeta"></span></div>
+    <div class="main">
+      <div class="temp" id="temp">--<sup>°</sup></div>
+      <div class="cond">
+        <div class="big" id="condIcon">🌤️</div>
+        <div class="txt" id="condTxt">—</div>
+        <div class="feels" id="feels">—</div>
+      </div>
+    </div>
+    <div class="hi-lo" id="hiLo"></div>
+    <div class="updated" id="updated"></div>
+    <div class="hero-actions">
+      <button class="pill" id="geoBtn">📍 موقعي</button>
+      <button class="pill" id="shareBtn">📤 شارك</button>
+      <button class="pill" id="worldBtn2">🌍 دول العالم</button>
+    </div>
+  </section>
+
+  <div class="grid" id="metrics"></div>
+
+  <section class="card">
+    <div class="ch"><h2>⏱️ 24 ساعة الجاية</h2><span>حرارة · احتمال الشتا</span></div>
+    <div class="hours" id="hours"></div>
+  </section>
+
+  <section class="card">
+    <div class="ch"><h2>📅 7 أيام</h2><span id="dailySub"></span></div>
+    <div id="daily"></div>
+  </section>
+
+  <section class="card" id="modelsCard">
+    <div class="ch"><h2>🎯 توافق الموديلات</h2><span>ECMWF · GFS · ICON</span></div>
+    <div class="models" id="models"></div>
+    <div class="agree" id="agree">كنقارن بين 3 موديلات عالمية…</div>
+  </section>
+
+  <div class="foot">
+    البيانات من <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> — بلا مفتاح، بلا تسجيل، بلا حدود.<br>
+    250 دولة · 1800+ مدينة · تحديث تلقائي كل 10 دقايق · ATMOS
+  </div>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-head">
+    <button class="icon-btn" id="closeSheet">✕</button>
+    <h2 id="sheetTitle">🌍 كل دول العالم</h2>
+    <span class="cnt" id="sheetCount"></span>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="sheetGeo" title="موقعي">📍</button>
+  </div>
+  <div class="sheet-body">
+    <div class="wsearch"><input id="wq" type="search" placeholder="اسم الدولة ولا المدينة…" autocomplete="off"></div>
+    <div class="chips" id="dirChips">
+      <button class="chip on" data-dir="all">🌐 الكل</button>
+      <button class="chip" data-dir="n">⬆️ شمال</button>
+      <button class="chip" data-dir="s">⬇️ جنوب</button>
+      <button class="chip" data-dir="e">➡️ شرق</button>
+      <button class="chip" data-dir="w">⬅️ غرب</button>
+    </div>
+    <div class="chips" id="regChips" style="margin-top:7px">
+      <button class="chip on" data-reg="all">كل القارات</button>
+      <button class="chip" data-reg="Africa">أفريقيا</button>
+      <button class="chip" data-reg="Asia">آسيا</button>
+      <button class="chip" data-reg="Europe">أوروبا</button>
+      <button class="chip" data-reg="North America">أمريكا الشمالية</button>
+      <button class="chip" data-reg="South America">أمريكا الجنوبية</button>
+      <button class="chip" data-reg="Oceania">أوقيانوسيا</button>
+    </div>
+    <div id="worldList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const state = {
+  lat:null, lon:null, place:null, data:null, fromCache:false,
+  unit: localStorage.getItem("azw_unit") || "c", ts:0,
+  world:null, dir:"all", reg:"all", openCountry:null
+};
+
+/* ================= helpers ================= */
+const WMO = {
+  0:["صافي","☀️","clear"],1:["صافي غالباً","🌤️","clear"],2:["غيوم متفرقة","⛅","cloud"],
+  3:["غائم","☁️","cloud"],45:["ضباب","🌫️","fog"],48:["ضباب متجمد","🌫️","fog"],
+  51:["رذاذ خفيف","🌦️","rain"],53:["رذاذ","🌦️","rain"],55:["رذاذ غزير","🌧️","rain"],
+  56:["رذاذ متجمد","🌧️","rain"],57:["رذاذ متجمد غزير","🌧️","rain"],
+  61:["شتا خفيف","🌦️","rain"],63:["شتا","🌧️","rain"],65:["شتا قوي","🌧️","rain"],
+  66:["شتا متجمد","🌧️","rain"],67:["شتا متجمد قوي","🌧️","rain"],
+  71:["تلج خفيف","🌨️","snow"],73:["تلج","🌨️","snow"],75:["تلج قوي","❄️","snow"],
+  77:["حبوب تلج","🌨️","snow"],80:["زخات خفيفة","🌦️","rain"],81:["زخات","🌧️","rain"],
+  82:["زخات قوية","⛈️","rain"],85:["زخات تلج","🌨️","snow"],86:["زخات تلج قوية","❄️","snow"],
+  95:["رعد","⛈️","storm"],96:["رعد + برد","⛈️","storm"],99:["رعد قوي + برد","⛈️","storm"]
+};
+const wmo = c => WMO[c] || ["—","🌡️","cloud"];
+const SECT = ["N","NE","E","SE","S","SW","W","NW"];
+const compass = deg => SECT[Math.round((((deg%360)+360)%360)/45)%8];
+const cToF = c => c*9/5+32;
+const uT = c => state.unit === "f" ? Math.round(cToF(c)) : Math.round(c);
+const uSym = () => state.unit === "f" ? "°F" : "°C";
+const pad = n => String(n).padStart(2,"0");
+const fmtTime = iso => { const d = new Date(iso); return pad(d.getHours())+":"+pad(d.getMinutes()); };
+const dayNames = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+
+function flagOf(cc){
+  if(!cc || cc.length !== 2) return "🌍";
+  try{ return String.fromCodePoint(...[...cc.toUpperCase()].map(c=>0x1F1E6 + c.charCodeAt(0) - 65)); }
+  catch(e){ return "🌍"; }
+}
+function popTxt(p){
+  if(!p) return "";
+  if(p >= 1000000) return (p/1000000).toFixed(1).replace(/\.0$/,"") + " مليون نسمة";
+  return Math.round(p/1000) + " ألف نسمة";
+}
+function relDir(cLat, cLon, lat, lon){
+  const dLat = lat - cLat, dLon = lon - cLon;
+  const ns = dLat > 1.2 ? "شمال" : dLat < -1.2 ? "جنوب" : "";
+  const ew = dLon > 1.2 ? "شرق" : dLon < -1.2 ? "غرب" : "";
+  if(!ns && !ew) return "وسط الدولة";
+  return [ns, ew].filter(Boolean).join(" ");
+}
+let toastT;
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("on"), 5200);
+}
+function setSky(kind, isDay){
+  let g1="#0B1020", g2="#16224a", g3="#2a3b6b", glow="rgba(127,178,255,.30)", glow2="rgba(111,227,208,.16)";
+  if(!isDay){ g1="#070A16"; g2="#0E1533"; g3="#1b2450"; glow="rgba(120,140,255,.26)"; glow2="rgba(155,120,255,.14)"; }
+  else if(kind==="clear"){ g1="#0a1c33"; g2="#1d4a7a"; g3="#3e77a8"; glow="rgba(255,196,120,.26)"; glow2="rgba(127,200,255,.18)"; }
+  else if(kind==="cloud"){ g1="#121a2c"; g2="#2a3a55"; g3="#4a5a73"; glow="rgba(180,196,220,.20)"; glow2="rgba(140,170,200,.14)"; }
+  else if(kind==="rain"){ g1="#0a1320"; g2="#1b2a42"; g3="#33465f"; glow="rgba(120,160,220,.22)"; glow2="rgba(90,140,200,.14)"; }
+  else if(kind==="snow"){ g1="#101a2b"; g2="#28394f"; g3="#516578"; glow="rgba(220,235,255,.24)"; glow2="rgba(180,215,255,.18)"; }
+  else if(kind==="storm"){ g1="#0b0f1c"; g2="#241f38"; g3="#3a3352"; glow="rgba(160,130,255,.24)"; glow2="rgba(110,160,255,.14)"; }
+  else if(kind==="fog"){ g1="#12161d"; g2="#2b323c"; g3="#4a525c"; glow="rgba(200,210,225,.18)"; glow2="rgba(160,175,190,.12)"; }
+  document.body.style.background = `radial-gradient(1100px 700px at 82% -10%, ${glow}, transparent 60%),
+    radial-gradient(900px 600px at 8% 8%, ${glow2}, transparent 62%),
+    linear-gradient(175deg,${g1},${g2} 55%,${g3})`;
+  document.body.style.backgroundAttachment = "fixed";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute("content", g1);
+}
+
+/* ================= network ================= */
+async function getJSON(url, ms=14000){
+  const ctl = new AbortController();
+  const t = setTimeout(()=>ctl.abort(), ms);
+  try{
+    const r = await fetch(url, {signal:ctl.signal, cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+async function reverseName(lat, lon){
+  try{
+    const j = await getJSON(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=ar`, 8000);
+    const city = j.city || j.locality || j.principalSubdivision || "";
+    if(city) return {name:city, country:j.countryName||"", admin:j.principalSubdivision||""};
+  }catch(e){}
+  return {name:"موقعك", country:"", admin:""};
+}
+
+/* ================= render ================= */
+function render(){
+  const d = state.data; if(!d) return;
+  const cur = d.current, dl = d.daily, hr = d.hourly;
+  const info = wmo(cur.weather_code);
+  const isDay = cur.is_day === 1;
+
+  $("cityName").classList.remove("skeleton");
+  $("cityName").textContent = state.place.name || "—";
+  $("cityMeta").textContent = [state.place.admin && state.place.admin !== state.place.name ? state.place.admin : "",
+                               state.place.country].filter(Boolean).join(" · ");
+
+  $("temp").innerHTML = `${uT(cur.temperature_2m)}<sup>${uSym()}</sup>`;
+  $("condIcon").textContent = isDay ? info[1] : (info[2]==="clear" ? "🌙" : info[1]);
+  $("condTxt").textContent = info[0];
+  $("feels").textContent = `محسوسة ${uT(cur.apparent_temperature)}°`;
+
+  $("hiLo").innerHTML = `<span>▲ <b>${uT(dl.temperature_2m_max[0])}°</b></span>
+    <span>▼ <b>${uT(dl.temperature_2m_min[0])}°</b></span>
+    <span>💧 <b>${dl.precipitation_probability_max[0] ?? 0}%</b></span>`;
+
+  const t = new Date(cur.time);
+  $("updated").innerHTML = `<span>آخر تحديث ${pad(t.getHours())}:${pad(t.getMinutes())}</span>
+    <span class="badge">${d.timezone_abbreviation || "محلي"}</span>
+    ${state.fromCache ? '<span class="badge warn">بيانات محفوظة</span>' : '<span class="badge">حيّ ✓</span>'}`;
+
+  setSky(info[2], isDay);
+
+  const uv = dl.uv_index_max?.[0] ?? 0;
+  const uvTxt = uv < 3 ? "ضعيف" : uv < 6 ? "متوسط" : uv < 8 ? "قوي" : uv < 11 ? "قوي بزاف" : "خطر";
+  const M = [
+    ["💧 رطوبة", cur.relative_humidity_2m, "%", cur.relative_humidity_2m, 100],
+    ["💨 ريح", Math.round(cur.wind_speed_10m), `كم/س ${compass(cur.wind_direction_10m)}`, cur.wind_speed_10m, 80],
+    ["🌡️ محسوسة", uT(cur.apparent_temperature), uSym(), null, 0],
+    ["☀️ UV", Math.round(uv*10)/10, uvTxt, uv*10, 100],
+    ["🔽 ضغط", Math.round(cur.surface_pressure), "hPa", null, 0],
+    ["☁️ سحاب", cur.cloud_cover, "%", cur.cloud_cover, 100],
+    ["👁️ الرؤية", cur.visibility != null ? (cur.visibility/1000).toFixed(1) : "—", "كم", null, 0],
+    ["🌫️ الندى", uT(cur.dew_point_2m), uSym(), null, 0],
+    ["🌬️ هبّات", Math.round(cur.wind_gusts_10m ?? cur.wind_speed_10m), "كم/س", null, 0]
+  ];
+  $("metrics").innerHTML = M.map(([k,v,u,fill,max])=>`
+    <div class="m"><div class="k">${k}</div><div class="v">${v}<small>${u}</small></div>
+    ${max ? `<div class="bar"><i style="width:${Math.max(3,Math.min(100,(fill/max)*100))}%"></i></div>` : ""}</div>`).join("");
+
+  const nowIdx = Math.max(0, hr.time.findIndex(x => new Date(x) >= new Date(cur.time)));
+  const start = nowIdx >= 0 ? nowIdx : 0;
+  const hours = [];
+  for(let i=start;i<Math.min(start+24, hr.time.length);i++){
+    hours.push(`<div class="h${i===start?" now":""}">
+      <div class="t">${i===start ? "دابا" : fmtTime(hr.time[i])}</div>
+      <div class="i">${wmo(hr.weather_code[i])[1]}</div>
+      <div class="d">${uT(hr.temperature_2m[i])}°</div>
+      <div class="p">${(hr.precipitation_probability?.[i] ?? 0) >= 20 ? (hr.precipitation_probability[i]+"%") : ""}</div>
+    </div>`);
+  }
+  $("hours").innerHTML = hours.join("");
+
+  const dmax = Math.max(...dl.temperature_2m_max), dmin = Math.min(...dl.temperature_2m_min);
+  const span = Math.max(1, dmax-dmin);
+  $("dailySub").textContent = `${state.place.name} · ${uSym()}`;
+  $("daily").innerHTML = dl.time.map((iso,i)=>{
+    const dt = new Date(iso + "T12:00:00");
+    const lo = dl.temperature_2m_min[i], hi = dl.temperature_2m_max[i];
+    const left = ((lo - dmin)/span)*100, w = Math.max(6, ((hi-lo)/span)*100);
+    const label = i===0 ? "اليوم" : i===1 ? "غدا" : dayNames[dt.getDay()];
+    return `<div class="day">
+      <div class="n">${label}<small>${pad(dt.getDate())}/${pad(dt.getMonth()+1)}</small></div>
+      <div class="ic">${wmo(dl.weather_code[i])[1]}</div>
+      <div class="track"><i style="inset-inline-start:${left}%;width:${w}%"></i></div>
+      <div class="vv"><b>${uT(hi)}°</b> / ${uT(lo)}° · ${dl.precipitation_probability_max[i] ?? 0}%</div>
+    </div>`;
+  }).join("");
+}
+
+/* ================= models ================= */
+async function loadModels(){
+  const {lat,lon} = state; if(lat == null) return;
+  try{
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}`
+      + `&hourly=temperature_2m&models=ecmwf_ifs025,gfs_seamless,icon_seamless&forecast_days=2&timezone=auto`;
+    const j = await getJSON(u, 12000);
+    const keys = ["ecmwf_ifs025","gfs_seamless","icon_seamless"];
+    const labels = {ecmwf_ifs025:"ECMWF", gfs_seamless:"GFS", icon_seamless:"ICON"};
+    const times = j.hourly.time, now = Date.now(), idxs = [];
+    times.forEach((t,i)=>{ if(new Date(t).getTime() >= now - 3600000 && idxs.length < 24) idxs.push(i); });
+    const per = {};
+    keys.forEach(k=>{
+      const arr = j.hourly["temperature_2m_"+k] || [];
+      const vals = idxs.map(i=>arr[i]).filter(v=>v != null);
+      per[k] = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null;
+    });
+    $("models").innerHTML = keys.map(k=>`
+      <div class="mo"><div class="nm">${labels[k]}</div><div class="t">${per[k]!=null?uT(per[k])+"°":"—"}</div></div>`).join("");
+    const v = keys.map(k=>per[k]).filter(x=>x != null);
+    if(v.length > 1){
+      const spread = Math.max(...v)-Math.min(...v);
+      const pick = per.ecmwf_ifs025 ?? per.gfs_seamless ?? v[0];
+      const txt = spread <= 1.2 ? `<b>توافق عالي</b> — الموديلات شبه متطابقة (فرق ${spread.toFixed(1)}°). تقدر تعوّل.`
+        : spread <= 2.5 ? `<b>توافق متوسط</b> — فرق ${spread.toFixed(1)}° بيناتهم. التوقعات مستقرة.`
+        : `<b>توافق ضعيف</b> — فرق ${spread.toFixed(1)}°، الجو متقلب. خد التوقعات بحذر.`;
+      $("agree").innerHTML = `${txt}<br><span style="opacity:.75">معدل 24 ساعة · التقدير المعتمد: ${uT(pick)}°</span>`;
+    } else {
+      $("agree").textContent = "ما قدرتش نجيب مقارنة الموديلات دابا.";
+    }
+  }catch(e){
+    $("models").innerHTML = `<div class="mo" style="grid-column:1/-1"><div class="nm">الموديلات</div><div class="t" style="font-size:13px">غير متاحة دابا</div></div>`;
+    $("agree").textContent = "مقارنة الموديلات ما تحمّلاتش — التوقعات الأساسية باقية خدامة.";
+  }
+}
+
+/* ================= load weather ================= */
+async function load(lat, lon, place){
+  state.lat = lat; state.lon = lon;
+  state.place = place || {name:"…", country:""};
+  state.fromCache = false;
+  $("cityName").textContent = state.place.name;
+  $("cityMeta").textContent = [state.place.admin, state.place.country].filter(Boolean).join(" · ");
+  $("temp").innerHTML = `--<sup>°</sup>`;
+  $("condTxt").textContent = "كنجيب التوقعات…";
+  $("metrics").innerHTML = ""; $("hours").innerHTML = ""; $("daily").innerHTML = "";
+
+  const u = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}`
+    + `&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m,dew_point_2m,visibility`
+    + `&hourly=temperature_2m,weather_code,precipitation_probability`
+    + `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset`
+    + `&timezone=auto&forecast_days=7`;
+
+  try{
+    const j = await getJSON(u, 16000);
+    state.data = j; state.ts = Date.now();
+    try{ localStorage.setItem("azw_last", JSON.stringify({lat,lon,place:state.place,data:j,ts:state.ts})); }catch(e){}
+    render();
+    loadModels();
+    try{
+      history.replaceState(null,"", `atmos.html?lat=${lat}&lon=${lon}&city=${encodeURIComponent(state.place.name||"")}`);
+    }catch(e){}
+  }catch(e){
+    try{
+      const c = JSON.parse(localStorage.getItem("azw_last")||"null");
+      if(c && Math.abs(c.lat-lat) < 0.5 && Math.abs(c.lon-lon) < 0.5){
+        state.data = c.data; state.fromCache = true; state.ts = c.ts; render();
+        toast("ما كاينش كونيكسيون — كنعرض ليك آخر بيانات محفوظة.");
+        return;
+      }
+    }catch(_){}
+    toast("ما قدرتش نجيب التوقعات. تشيك الكونيكسيون وعاود ↻");
+    $("condTxt").textContent = "تعذّر التحميل";
+  }
+}
+async function loadByCoords(lat, lon){
+  const nm = await reverseName(lat, lon);
+  load(lat, lon, nm);
+}
+
+/* ================= world data ================= */
+async function loadWorld(){
+  if(state.world) return state.world;
+  try{
+    const cached = JSON.parse(localStorage.getItem("azw_world") || "null");
+    if(cached) state.world = cached;
+  }catch(e){}
+  try{
+    const j = await getJSON("atmos-cities.json", 15000);
+    state.world = j;
+    try{ localStorage.setItem("azw_world", JSON.stringify(j)); }catch(e){}
+  }catch(e){
+    if(!state.world) throw e;
+  }
+  return state.world;
+}
+const REG_AR = {"Africa":"أفريقيا","Asia":"آسيا","Europe":"أوروبا","North America":"أمريكا الشمالية",
+  "South America":"أمريكا الجنوبية","Oceania":"أوقيانوسيا","Antarctic":"القطب الجنوبي"};
+
+function matchDir(c, dir){
+  if(dir === "all") return true;
+  if(dir === "n") return c.la > 0;
+  if(dir === "s") return c.la < 0;
+  if(dir === "e") return c.lo > 0;
+  if(dir === "w") return c.lo < 0;
+  return true;
+}
+const countryDirs = c => (c.la >= 0 ? "N" : "S") + "·" + (c.lo >= 0 ? "E" : "W");
+
+async function renderWorld(){
+  const list = $("worldList");
+  let W;
+  try{ W = await loadWorld(); }
+  catch(e){ list.innerHTML = `<div class="empty-note">ما قدرتش نحمّل لائحة الدول. تشيك الكونيكسيون.</div>`; return; }
+
+  $("sheetCount").textContent = `${W.n} دولة · ${W.countries.reduce((a,c)=>a+c.ci.length,0)} مدينة`;
+
+  if(state.openCountry){
+    const c = W.countries.find(x=>x.c === state.openCountry);
+    if(!c) return;
+    $("sheetTitle").textContent = `${flagOf(c.c)} ${c.ar}`;
+    const cities = c.ci.length ? c.ci : [[c.cap || "العاصمة", c.la, c.lo, 0]];
+    list.innerHTML = `<div class="back-row"><button class="chip" id="backBtn">→ رجوع للدول</button>
+        <span class="dir-badge">${countryDirs(c)} · ${REG_AR[c.r]||c.r||""}</span></div>`
+      + cities.map(([n,lat,lon,pop])=>`
+        <button class="crow" data-city="${n}" data-la="${lat}" data-lo="${lon}">
+          <span class="f">🏙️</span>
+          <span class="t">${n}<small>${popTxt(pop) || "—"} · ${relDir(c.la,c.lo,lat,lon)}</small></span>
+          <span class="dir-badge">${n===c.cap ? "العاصمة" : ""}</span>
+          <span class="arrow">‹</span>
+        </button>`).join("");
+    $("backBtn").onclick = ()=>{ state.openCountry = null; renderWorld(); };
+    list.querySelectorAll("[data-city]").forEach(b=>{
+      b.onclick = ()=>{
+        const name = b.dataset.city;
+        closeSheet();
+        load(+b.dataset.la, +b.dataset.lo, {name, country:c.ar, admin:""});
+      };
+    });
+    return;
+  }
+
+  $("sheetTitle").textContent = "🌍 كل دول العالم";
+  const q = ($("wq").value || "").trim().toLowerCase();
+  let arr = W.countries.filter(c=>matchDir(c, state.dir) && (state.reg === "all" || c.r === state.reg));
+  if(q) arr = arr.filter(c => c.ar.toLowerCase().includes(q) || c.en.toLowerCase().includes(q)
+    || c.ci.some(x => x[0].toLowerCase().includes(q)));
+  if(!arr.length){
+    list.innerHTML = `<div class="empty-note">ما لقيتش شي دولة فهاد الاختيار. بدّل الجهة ولا القارة.</div>`;
+    return;
+  }
+  const groups = {};
+  arr.forEach(c=>{ const k = c.r || "أخرى"; (groups[k] = groups[k] || []).push(c); });
+  const order = ["Africa","Europe","Asia","North America","South America","Oceania","Antarctic"];
+  const keys = order.filter(k=>groups[k]).concat(Object.keys(groups).filter(k=>!order.includes(k)));
+  list.innerHTML = keys.map(k=>`
+    <div class="sec-title">${REG_AR[k]||k} · ${groups[k].length}</div>` + groups[k].map(c=>`
+      <button class="crow" data-cc="${c.c}">
+        <span class="f">${flagOf(c.c)}</span>
+        <span class="t">${c.ar}<small>${c.ci.length} مدينة · ${c.en}</small></span>
+        <span class="dir-badge">${countryDirs(c)}</span>
+        <span class="arrow">‹</span>
+      </button>`).join("")).join("");
+
+  list.querySelectorAll("[data-cc]").forEach(b=>{
+    b.onclick = ()=>{ state.openCountry = b.dataset.cc; $("wq").value = ""; renderWorld(); $("sheet").querySelector(".sheet-body").scrollTop = 0; };
+  });
+}
+
+function openSheet(){
+  $("sheet").classList.add("on"); $("sheet").setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  renderWorld();
+}
+function closeSheet(){
+  $("sheet").classList.remove("on"); $("sheet").setAttribute("aria-hidden","true");
+  document.body.style.overflow = ""; state.openCountry = null;
+}
+$("worldBtn").onclick = openSheet;
+$("worldBtn2").onclick = openSheet;
+$("closeSheet").onclick = closeSheet;
+$("sheetGeo").onclick = ()=>{ closeSheet(); geoLocate(); };
+document.querySelectorAll("#dirChips .chip").forEach(ch=>{
+  ch.onclick = ()=>{
+    document.querySelectorAll("#dirChips .chip").forEach(x=>x.classList.remove("on"));
+    ch.classList.add("on"); state.dir = ch.dataset.dir; state.openCountry = null; renderWorld();
+  };
+});
+document.querySelectorAll("#regChips .chip").forEach(ch=>{
+  ch.onclick = ()=>{
+    document.querySelectorAll("#regChips .chip").forEach(x=>x.classList.remove("on"));
+    ch.classList.add("on"); state.reg = ch.dataset.reg; state.openCountry = null; renderWorld();
+  };
+});
+let wqT;
+$("wq").addEventListener("input", ()=>{ clearTimeout(wqT); wqT = setTimeout(renderWorld, 180); });
+
+/* ================= search ================= */
+let searchT;
+const sugg = $("sugg");
+const closeSugg = ()=> sugg.classList.remove("on");
+
+function localSearch(q){
+  if(!state.world) return [];
+  q = q.toLowerCase();
+  const out = [];
+  for(const c of state.world.countries){
+    if(c.ar.toLowerCase().includes(q) || c.en.toLowerCase().includes(q))
+      out.push({name:c.ar, country:"دولة", la:c.la, lo:c.lo, cc:c.c, kind:"country"});
+    for(const [n,lat,lon] of c.ci){
+      if(n.toLowerCase().includes(q)) out.push({name:n, country:c.ar, la:lat, lo:lon, cc:c.c, kind:"city"});
+    }
+  }
+  return out.slice(0,14);
+}
+async function remoteSearch(q){
+  try{
+    const j = await getJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=ar&format=json`, 9000);
+    return (j.results||[]).map(r=>({name:r.name, country:r.country||"", la:r.latitude, lo:r.longitude,
+      cc:r.country_code, admin:r.admin1||"", kind:"city"}));
+  }catch(e){ return []; }
+}
+function paintSugg(list){
+  if(!list.length){ sugg.innerHTML = `<div class="empty">ما لقيتش شي حاجة. جرّب كتابة أخرى.</div>`; return; }
+  sugg.innerHTML = list.map((r,i)=>`
+    <button data-i="${i}" role="option">
+      <span class="flag">${flagOf(r.cc)}</span>
+      <span><span class="nm">${r.name}${r.kind === "country" ? " 🌍" : ""}</span>
+      <div class="rg">${[r.admin, r.country].filter(Boolean).join(" · ")}</div></span>
+    </button>`).join("");
+  [...sugg.querySelectorAll("button")].forEach(b=>{
+    b.onclick = ()=>{
+      const r = list[+b.dataset.i];
+      $("q").value = r.name; closeSugg(); $("q").blur();
+      load(r.la, r.lo, {name:r.name, country:r.country||"", admin:r.admin||""});
+    };
+  });
+}
+async function doSearch(str){
+  const q = (str||"").trim();
+  if(q.length < 2) return;
+  sugg.classList.add("on");
+  const local = localSearch(q);
+  if(local.length) paintSugg(local);
+  else sugg.innerHTML = `<div class="empty">كنقلّب…</div>`;
+  const remote = await remoteSearch(q);
+  const merged = local.slice();
+  remote.forEach(r=>{ if(!merged.some(x=>Math.abs(x.la-r.la) < 0.2 && Math.abs(x.lo-r.lo) < 0.2)) merged.push(r); });
+  paintSugg(merged.slice(0,14));
+}
+$("q").addEventListener("input", e=>{
+  clearTimeout(searchT);
+  const v = e.target.value;
+  if(v.trim().length < 2){ closeSugg(); return; }
+  searchT = setTimeout(()=>doSearch(v), 320);
+});
+$("q").addEventListener("keydown", e=>{
+  if(e.key === "Enter"){ e.preventDefault(); clearTimeout(searchT); doSearch(e.target.value); }
+  if(e.key === "Escape") closeSugg();
+});
+$("goBtn").onclick = ()=>{ clearTimeout(searchT); doSearch($("q").value); };
+document.addEventListener("click", e=>{ if(!e.target.closest(".search")) closeSugg(); });
+
+/* ================= geo / share / install ================= */
+function geoLocate(){
+  if(!navigator.geolocation) return toast("المتصفح ما كيدعمش تحديد الموقع.");
+  toast("كنقلّب على موقعك…");
+  navigator.geolocation.getCurrentPosition(
+    p => loadByCoords(+p.coords.latitude.toFixed(4), +p.coords.longitude.toFixed(4)),
+    () => {
+      toast("ما قدرتش نوصّل للموقع. قلّب على مدينتك من فوق.");
+      if(!state.data) load(33.5731, -7.5898, {name:"الدار البيضاء", country:"المغرب", admin:""});
+    },
+    {enableHighAccuracy:false, timeout:9000, maximumAge:600000}
+  );
+}
+$("geoBtn").onclick = geoLocate;
+
+$("shareBtn").onclick = async ()=>{
+  const lat = state.lat ?? 33.5731, lon = state.lon ?? -7.5898;
+  const url = location.origin + location.pathname.replace(/[^/]*$/,"")
+    + `atmos.html?lat=${lat}&lon=${lon}&city=${encodeURIComponent(state.place?.name || "الدار البيضاء")}`;
+  const text = `🌤️ ${state.place?.name || ""}: ${$("temp").textContent.replace(/\s/g,"")} · ${$("condTxt").textContent} — ATMOS`;
+  if(navigator.share){
+    try{ await navigator.share({title:"ATMOS — طقس العالم", text, url}); return; }
+    catch(e){ if(e.name === "AbortError") return; }
+  }
+  try{ await navigator.clipboard.writeText(url); toast("تنسخ الرابط ✓ صيفطو لأي واحد."); }
+  catch(e){ toast("الرابط: " + url); }
+};
+
+$("refBtn").onclick = ()=>{
+  const b = $("refBtn"); b.textContent = "…"; b.disabled = true;
+  const done = ()=>{ b.textContent = "↻"; b.disabled = false; };
+  if(state.lat == null) loadByCoords(33.5731, -7.5898).finally(done);
+  else { load(state.lat, state.lon, state.place); setTimeout(done, 1200); }
+};
+
+$("unitBtn").onclick = ()=>{
+  state.unit = state.unit === "c" ? "f" : "c";
+  localStorage.setItem("azw_unit", state.unit);
+  $("unitBtn").textContent = state.unit === "f" ? "°F" : "°C";
+  if(state.data) render();
+};
+$("unitBtn").textContent = state.unit === "f" ? "°F" : "°C";
+
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", e=>{
+  e.preventDefault(); deferredPrompt = e; $("installBtn").style.display = "";
+});
+$("installBtn").onclick = async ()=>{
+  if(!deferredPrompt){
+    toast("فـChrome: منيو ⋮ ← «إضافة إلى الشاشة الرئيسية».");
+    return;
+  }
+  deferredPrompt.prompt();
+  const res = await deferredPrompt.userChoice;
+  if(res.outcome === "accepted") toast("تثبّت ATMOS ✓ ولّى عندك فالهاتف.");
+  deferredPrompt = null; $("installBtn").style.display = "none";
+};
+window.addEventListener("appinstalled", ()=>{ $("installBtn").style.display = "none"; });
+if(window.matchMedia("(display-mode: standalone)").matches) $("installBtn").style.display = "none";
+
+setInterval(()=>{ if(state.lat != null && !document.hidden) load(state.lat, state.lon, state.place); }, 10*60*1000);
+document.addEventListener("visibilitychange", ()=>{
+  if(!document.hidden && state.ts && Date.now()-state.ts > 12*60*1000 && state.lat != null) load(state.lat, state.lon, state.place);
+});
+
+(function boot(){
+  const p = new URLSearchParams(location.search);
+  if(p.get("lat") && p.get("lon")){
+    load(+p.get("lat"), +p.get("lon"), {name:p.get("city") || "موقعك", country:"", admin:""});
+    return;
+  }
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      pos => loadByCoords(+pos.coords.latitude.toFixed(4), +pos.coords.longitude.toFixed(4)),
+      () => load(33.5731, -7.5898, {name:"الدار البيضاء", country:"المغرب", admin:""}),
+      {enableHighAccuracy:false, timeout:7000, maximumAge:600000}
+    );
+  } else {
+    load(33.5731, -7.5898, {name:"الدار البيضاء", country:"المغرب", admin:""});
+  }
+})();
+
+if("serviceWorker" in navigator && location.protocol === "https:"){
+  navigator.serviceWorker.register("atmos-sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
