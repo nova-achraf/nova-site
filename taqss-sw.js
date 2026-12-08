@@ -1,5 +1,5 @@
 /* TAQSS — shell cache only. Weather/geo APIs always go to the network. */
-const CACHE = "taqss-v1";
+const CACHE = "taqss-v2";
 const SHELL = ["./taqss.html", "./taqss-manifest.json", "./taqss-cities.json",
                "./azami-icon-192.png", "./azami-icon-512.png"];
 
