@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1020">
+<title>TAQSS — طقس</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#0B1020;color:#EAF0FF;
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:18px 16px 40px}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .brand{font-weight:800;letter-spacing:3px;font-size:15px;color:#F5EFE3}
+  .brand small{display:block;font-weight:400;font-size:9px;letter-spacing:1.2px;color:#7E8CB4}
+  .btn{background:rgba(255,255,255,.08);color:#DCE6FF;border:0;border-radius:12px;
+    padding:9px 13px;font-size:12.5px;font-family:inherit}
+  .card{background:linear-gradient(160deg,rgba(127,178,255,.14),rgba(111,227,208,.07));
+    border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:20px 18px;text-align:center}
+  .city{font-size:14px;color:#A9B8DE;margin:0}
+  .temp{font-size:62px;font-weight:800;line-height:1.05;margin:8px 0 2px;color:#F5EFE3}
+  .cond{font-size:14px;color:#CFDBF7;margin:0}
+  .meta{font-size:12px;color:#8C9BC2;margin:10px 0 0}
+  .week{margin-top:16px;display:grid;gap:8px}
+  .day{display:flex;align-items:center;justify-content:space-between;
+    background:rgba(255,255,255,.05);border-radius:14px;padding:11px 14px;font-size:13px}
+  .day b{color:#F5EFE3}
+  .hint{margin-top:16px;font-size:12px;line-height:1.7;color:#93A2C8;
+    background:rgba(212,175,55,.09);border:1px solid rgba(212,175,55,.28);
+    border-radius:14px;padding:12px 14px}
+  .err{color:#FFB4A2;font-size:13px;line-height:1.7}
+  .sk{height:14px;border-radius:7px;background:rgba(255,255,255,.08);margin:8px auto}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">TAQSS<small>طقس العالم</small></div>
+  <button class="btn" id="reload">تحديث</button>
+</div>
+
+<div class="card" id="main">
+  <p class="city" id="city">كنقلب على البلاصة…</p>
+  <div class="sk" style="width:120px;height:44px"></div>
+  <p class="cond" id="cond">كنجيب الطقس…</p>
+  <p class="meta" id="meta"></p>
+</div>
+
+<div class="week" id="week"></div>
+
+<div class="hint">
+  باش تحطها فالشاشة الرئيسية: منيو <b>⋮</b> ديال Chrome ← «إضافة إلى الشاشة الرئيسية».
+</div>
+
+<script>
+(function () {
+  var CASABLANCA = { lat: 33.5731, lon: -7.5898, name: "الدار البيضاء" };
+  var main = document.getElementById("main");
+
+  function el(id) { return document.getElementById(id); }
+
+  function showError(msg) {
+    main.innerHTML = '<p class="err">' + msg + '</p>' +
+      '<p class="meta">تحقق من الإنترنت وعاود برك على «تحديث».</p>';
+  }
+
+  function codeInfo(c) {
+    if (c === 0) return ["صافي", "☀️"];
+    if (c <= 3) return ["غائم قليل", "⛅"];
+    if (c <= 48) return ["ضباب", "🌫️"];
+    if (c <= 67) return ["شتا", "🌧️"];
+    if (c <= 77) return ["تلوح", "🌨️"];
+    if (c <= 82) return ["شتا قوي", "🌧️"];
+    if (c >= 95) return ["عاصفة", "⛈️"];
+    return ["غائم", "☁️"];
+  }
+
+  function drawWeather(data, place) {
+    var cur = data.current;
+    var daily = data.daily;
+    var info = codeInfo(cur.weather_code);
+    el("city").textContent = place;
+    el("cond").textContent = info[1] + " " + info[0];
+    el("meta").textContent = "الريح " + Math.round(cur.wind_speed_10m) + " كم/س · " +
+      "الرطوبة " + cur.relative_humidity_2m + "%";
+    main.querySelector(".sk").outerHTML =
+      '<p class="temp">' + Math.round(cur.temperature_2m) + '°</p>';
+
+    var names = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+    var html = "";
+    for (var i = 0; i < daily.time.length; i++) {
+      var d = new Date(daily.time[i] + "T12:00:00");
+      html += '<div class="day"><span>' + names[d.getDay()] + '</span>' +
+        '<b>' + Math.round(daily.temperature_2m_max[i]) + '° / ' +
+        Math.round(daily.temperature_2m_min[i]) + '°</b></div>';
+    }
+    el("week").innerHTML = html;
+  }
+
+  function load(lat, lon, name) {
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat +
+      "&longitude=" + lon +
+      "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code" +
+      "&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7";
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (d) {
+      drawWeather(d, name);
+    }).catch(function () {
+      showError("ما قدرتش نجيب الطقس دابا.");
+    });
+  }
+
+  function start() {
+    if (!navigator.geolocation) return load(CASABLANCA.lat, CASABLANCA.lon, CASABLANCA.name);
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      load(pos.coords.latitude, pos.coords.longitude, "بلاصتك");
+    }, function () {
+      load(CASABLANCA.lat, CASABLANCA.lon, CASABLANCA.name);
+    }, { timeout: 6000, maximumAge: 600000 });
+  }
+
+  el("reload").onclick = start;
+  start();
+
+  // نسخة خفيفة: ما كنتخدموش الكاش القديم
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function (rs) {
+      rs.forEach(function (r) { r.unregister(); });
+    }).catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
