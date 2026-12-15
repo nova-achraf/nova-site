@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1020">
+<title>صور ← PDF</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#0B1020;color:#EAF0FF;
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:18px 16px 40px}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .brand{font-weight:800;letter-spacing:2px;font-size:15px;color:#F5EFE3}
+  .brand small{display:block;font-weight:400;font-size:9.5px;letter-spacing:1.2px;color:#7E8CB4}
+  .pick{display:block;background:linear-gradient(160deg,rgba(127,178,255,.16),rgba(111,227,208,.08));
+    border:1px dashed rgba(255,255,255,.25);border-radius:20px;padding:26px 16px;text-align:center;
+    cursor:pointer;transition:.15s}
+  .pick:active{transform:scale(.99)}
+  .pick b{display:block;font-size:15px;color:#F5EFE3;margin-bottom:6px}
+  .pick span{font-size:12px;color:#93A2C8}
+  input[type=file]{display:none}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .thumb{position:relative;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.06);
+    aspect-ratio:1/1}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .n{position:absolute;top:5px;right:5px;background:rgba(11,16,32,.85);color:#D4AF37;
+    font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px}
+  .thumb .x{position:absolute;top:5px;left:5px;background:rgba(226,96,63,.9);color:#fff;border:0;
+    width:22px;height:22px;border-radius:50%;font-size:12px;line-height:1;cursor:pointer}
+  .thumb .mv{position:absolute;bottom:0;left:0;right:0;display:flex;background:rgba(11,16,32,.8)}
+  .thumb .mv button{flex:1;background:transparent;border:0;color:#DCE6FF;font-size:14px;
+    padding:5px 0;cursor:pointer}
+  .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .opt{flex:1;min-width:130px;background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px}
+  .opt label{display:block;font-size:11px;color:#8C9BC2;margin-bottom:6px}
+  select{width:100%;background:#152A26;color:#EAF0FF;border:0;border-radius:9px;
+    padding:8px;font-family:inherit;font-size:13px}
+  .go{width:100%;margin-top:16px;border:0;border-radius:16px;padding:16px;font-size:15px;
+    font-weight:800;font-family:inherit;color:#0B1020;
+    background:linear-gradient(135deg,#D4AF37,#F0D27A);cursor:pointer}
+  .go:disabled{background:#2A3550;color:#7E8CB4}
+  .status{margin-top:12px;font-size:12.5px;line-height:1.7;color:#93A2C8;text-align:center}
+  .ok{color:#7FE3C8}
+  .err{color:#FFB4A2}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">صور ← PDF<small>بلا سيرفر · بلا رفع</small></div>
+</div>
+
+<label class="pick" for="files">
+  <b>اختار الصور 📷</b>
+  <span>تقدر تختار بزاف ديال الصور مرة وحدة</span>
+</label>
+<input id="files" type="file" accept="image/*" multiple>
+
+<div class="grid" id="grid"></div>
+
+<div class="row">
+  <div class="opt">
+    <label>الجودة</label>
+    <select id="quality">
+      <option value="0.92">عالية (ملف أكبر)</option>
+      <option value="0.82" selected>متوسطة (منصوح بها)</option>
+      <option value="0.65">خفيفة (واتساب)</option>
+    </select>
+  </div>
+  <div class="opt">
+    <label>حجم الصفحة</label>
+    <select id="size">
+      <option value="auto" selected>تلقائي (كيتبع الصورة)</option>
+      <option value="a4">A4</option>
+    </select>
+  </div>
+</div>
+
+<button class="go" id="go" disabled>تحويل وتنزيل PDF</button>
+<p class="status" id="status">زيد شي صورة باش تبدا</p>
+
+<script>
+(function () {
+  var items = []; // {file, url, w, h}
+  var grid = document.getElementById("grid");
+  var status = document.getElementById("status");
+  var go = document.getElementById("go");
+  var input = document.getElementById("files");
+
+  function setStatus(msg, cls) {
+    status.textContent = msg;
+    status.className = "status" + (cls ? " " + cls : "");
+  }
+
+  function render() {
+    grid.innerHTML = "";
+    items.forEach(function (it, i) {
+      var d = document.createElement("div");
+      d.className = "thumb";
+      d.innerHTML =
+        '<img src="' + it.url + '" alt="">' +
+        '<span class="n">' + (i + 1) + '</span>' +
+        '<button class="x" type="button" aria-label="حيد">✕</button>' +
+        '<div class="mv">' +
+          '<button type="button" data-mv="-1" aria-label="قدم">‹</button>' +
+          '<button type="button" data-mv="1" aria-label="خر">›</button>' +
+        '</div>';
+      d.querySelector(".x").onclick = function () {
+        items.splice(i, 1);
+        render();
+      };
+      d.querySelectorAll(".mv button").forEach(function (b) {
+        b.onclick = function () {
+          var j = i + Number(b.dataset.mv);
+          if (j < 0 || j >= items.length) return;
+          var t = items[i]; items[i] = items[j]; items[j] = t;
+          render();
+        };
+      });
+      grid.appendChild(d);
+    });
+    go.disabled = items.length === 0;
+    if (!items.length) setStatus("زيد شي صورة باش تبدا");
+    else setStatus(items.length + " صورة واجدة");
+  }
+
+  input.onchange = function () {
+    var files = Array.prototype.slice.call(input.files || []);
+    files.filter(function (f) { return /^image\//.test(f.type); }).forEach(function (f) {
+      items.push({ file: f, url: URL.createObjectURL(f) });
+    });
+    input.value = "";
+    render();
+  };
+
+  function loadImage(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); res(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error("ما قدرتش نحل الصورة")); };
+      img.src = url;
+    });
+  }
+
+  // كنحوّلو كل صورة لـ JPEG فـ canvas (باش الـ PDF يبقى خفيف)
+  function toJpeg(img, quality) {
+    var MAX = 1600;
+    var w = img.naturalWidth, h = img.naturalHeight;
+    var s = Math.min(1, MAX / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * s));
+    var ch = Math.max(1, Math.round(h * s));
+    var c = document.createElement("canvas");
+    c.width = cw; c.height = ch;
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, 0, 0, cw, ch);
+    return new Promise(function (res) {
+      c.toBlob(function (b) {
+        b.arrayBuffer().then(function (buf) {
+          res({ bytes: new Uint8Array(buf), w: cw, h: ch });
+        });
+      }, "image/jpeg", quality);
+    });
+  }
+
+  function buildPdf(pages) {
+    var enc = new TextEncoder();
+    var chunks = [];
+    var len = 0;
+    function push(x) {
+      var b = (typeof x === "string") ? enc.encode(x) : x;
+      chunks.push(b); len += b.length;
+    }
+    push("%PDF-1.4\n");
+    push(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+    var offsets = [];
+    function obj(n, parts) {
+      offsets[n] = len;
+      push(n + " 0 obj\n");
+      parts.forEach(push);
+      push("\nendobj\n");
+    }
+
+    var N = pages.length;
+    var pageNum = function (i) { return 3 + i * 3; };
+    var kids = [];
+    for (var i = 0; i < N; i++) kids.push(pageNum(i) + " 0 R");
+
+    obj(1, ["<< /Type /Catalog /Pages 2 0 R >>"]);
+    obj(2, ["<< /Type /Pages /Count " + N + " /Kids [" + kids.join(" ") + "] >>"]);
+
+    pages.forEach(function (p, i) {
+      var imNum = pageNum(i) + 2;
+      obj(pageNum(i), ["<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " +
+        p.pw + " " + p.ph + "] /Resources << /XObject << /Im0 " + imNum +
+        " 0 R >> >> /Contents " + (pageNum(i) + 1) + " 0 R >>"]);
+
+      var content = "q\n" + p.dw + " 0 0 " + p.dh + " " + p.x + " " + p.y +
+        " cm\n/Im0 Do\nQ\n";
+      obj(pageNum(i) + 1, ["<< /Length " + content.length + " >>\nstream\n", content, "endstream"]);
+
+      obj(imNum, ["<< /Type /XObject /Subtype /Image /Width " + p.iw + " /Height " + p.ih +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " +
+        p.bytes.length + " >>\nstream\n", p.bytes, "\nendstream"]);
+    });
+
+    var xref = len;
+    var total = 3 * N + 3;
+    push("xref\n0 " + total + "\n0000000000 65535 f \n");
+    for (var n = 1; n < total; n++) {
+      push(String(offsets[n]).padStart(10, "0") + " 00000 n \n");
+    }
+    push("trailer\n<< /Size " + total + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF\n");
+
+    return new Blob(chunks, { type: "application/pdf" });
+  }
+
+  function layout(im, mode) {
+    var A4 = [595, 842];
+    var m = 14;
+    var portrait = im.h >= im.w;
+    var pw, ph;
+    if (mode === "a4") { pw = A4[0]; ph = A4[1]; }
+    else { pw = portrait ? A4[0] : A4[1]; ph = portrait ? A4[1] : A4[0]; }
+
+    var s = Math.min((pw - 2 * m) / im.w, (ph - 2 * m) / im.h);
+    var dw = im.w * s, dh = im.h * s;
+    return {
+      pw: pw, ph: ph, iw: im.w, ih: im.h, bytes: im.bytes,
+      dw: dw.toFixed(2), dh: dh.toFixed(2),
+      x: ((pw - dw) / 2).toFixed(2),
+      y: ((ph - dh) / 2).toFixed(2)
+    };
+  }
+
+  go.onclick = async function () {
+    if (!items.length) return;
+    go.disabled = true;
+    var q = parseFloat(document.getElementById("quality").value);
+    var mode = document.getElementById("size").value;
+    try {
+      var pages = [];
+      for (var i = 0; i < items.length; i++) {
+        setStatus("كنحوّل الصورة " + (i + 1) + " من " + items.length + "…");
+        var img = await loadImage(items[i].file);
+        var jp = await toJpeg(img, q);
+        pages.push(layout(jp, mode));
+      }
+      setStatus("كنجمع الـ PDF…");
+      var blob = buildPdf(pages);
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "صور-" + new Date().toISOString().slice(0, 10) + ".pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setStatus("واجد ✓ " + pages.length + " صفحة · " +
+        (blob.size / 1048576).toFixed(2) + " ميغا — الملف تنزّل", "ok");
+    } catch (e) {
+      setStatus("وقع مشكل: " + e.message, "err");
+    }
+    go.disabled = items.length === 0;
+  };
+})();
+</script>
+</body>
+</html>
