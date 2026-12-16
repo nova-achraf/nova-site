@@ -42,6 +42,13 @@
   .status{margin-top:12px;font-size:12.5px;line-height:1.7;color:#93A2C8;text-align:center}
   .ok{color:#7FE3C8}
   .err{color:#FFB4A2}
+  #out{margin-top:12px}
+  #out a, #out button{display:block;width:100%;text-align:center;text-decoration:none;
+    border:0;border-radius:14px;padding:14px;font-size:14px;font-weight:800;
+    font-family:inherit;margin-bottom:8px;cursor:pointer}
+  #out .dl{background:linear-gradient(135deg,#7FE3C8,#4FC3A1);color:#0B1020}
+  #out .sh{background:rgba(255,255,255,.1);color:#EAF0FF}
+  #out .op{background:transparent;color:#93A2C8;font-weight:600;font-size:12.5px;padding:10px}
 </style>
 </head>
 <body>
@@ -77,6 +84,7 @@
 </div>
 
 <button class="go" id="go" disabled>تحويل وتنزيل PDF</button>
+<div id="out"></div>
 <p class="status" id="status">زيد شي صورة باش تبدا</p>
 
 <script>
@@ -236,6 +244,30 @@
     };
   }
 
+  function showResult(blob, url, name, pageCount) {
+    var out = document.getElementById("out");
+    out.innerHTML =
+      '<a class="dl" href="' + url + '" download="' + name + '">⬇️ نزّل الـ PDF</a>' +
+      '<button type="button" class="sh" id="shareBtn" style="display:none">📤 شاركو / حفظ فـ Files</button>' +
+      '<a class="op" href="' + url + '" target="_blank" rel="noopener">👁️ حلّو هنا باش تشوفو</a>';
+
+    var file = null;
+    try { file = new File([blob], name, { type: "application/pdf" }); } catch (e) {}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      var sb = document.getElementById("shareBtn");
+      sb.style.display = "block";
+      sb.onclick = function () {
+        navigator.share({ files: [file], title: name })
+          .then(function () { setStatus("✅ تحفظ — شوفو فـ Files ← Downloads", "ok"); })
+          .catch(function () {});
+      };
+    }
+    // محاولة تنزيل أوتوماتيكية (كتخدم فمعظم المتصفحات)
+    var a = document.createElement("a");
+    a.href = url; a.download = name; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
   go.onclick = async function () {
     if (!items.length) return;
     go.disabled = true;
@@ -251,14 +283,11 @@
       }
       setStatus("كنجمع الـ PDF…");
       var blob = buildPdf(pages);
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "صور-" + new Date().toISOString().slice(0, 10) + ".pdf";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      var name = "صور-" + new Date().toISOString().slice(0, 10) + ".pdf";
+      var url = URL.createObjectURL(blob);
+      showResult(blob, url, name, pages.length);
       setStatus("واجد ✓ " + pages.length + " صفحة · " +
-        (blob.size / 1048576).toFixed(2) + " ميغا — الملف تنزّل", "ok");
+        (blob.size / 1048576).toFixed(2) + " ميغا", "ok");
     } catch (e) {
       setStatus("وقع مشكل: " + e.message, "err");
     }
