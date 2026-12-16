@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1020">
+<title>صورة اللوتري الأمريكي — 600×600</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#0B1020;color:#EAF0FF;
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:18px 16px 44px}
+  .brand{font-weight:800;letter-spacing:1.5px;font-size:15px;color:#F5EFE3;margin-bottom:4px}
+  .brand small{display:block;font-weight:400;font-size:9.5px;letter-spacing:1.2px;color:#7E8CB4;margin-top:4px}
+  .pick{display:block;background:linear-gradient(160deg,rgba(127,178,255,.16),rgba(111,227,208,.08));
+    border:1px dashed rgba(255,255,255,.25);border-radius:20px;padding:22px 16px;text-align:center;
+    cursor:pointer;margin-top:14px}
+  .pick b{display:block;font-size:15px;color:#F5EFE3;margin-bottom:6px}
+  .pick span{font-size:12px;color:#93A2C8}
+  input[type=file]{display:none}
+  .stage{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:#111a30;
+    display:none}
+  .stage.on{display:block}
+  canvas#prev{width:100%;display:block}
+  .badge{position:absolute;top:8px;left:8px;background:rgba(11,16,32,.82);border-radius:10px;
+    padding:5px 9px;font-size:11px;color:#D4AF37;font-weight:700}
+  .ctrl{margin-top:12px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:12px;color:#AEBBDE;margin-bottom:2px}
+  .ctrl label b{color:#F5EFE3;font-weight:700}
+  input[type=range]{width:100%;accent-color:#D4AF37;height:26px}
+  .panel{margin-top:14px;border-radius:16px;padding:12px 14px;font-size:12.5px;line-height:1.9;
+    background:rgba(255,255,255,.045)}
+  .row{display:flex;justify-content:space-between;gap:10px}
+  .yes{color:#7FE3C8;font-weight:700}
+  .no{color:#FFB4A2;font-weight:700}
+  .warn{color:#F0C46A;font-weight:700}
+  .go{width:100%;margin-top:16px;border:0;border-radius:16px;padding:16px;font-size:15px;
+    font-weight:800;font-family:inherit;color:#0B1020;
+    background:linear-gradient(135deg,#D4AF37,#F0D27A);cursor:pointer;display:none}
+  .go.on{display:block}
+  .go:disabled{background:#2A3550;color:#7E8CB4}
+  #out{margin-top:12px}
+  #out a,#out button{display:block;width:100%;text-align:center;text-decoration:none;border:0;
+    border-radius:14px;padding:14px;font-size:14px;font-weight:800;font-family:inherit;
+    margin-bottom:8px;cursor:pointer}
+  #out .dl{background:linear-gradient(135deg,#7FE3C8,#4FC3A1);color:#0B1020}
+  #out .sh{background:rgba(255,255,255,.1);color:#EAF0FF}
+  #out .op{background:transparent;color:#93A2C8;font-size:12.5px;font-weight:600;padding:10px}
+  .note{margin-top:16px;font-size:11.5px;line-height:1.8;color:#8C9BC2}
+  .note b{color:#CFDBF7}
+</style>
+</head>
+<body>
+
+<div class="brand">صورة اللوتري الأمريكي<small>600×600 · JPEG · أقل من 240 كيلوبايت</small></div>
+
+<label class="pick" for="files">
+  <b>اختار صورة ديالك 📷</b>
+  <span>خدها قدام خلفية بيضاء، بلا نظاظر، وبلا ابتسامة قوية</span>
+</label>
+<input id="files" type="file" accept="image/*">
+
+<div class="stage" id="stage">
+  <canvas id="prev" width="600" height="600"></canvas>
+  <span class="badge">مقاس نهائي 600×600</span>
+</div>
+
+<div class="ctrl" id="ctrls" style="display:none">
+  <label>قمة الرأس (فوق الشعر) <b id="vTop">—</b></label>
+  <input type="range" id="top" min="0" max="1000" value="120">
+  <label>خط العينين <b id="vEye">—</b></label>
+  <input type="range" id="eye" min="0" max="1000" value="300">
+  <label>الذقن <b id="vChin">—</b></label>
+  <input type="range" id="chin" min="0" max="1000" value="520">
+  <label>تكبير / تصغير <b id="vZoom">100%</b></label>
+  <input type="range" id="zoom" min="80" max="120" value="100">
+  <label>تحريك أفقي <b id="vPan">50%</b></label>
+  <input type="range" id="pan" min="0" max="100" value="50">
+</div>
+
+<div class="panel" id="checks" style="display:none"></div>
+
+<button class="go" id="go">جهّز الصورة ونزّلها</button>
+<div id="out"></div>
+
+<p class="note">
+  <b>المقاييس الرسمية:</b> صورة ملونة، خلفية بيضاء ولا بيضاء مكسّرة، الوجه كامل قدام الكاميرا،
+  الرأس بين 50% و69% من علو الصورة، وخط العينين بين 56% و69% من الأسفل،
+  الملف JPEG بقياس 600×600 وأقل من 240 كيلوبايت، مصورة فآخر 6 شهور.
+</p>
+
+<script>
+(function () {
+  var S = 600;
+  var img = null;
+  var prev = document.getElementById("prev");
+  var pctx = prev.getContext("2d");
+  var stage = document.getElementById("stage");
+  var ctrls = document.getElementById("ctrls");
+  var checks = document.getElementById("checks");
+  var go = document.getElementById("go");
+  var out = document.getElementById("out");
+
+  var el = function (id) { return document.getElementById(id); };
+  var val = function (id) { return Number(el(id).value) / 1000; };
+
+  function loadFile(file) {
+    var url = URL.createObjectURL(file);
+    var im = new Image();
+    im.onload = function () {
+      URL.revokeObjectURL(url);
+      img = im;
+      stage.classList.add("on");
+      ctrls.style.display = "block";
+      checks.style.display = "block";
+      go.classList.add("on");
+      out.innerHTML = "";
+      draw();
+    };
+    im.onerror = function () {
+      URL.revokeObjectURL(url);
+      alert("ما قدرتش نحل هاد الصورة.");
+    };
+    im.src = url;
+  }
+
+  el("files").onchange = function () {
+    var f = (this.files || [])[0];
+    this.value = "";
+    if (f) loadFile(f);
+  };
+
+  // الحسابات: كنحوّلو العلامات (نسبة من علو الصورة) لقص مربع فـ 600×600
+  function compute() {
+    var h = img.naturalHeight, w = img.naturalWidth;
+    var topN = val("top"), eyeN = val("eye"), chinN = val("chin");
+    if (chinN <= topN + 0.02) chinN = topN + 0.02;
+
+    var headN = chinN - topN;                 // علو الرأس نسبةً للصورة
+    var targetHead = 0.62 * S;                // الهدف: 62% من 600 = 372px
+    var zoom = Number(el("zoom").value) / 100;
+    var crop = (headN * h) / (targetHead / S) / zoom;  // مقاس القص بالبكسل
+
+    var maxCrop = Math.min(w, h);
+    var clamped = false;
+    if (crop > maxCrop) { crop = maxCrop; clamped = true; }
+
+    var eyeY = eyeN * h;
+    var sy = eyeY - 0.375 * crop;             // العين فـ 37.5% من فوق (=62.5% من الأسفل)
+    var sx = (Number(el("pan").value) / 100) * w - crop / 2;
+
+    sy = Math.max(0, Math.min(h - crop, sy));
+    sx = Math.max(0, Math.min(w - crop, sx));
+
+    // المقاييس النهائية كما غادي تخرج
+    var headPx = headN * h / crop * S;
+    var eyeFromBottom = S - (eyeN * h - sy) / crop * S;
+
+    return {
+      sx: sx, sy: sy, crop: crop, clamped: clamped,
+      headPct: headPx / S * 100,
+      eyePct: eyeFromBottom / S * 100
+    };
+  }
+
+  function draw() {
+    if (!img) return;
+    var c = compute();
+    pctx.fillStyle = "#fff";
+    pctx.fillRect(0, 0, S, S);
+    pctx.drawImage(img, c.sx, c.sy, c.crop, c.crop, 0, 0, S, S);
+
+    // خطوط إرشادية
+    pctx.save();
+    pctx.setLineDash([8, 8]);
+    pctx.lineWidth = 2;
+
+    // منطقة العينين المسموحة: من 187 لـ 262 من فوق
+    pctx.strokeStyle = "rgba(127,227,200,.9)";
+    pctx.beginPath(); pctx.moveTo(0, 187); pctx.lineTo(S, 187); pctx.stroke();
+    pctx.beginPath(); pctx.moveTo(0, 262); pctx.lineTo(S, 262); pctx.stroke();
+
+    // منطقة الرأس: قمة الرأس و الذقن المستهدفين (372px علو)
+    pctx.strokeStyle = "rgba(212,175,55,.85)";
+    pctx.beginPath(); pctx.moveTo(0, 92); pctx.lineTo(S, 92); pctx.stroke();
+    pctx.beginPath(); pctx.moveTo(0, 464); pctx.lineTo(S, 464); pctx.stroke();
+    pctx.restore();
+
+    el("vTop").textContent = Math.round(val("top") * 100) + "%";
+    el("vEye").textContent = Math.round(val("eye") * 100) + "%";
+    el("vChin").textContent = Math.round(val("chin") * 100) + "%";
+    el("vZoom").textContent = el("zoom").value + "%";
+    el("vPan").textContent = el("pan").value + "%";
+
+    paintChecks(c);
+  }
+
+  function mark(ok) { return ok ? '<span class="yes">✓</span>' : '<span class="no">✗</span>'; }
+
+  function bgCheck() {
+    // كنقراو 4 زوايا من النتيجة النهائية باش نتأكدو الخلفية بيضاء
+    var d = pctx.getImageData(0, 0, S, S).data;
+    var pts = [[6, 6], [S - 7, 6], [6, S - 7], [S - 7, S - 7]];
+    var sum = 0, sat = 0;
+    pts.forEach(function (p) {
+      var i = (p[1] * S + p[0]) * 4;
+      var r = d[i], g = d[i + 1], b = d[i + 2];
+      sum += (r + g + b) / 3;
+      sat += Math.max(r, g, b) - Math.min(r, g, b);
+    });
+    return { light: sum / 4, sat: sat / 4 };
+  }
+
+  function paintChecks(c) {
+    var headOk = c.headPct >= 50 && c.headPct <= 69;
+    var eyeOk = c.eyePct >= 56 && c.eyePct <= 69;
+    var bg = bgCheck();
+    var bgOk = bg.light >= 180 && bg.sat <= 28;
+
+    var rows = [
+      ["علو الرأس (50–69%)", Math.round(c.headPct) + "%", headOk],
+      ["خط العينين (56–69%)", Math.round(c.eyePct) + "%", eyeOk],
+      ["خلفية بيضاء", bg.light >= 180 ? (bg.sat <= 28 ? "بيضاء" : "ملوّنة") : "غامقة", bgOk],
+      ["المقاس", "600×600 ✓", true]
+    ];
+
+    checks.innerHTML = rows.map(function (r) {
+      return '<div class="row"><span>' + r[0] + '</span><span>' +
+        (r[2] ? '<span class="yes">' : '<span class="no">') + r[1] + " " + mark(r[2]) +
+        "</span></span></div>";
+    }).join("") +
+      (c.clamped ? '<div class="row"><span class="warn">⚠️ الصورة صغيرة — الرأس كبير على الإطار</span></div>' : "");
+  }
+
+  ["top", "eye", "chin", "zoom", "pan"].forEach(function (id) {
+    el(id).addEventListener("input", draw);
+  });
+
+  function toBlob(canvas, q) {
+    return new Promise(function (res) { canvas.toBlob(res, "image/jpeg", q); });
+  }
+
+  go.onclick = async function () {
+    if (!img) return;
+    go.disabled = true;
+    go.textContent = "كنجهّز…";
+    try {
+      var out640 = document.createElement("canvas");
+      out640.width = S; out640.height = S;
+      out640.getContext("2d").drawImage(prev, 0, 0);
+
+      // كنقللو الجودة حتى ينقص من 240 كيلوبايت
+      var q = 0.92, blob = null, LIMIT = 240 * 1000;
+      for (var i = 0; i < 8; i++) {
+        blob = await toBlob(out640, q);
+        if (blob.size <= LIMIT) break;
+        q -= 0.08;
+        if (q < 0.4) q = 0.4;
+      }
+      var name = "dv-photo-600x600.jpg";
+      var url = URL.createObjectURL(blob);
+      showResult(blob, url, name);
+      checks.insertAdjacentHTML("beforeend",
+        '<div class="row"><span>حجم الملف</span><span class="' +
+        (blob.size <= LIMIT ? "yes" : "no") + '">' + Math.round(blob.size / 1024) +
+        " كيلوبايت</span></div>");
+    } catch (e) {
+      alert("وقع مشكل: " + e.message);
+    }
+    go.disabled = false;
+    go.textContent = "جهّز الصورة ونزّلها";
+  };
+
+  function showResult(blob, url, name) {
+    out.innerHTML =
+      '<a class="dl" href="' + url + '" download="' + name + '">⬇️ نزّل الصورة (JPEG)</a>' +
+      '<button type="button" class="sh" id="shareBtn" style="display:none">📤 شاركو / حفظ فـ Files</button>' +
+      '<a class="op" href="' + url + '" target="_blank" rel="noopener">👁️ حلّها باش تتأكد</a>';
+
+    var file = null;
+    try { file = new File([blob], name, { type: "image/jpeg" }); } catch (e) {}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      var sb = el("shareBtn");
+      sb.style.display = "block";
+      sb.onclick = function () {
+        navigator.share({ files: [file], title: name }).catch(function () {});
+      };
+    }
+    var a = document.createElement("a");
+    a.href = url; a.download = name; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+})();
+</script>
+</body>
+</html>
