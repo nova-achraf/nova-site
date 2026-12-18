@@ -45,6 +45,9 @@ button.press{transform:scale(.93);background:rgba(0,168,189,.85)}
 #play,#again{width:230px;background:linear-gradient(135deg,#00a8bd,#0a6c8c);height:58px;font-size:15px;letter-spacing:.12em;margin-top:14px}
 .small{font-size:11px;color:#82a0b2;margin-top:16px}
 .hint{display:inline-block;background:rgba(255,255,255,.08);border-radius:8px;padding:3px 8px;margin:2px;font-size:11px;color:#bfe8f5}
+.langs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.langs button{min-width:0;width:auto;height:34px;padding:0 13px;font-size:12.5px;border-radius:11px;letter-spacing:0}
+.langs button.on{background:rgba(0,168,189,.85)}
 @media(max-height:560px){.controls{bottom:10px}button{min-width:50px;height:50px}#fire{width:68px;height:68px}}
 .storylink{display:inline-block;margin-top:12px;font-size:12.5px;color:#8deaff;text-decoration:none;border:1px solid rgba(72,245,255,.4);border-radius:10px;padding:9px 16px;letter-spacing:.04em}
 .storylink:active{background:rgba(0,168,189,.3)}
@@ -57,23 +60,29 @@ button.press{transform:scale(.93);background:rgba(0,168,189,.85)}
   <img class="hero" src="azanova-icon-512.png" alt="AZANOVA" width="136" height="136">
   <h1>AZANOVA</h1>
   <h3>ULTIMATE · BATTLE</h3>
-  <p>FROM MOROCCO 🇲🇦 TO THE WORLD 🌍</p>
-  <p>Survive the waves of training bots. Move smooth, aim fast, don't get cornered.</p>
+  <p id="tagline">FROM MOROCCO 🇲🇦 TO THE WORLD 🌍</p>
+  <p id="desc">Survive the waves of training bots. Move smooth, aim fast, don't get cornered.</p>
   <div>
-   <span class="hint">Drag to look</span>
-   <span class="hint">WASD / arrows</span>
-   <span class="hint">Space = jump</span>
+   <span class="hint" id="hint1">Drag to look</span>
+   <span class="hint" id="hint2">WASD / arrows</span>
+   <span class="hint" id="hint3">Space = jump</span>
+  </div>
+  <div class="langs" id="langs">
+   <button type="button" data-lang="ar">العربية</button>
+   <button type="button" data-lang="fr">Français</button>
+   <button type="button" data-lang="es">Español</button>
+   <button type="button" data-lang="en">English</button>
   </div>
   <button id="play">START MISSION</button>
-  <a class="storylink" href="br.html?v=1">🔥 SIGNAL LOST — Battle Royale</a>
-  <a class="storylink" href="azanova-story.html?v=1">▶ STORY MODE — القصة بمراحل</a>
+  <a class="storylink" id="s1" href="br.html?v=1">🔥 SIGNAL LOST — Battle Royale</a>
+  <a class="storylink" id="s2" href="azanova-story.html?v=1">▶ STORY MODE — القصة بمراحل</a>
   <p class="small">Prototype by Achraf Aza</p>
  </div>
 </div>
 
 <div id="over">
  <div class="panel">
-  <h1 style="font-size:30px">MISSION ENDED</h1>
+  <h1 id="overTitle" style="font-size:30px">MISSION ENDED</h1>
   <p id="overline" style="font-size:15px"></p>
   <button id="again">TRY AGAIN</button>
  </div>
@@ -83,10 +92,10 @@ button.press{transform:scale(.93);background:rgba(0,168,189,.85)}
  <div class="brand">AZANOVA<div class="subtitle">ULTIMATE</div></div>
  <button id="sound">🔊</button>
  <div class="stats">
-  <div style="display:flex;justify-content:space-between"><span>HEALTH</span><b id="health">100</b></div>
+  <div style="display:flex;justify-content:space-between"><span id="lblHealth">HEALTH</span><b id="health">100</b></div>
   <div class="hpbar"><div class="hpfill" id="hpfill"></div></div>
-  <div class="statrow"><span>WAVE</span><b id="wave">1</b></div>
-  <div class="statrow"><span>ELIMS</span><b id="kills">0</b></div>
+  <div class="statrow"><span id="lblWave">WAVE</span><b id="wave">1</b></div>
+  <div class="statrow"><span id="lblElims">ELIMS</span><b id="kills">0</b></div>
  </div>
  <div id="message"></div>
  <div class="controls">
@@ -114,6 +123,76 @@ if ('serviceWorker' in navigator) {
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
+
+/* ---------------- i18n · 4 languages ---------------- */
+const I18N = {
+  en: {
+    tagline: 'FROM MOROCCO 🇲🇦 TO THE WORLD 🌍',
+    desc: "Survive the waves of training bots. Move smooth, aim fast, don't get cornered.",
+    hint1: 'Drag to look', hint2: 'WASD / arrows', hint3: 'Space = jump',
+    play: 'START MISSION', s1: '🔥 SIGNAL LOST — Battle Royale', s2: '▶ STORY MODE — stage by stage',
+    overTitle: 'MISSION ENDED', again: 'TRY AGAIN',
+    health: 'HEALTH', wave: 'WAVE', elims: 'ELIMS', fire: 'FIRE',
+    started: 'MISSION STARTED', targetDown: 'TARGET DOWN', waveLabel: 'WAVE',
+    overline: 'You reached wave {w} with {k} eliminations.'
+  },
+  ar: {
+    tagline: 'من المغرب 🇲🇦 إلى العالم 🌍',
+    desc: 'اصمد أمام موجات البوتات: تحرّك بسرعة، صوّب بدقة، ولا تدعهم يحيطون بك.',
+    hint1: 'اسحب للنظر', hint2: 'WASD / الأسهم', hint3: 'Space = قفزة',
+    play: 'ابدأ المهمة', s1: '🔥 SIGNAL LOST — باتل رويال', s2: '▶ وضع القصة — مراحل',
+    overTitle: 'انتهت المهمة', again: 'حاول مرة أخرى',
+    health: 'الصحة', wave: 'الموجة', elims: 'إقصاءات', fire: 'اطلق',
+    started: 'بدأت المهمة', targetDown: 'تم القضاء على الهدف', waveLabel: 'الموجة',
+    overline: 'وصلت إلى الموجة {w} بـ {k} إقصاءات.'
+  },
+  fr: {
+    tagline: 'DU MAROC 🇲🇦 VERS LE MONDE 🌍',
+    desc: 'Survis aux vagues de bots. Bouge vite, vise juste, ne te fais pas encercler.',
+    hint1: 'Glisse pour viser', hint2: 'ZQSD / flèches', hint3: 'Espace = saut',
+    play: 'COMMENCER', s1: '🔥 SIGNAL LOST — Battle Royale', s2: '▶ MODE HISTOIRE — par étapes',
+    overTitle: 'MISSION TERMINÉE', again: 'RÉESSAYER',
+    health: 'SANTÉ', wave: 'VAGUE', elims: 'ÉLIMINÉS', fire: 'TIRER',
+    started: 'MISSION LANCÉE', targetDown: 'CIBLE ÉLIMINÉE', waveLabel: 'VAGUE',
+    overline: 'Tu as atteint la vague {w} avec {k} éliminations.'
+  },
+  es: {
+    tagline: 'DE MARRUECOS 🇲🇦 AL MUNDO 🌍',
+    desc: 'Sobrevive a las oleadas de bots. Muévete rápido, apunta bien y no te acorralen.',
+    hint1: 'Arrastra para mirar', hint2: 'WASD / flechas', hint3: 'Espacio = saltar',
+    play: 'EMPEZAR MISIÓN', s1: '🔥 SIGNAL LOST — Battle Royale', s2: '▶ MODO HISTORIA — por etapas',
+    overTitle: 'MISIÓN TERMINADA', again: 'REINTENTAR',
+    health: 'VIDA', wave: 'OLEADA', elims: 'ELIMINADOS', fire: 'DISPARAR',
+    started: 'MISIÓN INICIADA', targetDown: 'OBJETIVO ABATIDO', waveLabel: 'OLEADA',
+    overline: 'Llegaste a la oleada {w} con {k} eliminaciones.'
+  }
+};
+let uiLang = 'en';
+try { uiLang = localStorage.getItem('azanova_lang') || (navigator.language || 'en').slice(0, 2); } catch (e) {}
+if (!I18N[uiLang]) uiLang = 'en';
+const T = () => I18N[uiLang];
+
+function applyLang() {
+  const d = T();
+  document.documentElement.lang = uiLang;
+  document.documentElement.dir = uiLang === 'ar' ? 'rtl' : 'ltr';
+  const set = (sel, txt) => { const e = document.querySelector(sel); if (e) e.textContent = txt; };
+  set('#tagline', d.tagline);
+  set('#desc', d.desc);
+  set('#hint1', d.hint1); set('#hint2', d.hint2); set('#hint3', d.hint3);
+  set('#play', d.play); set('#s1', d.s1); set('#s2', d.s2);
+  set('#overTitle', d.overTitle); set('#again', d.again);
+  set('#lblHealth', d.health); set('#lblWave', d.wave); set('#lblElims', d.elims);
+  set('#fire', d.fire);
+  document.querySelectorAll('#langs button').forEach(b =>
+    b.classList.toggle('on', b.dataset.lang === uiLang));
+}
+document.querySelectorAll('#langs button').forEach(b => b.addEventListener('click', () => {
+  uiLang = b.dataset.lang;
+  try { localStorage.setItem('azanova_lang', uiLang); } catch (e) {}
+  applyLang();
+}));
+applyLang();
 
 /* ---------------- audio (synthesized, no files) ---------------- */
 const Sfx = (() => {
@@ -665,7 +744,7 @@ function doFire() {
       Sfx.kill();
       Sfx.botScreech();
       shake = Math.min(shake + 0.3, 0.7);
-      showMessage('TARGET DOWN');
+      showMessage(T().targetDown);
       if (bots.every(b => !b.alive)) nextWave();
     }
   }
@@ -674,7 +753,7 @@ function doFire() {
 function nextWave() {
   wave++;
   document.getElementById('wave').textContent = wave;
-  showMessage('WAVE ' + wave);
+  showMessage(T().waveLabel + ' ' + wave);
   Sfx.wave();
   setTimeout(() => {
     if (!over) spawnWave(Math.min(4 + wave, 11));
@@ -711,7 +790,7 @@ function gameOver() {
   Sfx.stopMusic();
   Sfx.over();
   document.getElementById('overline').textContent =
-    'You reached wave ' + wave + ' with ' + kills + ' eliminations.';
+    T().overline.replace('{w}', wave).replace('{k}', kills);
   document.getElementById('over').style.display = 'flex';
 }
 
@@ -730,7 +809,7 @@ function resetGame() {
   document.getElementById('over').style.display = 'none';
   started = true;
   spawnWave(4);
-  showMessage('MISSION STARTED');
+  showMessage(T().started);
 }
 
 document.getElementById('play').addEventListener('click', () => {
