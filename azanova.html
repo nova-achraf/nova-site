@@ -125,8 +125,12 @@ const Sfx = (() => {
     if (!AC) return null;
     ctx = new AC();
     master = ctx.createGain();
-    master.gain.value = 0.5;
-    master.connect(ctx.destination);
+    master.gain.value = 0.95;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -12;
+    comp.ratio.value = 6;
+    master.connect(comp);
+    comp.connect(ctx.destination);
     const len = Math.floor(ctx.sampleRate * 1.2);
     noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
     const d = noiseBuf.getChannelData(0);
@@ -135,8 +139,9 @@ const Sfx = (() => {
   }
   function resume() { if (ctx && ctx.state === 'suspended') ctx.resume(); }
   function env(gainNode, t0, peak, attack, decay) {
+    const p = Math.min(0.95, peak * 2.0);
     gainNode.gain.setValueAtTime(0.0001, t0);
-    gainNode.gain.exponentialRampToValueAtTime(peak, t0 + attack);
+    gainNode.gain.exponentialRampToValueAtTime(p, t0 + attack);
     gainNode.gain.exponentialRampToValueAtTime(0.0001, t0 + attack + decay);
   }
   function tone(type, f0, f1, dur, peak, attack = 0.006) {
@@ -159,8 +164,9 @@ const Sfx = (() => {
     const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = formant; bp.Q.value = 5.5;
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
     const g = ctx.createGain();
+    const pk = Math.min(0.95, peak * 1.9);
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(peak, t0 + 0.035);
+    g.gain.exponentialRampToValueAtTime(pk, t0 + 0.035);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     const lfo = ctx.createOscillator(); lfo.frequency.value = vib || 16;
     const lg = ctx.createGain(); lg.gain.value = pitch * (growl ? 0.16 : 0.07);
@@ -181,10 +187,24 @@ const Sfx = (() => {
     s.start(t0); s.stop(t0 + dur + 0.05);
   }
 
+  let musicTimer = null, musicStep = 0;
+  function startMusic() {
+    if (!ctx || musicTimer) return;
+    musicTimer = setInterval(() => {
+      if (!ctx || muted || ctx.state !== 'running') return;
+      const s = musicStep++ % 8;
+      if (s === 0 || s === 4) tone('sine', 140, 45, 0.22, 0.16);
+      if (s % 2 === 1) noise(0.05, 0.05, 'highpass', 6500, 4200, 0.8);
+      const bass = [55, 55, 61.74, 55, 49, 49, 55, 61.74][s];
+      tone('triangle', bass, bass * 0.99, 0.2, 0.12);
+    }, 250);
+  }
+  function stopMusic() { if (musicTimer) { clearInterval(musicTimer); musicTimer = null; } }
+
   return {
-    init, resume,
+    init, resume, startMusic, stopMusic,
     get muted() { return muted; },
-    toggle() { muted = !muted; if (ctx) master.gain.value = muted ? 0 : 0.5; return muted; },
+    toggle() { muted = !muted; if (ctx) master.gain.value = muted ? 0 : 0.95; return muted; },
     shoot() { tone('square', 620, 90, 0.11, 0.16); noise(0.08, 0.10, 'highpass', 1600, 700, 0.7); },
     hit() { tone('sine', 1150, 1750, 0.07, 0.09); },
     kill() { noise(0.35, 0.20, 'lowpass', 1400, 120, 0.8); tone('sine', 150, 45, 0.32, 0.22); },
@@ -201,6 +221,10 @@ const Sfx = (() => {
     botScreech() { tone('square', 1400, 220, 0.22, 0.10); noise(0.26, 0.13, 'highpass', 2400, 600, 0.9); }
   };
 })();
+
+['pointerdown', 'touchstart'].forEach(ev =>
+  window.addEventListener(ev, () => { Sfx.init(); Sfx.resume(); }, { once: true, passive: true })
+);
 
 /* ---------------- scene ---------------- */
 const scene = new THREE.Scene();
@@ -342,14 +366,17 @@ function makeArm(side) {
 const armL = makeArm(-1);
 const armR = makeArm(1);
 
-// rifle held forward
+// rifle held forward (own group, so it stays visible when the rigged hero replaces `body`)
+const gun = new THREE.Group();
+player.add(gun);
 const muzzle = new THREE.Object3D();
 muzzle.position.set(0.42, 1.55, -1.3);
-player.add(muzzle);
-part(body, new THREE.BoxGeometry(0.17, 0.19, 1.0), dark, 0.42, 1.55, -0.62);
-part(body, new THREE.BoxGeometry(0.22, 0.22, 0.26), armor, 0.42, 1.55, -1.16);
-part(body, new THREE.BoxGeometry(0.07, 0.06, 0.72), cyanGlow, 0.42, 1.67, -0.7);
-part(body, new THREE.BoxGeometry(0.1, 0.12, 0.26), dark, 0.42, 1.72, -0.9);
+gun.add(muzzle);
+part(gun, new THREE.BoxGeometry(0.17, 0.19, 1.0), dark, 0.42, 1.55, -0.62);
+part(gun, new THREE.BoxGeometry(0.22, 0.22, 0.26), armor, 0.42, 1.55, -1.16);
+part(gun, new THREE.BoxGeometry(0.07, 0.06, 0.72), cyanGlow, 0.42, 1.67, -0.7);
+part(gun, new THREE.BoxGeometry(0.1, 0.12, 0.26), dark, 0.42, 1.72, -0.9);
+part(gun, new THREE.BoxGeometry(0.12, 0.3, 0.14), dark, 0.42, 1.36, -0.36);
 
 const flash = new THREE.Mesh(
   new THREE.SphereGeometry(0.22, 8, 8),
@@ -357,7 +384,7 @@ const flash = new THREE.Mesh(
 );
 flash.position.copy(muzzle.position);
 flash.visible = false;
-player.add(flash);
+gun.add(flash);
 
 player.position.set(0, 0, 6);
 
@@ -453,6 +480,11 @@ function createBot(x, z) {
   part(legR, new THREE.BoxGeometry(0.26, 0.14, 0.32), plateMat, 0, -0.62, -0.03);
   g.add(legL); g.add(legR);
 
+  // blaster in right hand
+  part(g, new THREE.BoxGeometry(0.14, 0.16, 0.82), bodyMat, 0.56, 1.12, -0.52);
+  part(g, new THREE.BoxGeometry(0.18, 0.18, 0.24), plateMat, 0.56, 1.12, -0.98);
+  part(g, new THREE.BoxGeometry(0.06, 0.05, 0.5), glowMat, 0.56, 1.21, -0.56);
+
   g.position.set(x, 0, z);
   scene.add(g);
   bots.push({ g, glowMat, glowCore, bodyMat, legL, legR, hp: 100, alive: true, phase: Math.random() * 6, flash: 0, baseY: 0 });
@@ -510,7 +542,7 @@ const keys = {};
 const vel = new THREE.Vector2(0, 0);
 let yaw = 0, camYaw = 0, camPitch = 0.14, vy = 0, onGround = true, coyote = 0;
 let health = 100, kills = 0, wave = 1, started = false, over = false;
-let fireCooldown = 0, walkPhase = 0, stepTimer = 0, shake = 0, hurtTimer = 0;
+let fireCooldown = 0, walkPhase = 0, stepTimer = 0, shake = 0, hurtTimer = 0, gunRecoil = 0;
 const clock = new THREE.Clock();
 
 const state = { keysDown: false };
@@ -590,6 +622,7 @@ const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vect
 function doFire() {
   if (!started || over || fireCooldown > 0) return;
   fireCooldown = 0.28;
+  gunRecoil = 0.16;
   Sfx.shoot();
   if (Math.random() < 0.5) Sfx.shout();
   flash.visible = true;
@@ -675,6 +708,7 @@ function damage(amount) {
 function gameOver() {
   over = true;
   started = false;
+  Sfx.stopMusic();
   Sfx.over();
   document.getElementById('overline').textContent =
     'You reached wave ' + wave + ' with ' + kills + ' eliminations.';
@@ -686,6 +720,7 @@ function resetGame() {
   bots.length = 0;
   health = 100; kills = 0; wave = 1; over = false;
   fireCooldown = 0; vy = 0; vel.set(0, 0); yaw = 0; camYaw = 0; camPitch = 0.14;
+  gunRecoil = 0; gun.position.z = 0;
   player.position.set(0, 0, 6);
   document.getElementById('health').textContent = '100';
   document.getElementById('hpfill').style.width = '100%';
@@ -699,7 +734,7 @@ function resetGame() {
 }
 
 document.getElementById('play').addEventListener('click', () => {
-  Sfx.init(); Sfx.resume(); Sfx.ui();
+  Sfx.init(); Sfx.resume(); Sfx.ui(); Sfx.startMusic();
   document.getElementById('start').style.display = 'none';
   resetGame();
 });
@@ -878,6 +913,8 @@ function animate() {
     updateBots(dt);
     fireCooldown = Math.max(0, fireCooldown - dt);
     hurtTimer = Math.max(0, hurtTimer - dt);
+    gunRecoil = Math.max(0, gunRecoil - dt * 1.4);
+    gun.position.z = gunRecoil;
   }
   updateParticles(dt);
   if (hero.mixer) hero.mixer.update(dt);
