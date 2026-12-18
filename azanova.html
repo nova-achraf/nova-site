@@ -595,7 +595,7 @@ function setupHero(gltf) {
   });
   // the source rig is ~1.8m tall; match our arena scale
   model.scale.setScalar(1.18);
-  model.rotation.y = Math.PI;           // face -Z (forward)
+  model.rotation.y = 0;                 // source model already faces -Z (forward)
   body.visible = false;                  // hide the placeholder body
   player.add(model);
 
@@ -1115,7 +1115,7 @@ function updateBots(dt) {
       b.g.position.x += (dx / dist) * spd * dt;
       b.g.position.z += (dz / dist) * spd * dt;
     }
-    const targetRot = Math.atan2(dx, dz);
+    const targetRot = Math.atan2(-dx, -dz); // bots face -Z toward the player
     let rd = ((targetRot - b.g.rotation.y + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
     b.g.rotation.y += rd * Math.min(1, dt * 5);
 
