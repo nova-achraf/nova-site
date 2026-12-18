@@ -25,6 +25,13 @@ canvas{display:block;touch-action:none}
 .hpfill{height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#55ff9b,#1bd6a6);transition:width .18s ease-out}
 .statrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:5px}
 .statrow b{color:#8deaff;font-weight:800}
+#cross{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;
+ pointer-events:none;z-index:2;opacity:.85;transition:transform .08s,opacity .12s}
+#cross:before,#cross:after{content:"";position:absolute;background:#dffaff;box-shadow:0 0 6px #00d9ff}
+#cross:before{left:50%;top:0;width:2px;height:100%;margin-left:-1px}
+#cross:after{top:50%;left:0;height:2px;width:100%;margin-top:-1px}
+#cross.lock{transform:scale(1.25)}
+#cross.lock:before,#cross.lock:after{background:#ff5566;box-shadow:0 0 10px #ff2b45}
 #message{position:absolute;top:34%;width:100%;text-align:center;font-size:22px;font-weight:900;letter-spacing:.08em;color:#fff;text-shadow:0 0 22px #00eaff;opacity:0;transition:opacity .25s}
 #message.on{opacity:1}
 #lock{position:absolute;top:76px;left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:999px;
@@ -98,9 +105,11 @@ button.press{transform:scale(.93);background:rgba(0,168,189,.85)}
  <div class="stats">
   <div style="display:flex;justify-content:space-between"><span id="lblHealth">HEALTH</span><b id="health">100</b></div>
   <div class="hpbar"><div class="hpfill" id="hpfill"></div></div>
+  <div class="statrow"><span id="lblStage">STAGE</span><b id="stage">1</b></div>
   <div class="statrow"><span id="lblWave">WAVE</span><b id="wave">1</b></div>
   <div class="statrow"><span id="lblElims">ELIMS</span><b id="kills">0</b></div>
  </div>
+ <div id="cross"></div>
  <div id="message"></div>
  <div id="lock">🎯 TARGET LOCKED</div>
  <div class="controls">
@@ -140,7 +149,8 @@ const I18N = {
     health: 'HEALTH', wave: 'WAVE', elims: 'ELIMS', fire: 'FIRE',
     started: 'MISSION STARTED', targetDown: 'TARGET DOWN', waveLabel: 'WAVE',
     overline: 'You reached wave {w} with {k} eliminations.',
-    lock: '🎯 TARGET LOCKED'
+    lock: '🎯 TARGET LOCKED',
+    stage: 'STAGE', stageBanner: 'STAGE {n} · {name}'
   },
   ar: {
     tagline: 'من المغرب 🇲🇦 إلى العالم 🌍',
@@ -151,7 +161,8 @@ const I18N = {
     health: 'الصحة', wave: 'الموجة', elims: 'إقصاءات', fire: 'اطلق',
     started: 'بدأت المهمة', targetDown: 'تم القضاء على الهدف', waveLabel: 'الموجة',
     overline: 'وصلت إلى الموجة {w} بـ {k} إقصاءات.',
-    lock: '🎯 الهدف مقفول عليه'
+    lock: '🎯 الهدف مقفول عليه',
+    stage: 'المرحلة', stageBanner: 'المرحلة {n} · {name}'
   },
   fr: {
     tagline: 'DU MAROC 🇲🇦 VERS LE MONDE 🌍',
@@ -162,7 +173,8 @@ const I18N = {
     health: 'SANTÉ', wave: 'VAGUE', elims: 'ÉLIMINÉS', fire: 'TIRER',
     started: 'MISSION LANCÉE', targetDown: 'CIBLE ÉLIMINÉE', waveLabel: 'VAGUE',
     overline: 'Tu as atteint la vague {w} avec {k} éliminations.',
-    lock: '🎯 CIBLE VERROUILLÉE'
+    lock: '🎯 CIBLE VERROUILLÉE',
+    stage: 'ÉTAPE', stageBanner: 'ÉTAPE {n} · {name}'
   },
   es: {
     tagline: 'DE MARRUECOS 🇲🇦 AL MUNDO 🌍',
@@ -173,7 +185,8 @@ const I18N = {
     health: 'VIDA', wave: 'OLEADA', elims: 'ELIMINADOS', fire: 'DISPARAR',
     started: 'MISIÓN INICIADA', targetDown: 'OBJETIVO ABATIDO', waveLabel: 'OLEADA',
     overline: 'Llegaste a la oleada {w} con {k} eliminaciones.',
-    lock: '🎯 OBJETIVO FIJADO'
+    lock: '🎯 OBJETIVO FIJADO',
+    stage: 'ETAPA', stageBanner: 'ETAPA {n} · {name}'
   }
 };
 let uiLang = 'en';
@@ -194,6 +207,11 @@ function applyLang() {
   set('#lblHealth', d.health); set('#lblWave', d.wave); set('#lblElims', d.elims);
   set('#fire', d.fire);
   set('#lock', d.lock);
+  set('#lblStage', d.stage);
+  document.querySelectorAll('[data-stage-name]').forEach(e => {
+    const st = STAGES[Number(e.dataset.stageName)];
+    if (st) e.textContent = st.name[uiLang];
+  });
   document.querySelectorAll('#langs button').forEach(b =>
     b.classList.toggle('on', b.dataset.lang === uiLang));
 }
@@ -324,7 +342,7 @@ scene.fog = new THREE.Fog(SKY, 42, 135);
 const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.1, 400);
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setSize(innerWidth, innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.35));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -358,11 +376,14 @@ grid.material.transparent = true;
 grid.material.opacity = 0.2;
 scene.add(grid);
 
+const _matCache = new Map();
 function box(x, y, z, sx, sy, sz, color) {
-  const m = new THREE.Mesh(
-    new THREE.BoxGeometry(sx, sy, sz),
-    new THREE.MeshStandardMaterial({ color, roughness: 0.88 })
-  );
+  let mat = _matCache.get(color);
+  if (!mat) {
+    mat = new THREE.MeshStandardMaterial({ color, roughness: 0.88 });
+    _matCache.set(color, mat);
+  }
+  const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat);
   m.position.set(x, y, z);
   m.castShadow = true;
   m.receiveShadow = true;
@@ -372,16 +393,95 @@ function box(x, y, z, sx, sy, sz, color) {
 
 const WORLD = 112;
 const covers = [];
-for (let i = 0; i < 58; i++) {
-  const x = (Math.random() - 0.5) * 118;
-  const z = (Math.random() - 0.5) * 118;
-  if (Math.abs(x) < 8 && Math.abs(z) < 14) continue;
-  const h = 2 + Math.random() * 8;
-  const sx = 3 + Math.random() * 5, sz = 3 + Math.random() * 5;
-  const b = box(x, h / 2, z, sx, h, sz, [0x606a70, 0x777b75, 0x565f68, 0x9a927d][i % 4]);
-  covers.push({ x, z, r: Math.max(sx, sz) * 0.5 + 0.55 });
-  if (Math.random() > 0.55) box(x, h + 0.08, z, sx * 0.7, 0.16, sz * 0.7, 0x243c46);
+
+/* ---- البحر + الرملة ---- */
+const sea = new THREE.Mesh(
+  new THREE.PlaneGeometry(1200, 1200),
+  new THREE.MeshStandardMaterial({ color: 0x1a6b92, roughness: 0.28, metalness: 0.25 })
+);
+sea.rotation.x = -Math.PI / 2;
+sea.position.y = -0.85;
+scene.add(sea);
+
+const beach = new THREE.Mesh(
+  new THREE.RingGeometry(56, 78, 48),
+  new THREE.MeshStandardMaterial({ color: 0xd9c79b, roughness: 1 })
+);
+beach.rotation.x = -Math.PI / 2;
+beach.position.y = 0.015;
+beach.receiveShadow = true;
+scene.add(beach);
+
+/* ---- الجبال (instanced: draw call واحد) ---- */
+(function mountains() {
+  const N = 34;
+  const rockMat = new THREE.MeshStandardMaterial({ color: 0x5d6c6b, roughness: 1, flatShading: true });
+  const snowMat = new THREE.MeshStandardMaterial({ color: 0xf3f7fb, roughness: 0.9, flatShading: true });
+  const rock = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 7), rockMat, N);
+  const snow = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 7), snowMat, N);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), sc = new THREE.Vector3();
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * Math.PI * 2 + Math.random() * 0.1;
+    const d = 120 + Math.random() * 30;
+    const h = 26 + Math.random() * 36;
+    const r = 18 + Math.random() * 15;
+    const x = Math.cos(a) * d, z = Math.sin(a) * d;
+    q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.random() * 6.28);
+    p.set(x, h / 2 - 1, z); sc.set(r, h, r);
+    m.compose(p, q, sc); rock.setMatrixAt(i, m);
+    p.set(x, h - h * 0.16 - 1, z); sc.set(r * 0.34, h * 0.3, r * 0.34);
+    m.compose(p, q, sc); snow.setMatrixAt(i, m);
+  }
+  rock.instanceMatrix.needsUpdate = true;
+  snow.instanceMatrix.needsUpdate = true;
+  rock.frustumCulled = false;
+  snow.frustumCulled = false;
+  scene.add(rock);
+  scene.add(snow);
+})();
+
+/* ---- المدينة: بنايات + شبابيك مضاءة (instanced) ---- */
+const winT = [];
+for (let gx = -4; gx <= 4; gx++) {
+  for (let gz = -4; gz <= 4; gz++) {
+    const bx = gx * 12 + (Math.random() - 0.5) * 1.4;
+    const bz = gz * 12 + (Math.random() - 0.5) * 1.4;
+    const dist = Math.hypot(bx, bz);
+    if (dist < 10) continue;           // ساحة البداية
+    if (dist > 52) continue;           // داخل حلقة الرملة
+    if (Math.random() < 0.16) continue; // حدائق
+    const w = 5 + Math.random() * 2.4;
+    const d = 5 + Math.random() * 2.4;
+    const h = 6 + Math.random() * 24 * (1 - dist / 80) + (Math.random() < 0.14 ? 16 : 0);
+    const tone = [0x39424d, 0x4a545f, 0x2f3945, 0x59636e][(gx + gz + 8) % 4];
+    box(bx, h / 2, bz, w, h, d, tone);
+    covers.push({ x: bx, z: bz, r: Math.max(w, d) * 0.5 + 0.55 });
+    // rooftop slab
+    if (Math.random() > 0.5) box(bx, h + 0.12, bz, w * 0.7, 0.24, d * 0.7, 0x212a33);
+    // lit windows: 3 floors x 2 faces
+    const floors = [0.25, 0.55, 0.82];
+    for (const f of floors) {
+      const y = h * f;
+      winT.push([bx, y, bz + d / 2 + 0.04, w * 0.8, 0.3, 0.06]);
+      winT.push([bx, y, bz - d / 2 - 0.04, w * 0.8, 0.3, 0.06]);
+      winT.push([bx + w / 2 + 0.04, y, bz, 0.06, 0.3, d * 0.8]);
+      winT.push([bx - w / 2 - 0.04, y, bz, 0.06, 0.3, d * 0.8]);
+    }
+  }
 }
+(function windows() {
+  const mat = new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xffc94d, emissiveIntensity: 0.85, roughness: 0.6 });
+  const inst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat, winT.length);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), sc = new THREE.Vector3();
+  for (let i = 0; i < winT.length; i++) {
+    const t = winT[i];
+    p.set(t[0], t[1], t[2]); sc.set(t[3], t[4], t[5]);
+    m.compose(p, q, sc); inst.setMatrixAt(i, m);
+  }
+  inst.instanceMatrix.needsUpdate = true;
+  inst.frustumCulled = false;
+  scene.add(inst);
+})();
 
 /* ---------------- player ---------------- */
 const player = new THREE.Group();
@@ -580,11 +680,45 @@ function createBot(x, z) {
   return g;
 }
 
+/* ---------------- stages ---------------- */
+const WAVES_PER_STAGE = 2;
+const STAGES = [
+  { key: 'city',
+    name: { en: 'CITY', ar: 'المدينة', fr: 'LA VILLE', es: 'LA CIUDAD' },
+    pos: [0, 0, 6], sky: 0x9fd2e6, fogNear: 42, fogFar: 135, spread: 26 },
+  { key: 'beach',
+    name: { en: 'BEACH', ar: 'الشاطئ', fr: 'LA PLAGE', es: 'LA PLAYA' },
+    pos: [0, 0, 66], sky: 0xa6e6f2, fogNear: 34, fogFar: 118, spread: 14 },
+  { key: 'mountain',
+    name: { en: 'MOUNTAINS', ar: 'الجبال', fr: 'LES MONTAGNES', es: 'LAS MONTAÑAS' },
+    pos: [0, 0, 96], sky: 0xc3d8ea, fogNear: 48, fogFar: 165, spread: 24 }
+];
+let stage = 0, stageBannerTimer = 0;
+
+function applyStage(idx, banner = true) {
+  const st = STAGES[Math.max(0, Math.min(STAGES.length - 1, idx))];
+  stage = STAGES.indexOf(st);
+  scene.background = new THREE.Color(st.sky);
+  scene.fog.color.setHex(st.sky);
+  scene.fog.near = st.fogNear;
+  scene.fog.far = st.fogFar;
+  ground.material.color.setHex(st.key === 'beach' ? 0xd9c79b : st.key === 'mountain' ? 0x8d8c80 : 0x8b917a);
+  player.position.set(st.pos[0], 0, st.pos[2]);
+  vel.set(0, 0); vy = 0; onGround = true; gunRecoil = 0; gun.position.z = 0;
+  for (const b of bots) if (b.alive) scene.remove(b.g);
+  bots.length = 0;
+  document.getElementById('stage').textContent = (stage + 1) + ' / ' + STAGES.length;
+  if (banner) {
+    showMessage(T().stageBanner.replace('{n}', stage + 1).replace('{name}', st.name[uiLang]));
+    msgTimer = 1.6;
+  }
+}
+
 function spawnWave(n) {
   for (let i = 0; i < n; i++) {
     let x, z, tries = 0;
     do {
-      const a = Math.random() * Math.PI * 2, d = 22 + Math.random() * 26;
+      const a = Math.random() * Math.PI * 2, d = 14 + Math.random() * STAGES[stage].spread;
       x = player.position.x + Math.cos(a) * d;
       z = player.position.z + Math.sin(a) * d;
       tries++;
@@ -806,7 +940,13 @@ function doFire() {
 function nextWave() {
   wave++;
   document.getElementById('wave').textContent = wave;
-  showMessage(T().waveLabel + ' ' + wave);
+  const want = Math.min(STAGES.length - 1, Math.floor((wave - 1) / WAVES_PER_STAGE));
+  if (want !== stage) {
+    applyStage(want, true);
+    msgTimer = 1.8;
+  } else {
+    showMessage(T().waveLabel + ' ' + wave);
+  }
   Sfx.wave();
   setTimeout(() => {
     if (!over) spawnWave(Math.min(4 + wave, 11));
@@ -853,7 +993,7 @@ function resetGame() {
   health = 100; kills = 0; wave = 1; over = false;
   fireCooldown = 0; vy = 0; vel.set(0, 0); yaw = 0; camYaw = 0; camPitch = 0.14;
   gunRecoil = 0; gun.position.z = 0;
-  player.position.set(0, 0, 6);
+  applyStage(0, false);
   document.getElementById('health').textContent = '100';
   document.getElementById('hpfill').style.width = '100%';
   document.getElementById('hpfill').style.background = 'linear-gradient(90deg,#55ff9b,#1bd6a6)';
