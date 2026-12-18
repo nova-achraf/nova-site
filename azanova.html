@@ -27,6 +27,10 @@ canvas{display:block;touch-action:none}
 .statrow b{color:#8deaff;font-weight:800}
 #message{position:absolute;top:34%;width:100%;text-align:center;font-size:22px;font-weight:900;letter-spacing:.08em;color:#fff;text-shadow:0 0 22px #00eaff;opacity:0;transition:opacity .25s}
 #message.on{opacity:1}
+#lock{position:absolute;top:76px;left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:999px;
+  background:rgba(255,60,80,.18);border:1px solid rgba(255,90,110,.75);color:#ffd6dc;font-size:11px;
+  font-weight:800;letter-spacing:.1em;opacity:0;transition:opacity .12s;pointer-events:none}
+#lock.on{opacity:1}
 .controls{position:absolute;bottom:22px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:auto;gap:12px}
 .group{display:flex;gap:9px;align-items:flex-end}
 button{background:rgba(16,44,64,.72);color:#dffaff;border:1px solid rgba(53,223,247,.6);border-radius:16px;min-width:58px;height:58px;font-weight:800;font-size:17px;backdrop-filter:blur(6px);touch-action:none;transition:transform .08s,background .12s;box-shadow:0 4px 18px rgba(0,191,255,.18)}
@@ -98,6 +102,7 @@ button.press{transform:scale(.93);background:rgba(0,168,189,.85)}
   <div class="statrow"><span id="lblElims">ELIMS</span><b id="kills">0</b></div>
  </div>
  <div id="message"></div>
+ <div id="lock">🎯 TARGET LOCKED</div>
  <div class="controls">
   <div class="group">
    <button id="left">◀</button>
@@ -134,7 +139,8 @@ const I18N = {
     overTitle: 'MISSION ENDED', again: 'TRY AGAIN',
     health: 'HEALTH', wave: 'WAVE', elims: 'ELIMS', fire: 'FIRE',
     started: 'MISSION STARTED', targetDown: 'TARGET DOWN', waveLabel: 'WAVE',
-    overline: 'You reached wave {w} with {k} eliminations.'
+    overline: 'You reached wave {w} with {k} eliminations.',
+    lock: '🎯 TARGET LOCKED'
   },
   ar: {
     tagline: 'من المغرب 🇲🇦 إلى العالم 🌍',
@@ -144,7 +150,8 @@ const I18N = {
     overTitle: 'انتهت المهمة', again: 'حاول مرة أخرى',
     health: 'الصحة', wave: 'الموجة', elims: 'إقصاءات', fire: 'اطلق',
     started: 'بدأت المهمة', targetDown: 'تم القضاء على الهدف', waveLabel: 'الموجة',
-    overline: 'وصلت إلى الموجة {w} بـ {k} إقصاءات.'
+    overline: 'وصلت إلى الموجة {w} بـ {k} إقصاءات.',
+    lock: '🎯 الهدف مقفول عليه'
   },
   fr: {
     tagline: 'DU MAROC 🇲🇦 VERS LE MONDE 🌍',
@@ -154,7 +161,8 @@ const I18N = {
     overTitle: 'MISSION TERMINÉE', again: 'RÉESSAYER',
     health: 'SANTÉ', wave: 'VAGUE', elims: 'ÉLIMINÉS', fire: 'TIRER',
     started: 'MISSION LANCÉE', targetDown: 'CIBLE ÉLIMINÉE', waveLabel: 'VAGUE',
-    overline: 'Tu as atteint la vague {w} avec {k} éliminations.'
+    overline: 'Tu as atteint la vague {w} avec {k} éliminations.',
+    lock: '🎯 CIBLE VERROUILLÉE'
   },
   es: {
     tagline: 'DE MARRUECOS 🇲🇦 AL MUNDO 🌍',
@@ -164,7 +172,8 @@ const I18N = {
     overTitle: 'MISIÓN TERMINADA', again: 'REINTENTAR',
     health: 'VIDA', wave: 'OLEADA', elims: 'ELIMINADOS', fire: 'DISPARAR',
     started: 'MISIÓN INICIADA', targetDown: 'OBJETIVO ABATIDO', waveLabel: 'OLEADA',
-    overline: 'Llegaste a la oleada {w} con {k} eliminaciones.'
+    overline: 'Llegaste a la oleada {w} con {k} eliminaciones.',
+    lock: '🎯 OBJETIVO FIJADO'
   }
 };
 let uiLang = 'en';
@@ -184,6 +193,7 @@ function applyLang() {
   set('#overTitle', d.overTitle); set('#again', d.again);
   set('#lblHealth', d.health); set('#lblWave', d.wave); set('#lblElims', d.elims);
   set('#fire', d.fire);
+  set('#lock', d.lock);
   document.querySelectorAll('#langs button').forEach(b =>
     b.classList.toggle('on', b.dataset.lang === uiLang));
 }
@@ -698,6 +708,57 @@ function doJump() {
 
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
 
+/* ---------------- target lock ---------------- */
+const lockRing = new THREE.Mesh(
+  new THREE.RingGeometry(0.7, 0.95, 28),
+  new THREE.MeshBasicMaterial({ color: 0xff3550, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false })
+);
+lockRing.rotation.x = -Math.PI / 2;
+lockRing.position.y = 0.07;
+lockRing.visible = false;
+lockRing.renderOrder = 5;
+scene.add(lockRing);
+
+let lockTarget = null, lockPulse = 0;
+const _lockDir = new THREE.Vector3();
+
+function pickTarget(maxDot, maxDist, origin) {
+  _lockDir.set(-Math.sin(yaw), 0, -Math.cos(yaw)).normalize();
+  let best = null, bestDist = maxDist;
+  for (const b of bots) {
+    if (!b.alive) continue;
+    const dx = b.g.position.x - origin.x, dz = b.g.position.z - origin.z;
+    const dist = Math.hypot(dx, dz);
+    if (dist < 0.01 || dist > maxDist) continue;
+    const dot = (dx * _lockDir.x + dz * _lockDir.z) / dist;
+    if (dot > maxDot && dist < bestDist) { bestDist = dist; best = b; }
+  }
+  return best;
+}
+
+const lockEl = document.getElementById('lock');
+function updateLock(dt) {
+  if (!started || over) {
+    lockTarget = null;
+    lockRing.visible = false;
+    lockEl.classList.remove('on');
+    return;
+  }
+  lockTarget = pickTarget(0.93, 34, player.position);
+  if (lockTarget) {
+    lockPulse += dt * 5;
+    lockRing.visible = true;
+    lockRing.position.x = lockTarget.g.position.x;
+    lockRing.position.z = lockTarget.g.position.z;
+    const sc = 1 + Math.sin(lockPulse) * 0.08;
+    lockRing.scale.set(sc, sc, sc);
+    lockEl.classList.add('on');
+  } else {
+    lockRing.visible = false;
+    lockEl.classList.remove('on');
+  }
+}
+
 function doFire() {
   if (!started || over || fireCooldown > 0) return;
   fireCooldown = 0.28;
@@ -711,15 +772,7 @@ function doFire() {
   const origin = muzzle.getWorldPosition(_v1).clone();
   const dir = _v2.set(-Math.sin(yaw), 0, -Math.cos(yaw)).normalize();
 
-  let target = null, bestDist = 26;
-  for (const b of bots) {
-    if (!b.alive) continue;
-    const to = _v3.copy(b.g.position).setY(1.1).sub(origin);
-    const dist = to.length();
-    if (dist > 26) continue;
-    const dot = to.clone().normalize().dot(dir);
-    if (dot > 0.965 && dist < bestDist) { bestDist = dist; target = b; }
-  }
+  let target = (lockTarget && lockTarget.alive) ? lockTarget : pickTarget(0.95, 26, player.position);
 
   const end = target
     ? target.g.position.clone().setY(1.15)
@@ -992,6 +1045,7 @@ function animate() {
     updateBots(dt);
     fireCooldown = Math.max(0, fireCooldown - dt);
     hurtTimer = Math.max(0, hurtTimer - dt);
+    updateLock(dt);
     gunRecoil = Math.max(0, gunRecoil - dt * 1.4);
     gun.position.z = gunRecoil;
   }
