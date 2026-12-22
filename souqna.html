@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFBF6">
-<title>Morocco Boutiq — السوق المغربي للإعلانات المبوبة</title>
-<meta name="description" content="Morocco Boutiq: سوق مغربي بحال Avito — بيع وشرا سيارات، دار، موبايلات، خدمات... زيد إعلانك فابور، وميّزو بـ20 درهم.">
+<title>Souqna — سوقنا | السوق المغربي للإعلانات المبوبة</title>
+<meta name="description" content="Souqna — سوقنا: سوق مغربي بحال Avito — بيع وشرا سيارات، دار، موبايلات، خدمات... زيد إعلانك فابور، وميّزو بـ20 درهم.">
 <meta name="robots" content="index,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,9 +126,9 @@ footer button{border:1.5px solid var(--line);background:#fff;border-radius:10px;
 
 <header class="top">
   <div class="hrow">
-    <a class="brand" href="#" aria-label="Morocco Boutiq">
+    <a class="brand" href="#" aria-label="Souqna — سوقنا">
       <i>MB</i>
-      <span>Morocco Boutiq<small>SOUK · MAROC</small></span>
+      <span>Souqna — سوقنا<small>SOUK · MAROC</small></span>
     </a>
     <div class="searchrow">
       <input id="q" type="search" placeholder="شنيو كتقلب عليه؟ (سيارة، دار، آيفون...)" enterkeyhint="search">
@@ -181,7 +181,7 @@ footer button{border:1.5px solid var(--line);background:#fff;border-radius:10px;
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> Morocco Boutiq — السوق المغربي للإعلانات المبوبة.</span>
+    <span>© <span id="yr"></span> Souqna — سوقنا · السوق المغربي للإعلانات المبوبة.</span>
     <span style="display:flex;gap:8px;flex-wrap:wrap">
       <button type="button" id="earnBtn2">💼 كيفاش نربح</button>
       <button type="button" id="resetBtn">🗑️ رجّع الإعلانات الأصلية</button>
@@ -441,7 +441,7 @@ footer button{border:1.5px solid var(--line);background:#fff;border-radius:10px;
     const c = catOf(x.cat);
     const tone = TONES[(String(x.id).length + x.title.length) % TONES.length];
     const phoneDigits = String(x.phone || '').replace(/[^0-9]/g, '').replace(/^0/, '212');
-    const waTxt = encodeURIComponent(`سلام! شفت الإعلان ديالك فـMorocco Boutiq: ${x.title} — ${money(x.price)}`);
+    const waTxt = encodeURIComponent(`سلام! شفت الإعلان ديالك فـSouqna — سوقنا: ${x.title} — ${money(x.price)}`);
     const wa = phoneDigits
       ? `https://wa.me/${phoneDigits}?text=${waTxt}`
       : `https://wa.me/?text=${waTxt}`;
@@ -510,9 +510,9 @@ footer button{border:1.5px solid var(--line);background:#fff;border-radius:10px;
 
   /* ---------- earn ---------- */
   function openEarn() {
-    const shareTxt = encodeURIComponent('شوف Morocco Boutiq — سوق مغربي للإعلانات المبوبة 🇲🇦 https://nova-achraf.github.io/nova-site/morocco-boutiq.html');
+    const shareTxt = encodeURIComponent('شوف Souqna — سوقنا — سوق مغربي للإعلانات المبوبة 🇲🇦 https://nova-achraf.github.io/nova-site/souqna.html');
     $('earnBody').innerHTML = `
-      <h2 style="margin:0 0 8px;font-size:18px">💼 كيفاش تربح من Morocco Boutiq</h2>
+      <h2 style="margin:0 0 8px;font-size:18px">💼 كيفاش تربح من Souqna</h2>
       <p style="margin:0 0 12px;font-size:12.5px;color:var(--dim);line-height:1.8">3 طرق واقعية كيبداو صغار وكيكبرو مع الوقت:</p>
       <div class="ddesc" style="margin-bottom:10px">
         <b>1) الإعلانات المميزة — 20 درهم للإعلان ⭐</b>
@@ -526,7 +526,7 @@ footer button{border:1.5px solid var(--line);background:#fff;border-radius:10px;
         <b>3) عمولة على البيوع 🛍️</b>
         من بعد ما يبدا يكون عندك زوار، تقدر تزيد «إعلان مدفوع للمحلات» (مثلاً 50 درهم/شهر للمحل باش يبان فالصفحة الرئيسية).
       </div>
-      <p class="note" style="font-size:11.5px">⚠️ باش تربح بجد خاصك: (1) دومين خاص (مثلاً moroccoboutiq.ma)، (2) ترافيك من فيسبوك/تيكتوك، (3) حساب الوالد/ة فـAdSense. حتى دابا الموقع خدام وكيجمع الإعلانات فالهاتف ديالك.</p>
+      <p class="note" style="font-size:11.5px">⚠️ باش تربح بجد خاصك: (1) دومين خاص (مثلاً souqna.ma)، (2) ترافيك من فيسبوك/تيكتوك، (3) حساب الوالد/ة فـAdSense. حتى دابا الموقع خدام وكيجمع الإعلانات فالهاتف ديالك.</p>
       <div class="srow">
         <button class="wa" type="button" data-open="https://wa.me/?text=${shareTxt}">📤 شارك الموقع</button>
         <button class="gh" type="button" data-close2="1">واخا</button>
