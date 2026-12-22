@@ -10,10 +10,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Souqna — سوقنا">
 <meta property="og:title" content="Souqna — سوقنا | السوق المغربي للإعلانات المبوبة">
-<meta property="og:description" content="بيع وشرا فالمغرب: سيارات، عقار، موبايلات، أثاث، شغل وخدمات — 23 قسم. زيد إعلانك فابور 🇲🇦">
+<meta property="og:description" content="بيع وشرا فالمغرب: سيارات، عقار، موبايلات، أثاث، شغل وخدمات — 22 قسم، 74 مدينة. زيد إعلانك فابور 🇲🇦">
 <meta property="og:url" content="https://nova-achraf.github.io/nova-site/souqna.html">
-<meta property="og:image" content="https://nova-achraf.github.io/nova-site/icon-512.png">
+<meta property="og:image" content="https://nova-achraf.github.io/nova-site/souqna-icon-512.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="souqna-manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="souqna-icon-192.png">
+<link rel="apple-touch-icon" href="souqna-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Souqna">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -25,38 +32,32 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:'
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font-family:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 14px}
-/* header */
 header.top{position:sticky;top:0;z-index:30;background:rgba(255,251,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hrow{display:flex;align-items:center;gap:10px;padding:10px 14px;max-width:1120px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;white-space:nowrap}
-.brand i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-weight:800;
-  color:#fff;font-size:13px;background:linear-gradient(145deg,#E2603F,#D4AF37);box-shadow:0 6px 16px rgba(226,96,63,.3)}
+.brand img{width:36px;height:36px;border-radius:11px;object-fit:cover;box-shadow:0 6px 16px rgba(226,96,63,.3)}
+.brand b{font-size:16px;font-weight:800;line-height:1.15}
 .brand small{display:block;font-size:9px;font-weight:600;letter-spacing:1.4px;color:var(--dim);line-height:1}
 .searchrow{flex:1;display:flex;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:4px 6px;gap:4px;min-width:0}
 .searchrow input{border:0;outline:0;flex:1;min-width:0;font-size:14px;padding:8px 8px;background:transparent;color:var(--txt)}
-.searchrow select{border:0;outline:0;background:var(--bg2);border-radius:10px;padding:8px 6px;font-size:12.5px;color:var(--txt);max-width:110px}
+.searchrow select{border:0;outline:0;background:var(--bg2);border-radius:10px;padding:8px 6px;font-size:12.5px;color:var(--txt);max-width:120px}
 .searchrow button{border:0;background:linear-gradient(145deg,#E2603F,#f0834a);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:13px}
-.hbtns{display:flex;gap:8px;align-items:center}
+.hbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .hbtn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;color:var(--txt);cursor:pointer;position:relative;white-space:nowrap}
 .hbtn.post{border:0;color:#fff;background:linear-gradient(145deg,#17805a,#22a070)}
+.hbtn.acc{border-color:#EBC9BB;color:var(--accent)}
+.hbtn.install{border:0;background:linear-gradient(145deg,#D4AF37,#F0CE6A);color:#2E2118;font-weight:800}
+.hbtn.lang{padding:8px 8px}
 .badge{position:absolute;top:-6px;inset-inline-start:-6px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px;min-width:18px;text-align:center}
-/* cats */
 .cats{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;max-width:1120px;margin:0 auto;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:999px;
   padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;color:var(--txt);transition:.15s}
 .chip.on{background:var(--txt);color:#fff;border-color:var(--txt)}
-/* banner */
-.banner{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px auto 12px;
-  background:linear-gradient(135deg,#FFF3E6,#FFE9DA);border:1px solid #F6DFC9;border-radius:18px;padding:14px 16px}
-.banner h2{margin:0;font-size:15px;font-weight:800}
-.banner p{margin:3px 0 0;font-size:12px;color:var(--dim);line-height:1.6}
-.banner .go{border:0;background:var(--txt);color:#fff;border-radius:11px;padding:9px 14px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer}
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px;flex-wrap:wrap}
 .toolbar .count{font-size:12.5px;color:var(--dim)}
 .toolbar .tools{display:flex;gap:8px}
 .toolbar select,.toolbar button{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:7px 10px;font-size:12.5px;color:var(--txt);font-weight:600}
-/* grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding-bottom:8px}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;
   display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
@@ -75,8 +76,7 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(255,251,246,.94);bac
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .price{font-size:15px;font-weight:800;color:var(--accent)}
 .meta{font-size:11px;color:var(--dim);display:flex;align-items:center;gap:4px;justify-content:space-between}
-/* adslot */
-.adslot{margin:16px auto;border:1.5px dashed #E6D5C3;border-radius:18px;background:repeating-linear-gradient(135deg,#FFFBF6,#FFFBF6 12px,#FFF6EC 12px,#FFF6EC 24px);
+.adslot{margin:16px auto;border:1.5px dashed #E6D5C3;border-radius:18px;
   padding:18px 14px;text-align:center;color:var(--dim)}
 .adslot b{display:block;font-size:13px;color:var(--txt);margin-bottom:3px}
 .adslot span{font-size:11.5px;line-height:1.7}
@@ -85,7 +85,6 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(255,251,246,.94);bac
 footer{border-top:1px solid var(--line);margin-top:18px;padding:18px 14px 28px;color:var(--dim);font-size:12px}
 footer .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 footer button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;color:var(--txt)}
-/* modal */
 .modal{position:fixed;inset:0;z-index:60;display:none;background:rgba(35,25,18,.5);padding:0}
 .modal.on{display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;position:relative;
@@ -104,7 +103,7 @@ footer button{border:1.5px solid var(--line);background:#fff;border-radius:10px;
 .srow button{flex:1;border:0;border-radius:13px;padding:12px;font-size:13.5px;font-weight:800;cursor:pointer}
 .srow .wa{background:linear-gradient(145deg,#17805a,#22a070);color:#fff}
 .srow .gh{background:#fff;border:1.5px solid var(--line);color:var(--txt)}
-/* form */
+.srow .gd{background:linear-gradient(145deg,#D4AF37,#B8902A);color:#fff}
 .form{padding:16px;display:flex;flex-direction:column;gap:11px}
 .form h2{margin:0;font-size:17px}
 .form label{font-size:12px;font-weight:700;color:var(--dim);display:block;margin-bottom:4px}
@@ -119,16 +118,6 @@ footer button{border:1.5px solid var(--line);background:#fff;border-radius:10px;
 #toast span{background:var(--txt);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:9px 16px;opacity:0;transform:translateY(8px);transition:.2s}
 #toast.on span{opacity:1;transform:none}
 .hidden{display:none!important}
-@media(max-width:700px){
-  .hrow{flex-wrap:wrap}
-  .searchrow{order:3;flex-basis:100%}
-  .brand{flex:1}
-  .banner{flex-direction:column;align-items:stretch}
-  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .ph{height:105px;font-size:40px}
-}
-
-/* ---- premium visual layer ---- */
 body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 60%),radial-gradient(800px 360px at -10% 0,#FFF5DC 0,transparent 55%),var(--bg);background-attachment:fixed}
 .hero{position:relative;overflow:hidden;margin:14px 0 12px;border-radius:26px;padding:22px 18px 18px;color:#fff;
   background:linear-gradient(135deg,#2E2118 0%,#3d2a1c 42%,#B4472A 100%);box-shadow:0 16px 38px rgba(46,33,24,.22)}
@@ -154,13 +143,30 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
 .hero .cta .p3{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .card{box-shadow:0 2px 10px rgba(46,33,24,.05);transition:transform .18s ease,box-shadow .18s ease}
 .card .ph span{filter:drop-shadow(0 6px 10px rgba(46,33,24,.18))}
-.card .ph{border-bottom:1px solid rgba(240,228,216,.7)}
 @media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(46,33,24,.12)}}
 .chip{box-shadow:0 1px 3px rgba(46,33,24,.04)}
 .chip.on{background:linear-gradient(145deg,#2E2118,#4a3021);box-shadow:0 6px 14px rgba(46,33,24,.25)}
 .adslot{background:linear-gradient(135deg,#FFF9F0,#FFF1E2);border-style:dashed}
 .tabbar{display:none}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.row{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12.5px}
+.row b.t{font-size:13px}
+.row .sub{color:var(--dim);font-size:11.5px;margin-top:3px;line-height:1.7}
+.row .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.row .acts button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer;color:var(--txt)}
+.row .acts .ok{background:linear-gradient(145deg,#17805a,#22a070);color:#fff;border:0}
+.row .acts .no{background:#fff;color:var(--accent);border-color:#f3c9bb}
+.secT{font-size:13px;font-weight:800;margin:14px 0 2px}
+.authTabs{display:flex;gap:8px;margin-bottom:10px}
+.authTabs button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px;font-weight:800;font-size:13px;cursor:pointer}
+.authTabs button.on{background:var(--txt);color:#fff;border-color:var(--txt)}
 @media(max-width:760px){
+  .hrow{flex-wrap:wrap}
+  .searchrow{order:3;flex-basis:100%}
+  .brand{flex:1}
+  .hbtns{order:2}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .ph{height:105px;font-size:40px}
   .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:10px;bottom:10px;z-index:40;
     background:rgba(255,251,246,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;
     padding:6px 4px 7px;box-shadow:0 12px 30px rgba(46,33,24,.16)}
@@ -178,33 +184,41 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
 
 <header class="top">
   <div class="hrow">
-    <a class="brand" href="#" aria-label="Souqna — سوقنا">
-      <i>SQ</i>
-      <span>Souqna — سوقنا<small>SOUK · MAROC</small></span>
+    <a class="brand" href="#" id="brandLink">
+      <img src="souqna-logo.webp" alt="Souqna logo">
+      <span><b id="brandT">Souqna</b><small id="brandSub">سوقنا · SOUK MAROC</small></span>
     </a>
     <div class="searchrow">
       <input id="q" type="search" placeholder="شنيو كتقلب عليه؟ (سيارة، دار، آيفون...)" enterkeyhint="search">
-      <select id="citySel" aria-label="المدينة"></select>
+      <select id="citySel" aria-label="city"></select>
       <button id="searchBtn" type="button">قلّب</button>
     </div>
     <div class="hbtns">
-      <button class="hbtn" id="favBtn" type="button">♥ المفضلة<span class="badge hidden" id="favCount">0</span></button>
-      <button class="hbtn" id="shareBtn" type="button">📤 بارطاجي</button>
-      <button class="hbtn post" id="postBtn" type="button">+ زيد إعلان</button>
+      <select class="hbtn lang" id="langSel" aria-label="language">
+        <option value="ar">🇲🇦 العربية</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="es">🇪🇸 Español</option>
+      </select>
+      <button class="hbtn" id="favBtn" type="button">♥ <span id="favLab">المفضلة</span><span class="badge hidden" id="favCount">0</span></button>
+      <button class="hbtn" id="shareBtn" type="button">📤</button>
+      <button class="hbtn post" id="postBtn" type="button">+ <span id="postLab">زيد إعلان</span></button>
+      <button class="hbtn acc" id="accBtn" type="button">👤 <span id="accLab">دخول</span></button>
+      <button class="hbtn install hidden" id="installBtn" type="button">⬇️ <span id="installLab">ثبّت التطبيق</span></button>
     </div>
   </div>
-  <nav class="cats" id="cats" aria-label="التصنيفات"></nav>
+  <nav class="cats" id="cats" aria-label="cats"></nav>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <span class="kicker">🇲🇦 SOUQNA · SOUK MAROC</span>
-    <h1>كلشي كيتباع فالمغرب — <em>بيع وشرا بلا تعقيد</em></h1>
-    <p>سيارات، عقار، موبايلات، دراجات، أثاث، ملابس، شغل وخدمات... زيد إعلانك فابور فـ30 ثانية، ولا قلّب على اللي بغيت قريب منك.</p>
+    <span class="kicker" id="heroKick">🇲🇦 SOUQNA · SOUK MAROC</span>
+    <h1 id="heroTitle">كلشي كيتباع فالمغرب — <em>بيع وشرا بلا تعقيد</em></h1>
+    <p id="heroP">سيارات، عقار، موبايلات، دراجات، أثاث، ملابس، شغل وخدمات... زيد إعلانك فابور فـ30 ثانية، ولا قلّب على اللي بغيت قريب منك.</p>
     <div class="stats">
-      <div class="stat"><b id="hAds">—</b><span>إعلان</span></div>
-      <div class="stat"><b id="hCats">—</b><span>قسم</span></div>
-      <div class="stat"><b id="hCities">—</b><span>مدينة</span></div>
+      <div class="stat"><b id="hAds">—</b><span id="statAds">إعلان</span></div>
+      <div class="stat"><b id="hCats">—</b><span id="statCats">قسم</span></div>
+      <div class="stat"><b id="hCities">—</b><span id="statCities">مدينة</span></div>
     </div>
     <div class="cta">
       <button class="p1" type="button" id="heroPost">+ زيد إعلانك فابور</button>
@@ -216,33 +230,23 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
   <div class="toolbar">
     <span class="count" id="count">—</span>
     <div class="tools">
-      <select id="sortSel" aria-label="الترتيب">
-        <option value="new">📅 الأحدث</option>
-        <option value="cheap">💸 الأرخص</option>
-        <option value="exp">💰 الأغلى</option>
-      </select>
-      <select id="priceSel" aria-label="الثمن">
-        <option value="a">كل الأثمنة</option>
-        <option value="1">< 500 درهم</option>
-        <option value="2">500 – 3 000</option>
-        <option value="3">3 000 – 30 000</option>
-        <option value="4">+ 30 000</option>
-      </select>
+      <select id="sortSel" aria-label="sort"></select>
+      <select id="priceSel" aria-label="price"></select>
     </div>
   </div>
 
   <div class="grid" id="grid"></div>
-  <div class="empty hidden" id="empty"><b>🔎</b>ملقيناش شي حاجة بهاد المواصفات.<br>جرّب كلمة أخرى ولا بدّل المدينة.</div>
+  <div class="empty hidden" id="empty"></div>
 
   <section class="adslot" id="adTop">
-    <b>📢 مساحة إعلانية</b>
-    <span>هنا تتدار إعلانات Google AdSense من بعد ما يتقبل الحساب (كتطلب 18+ — بالاسم ديال الوالد/ة).</span>
+    <b id="adT">📢 مساحة إعلانية</b>
+    <span id="adB">هنا تتدار إعلانات Google AdSense من بعد ما يتقبل الحساب (كتطلب 18+ — بالاسم ديال الوالد/ة).</span>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> Souqna — سوقنا · السوق المغربي للإعلانات المبوبة.</span>
+    <span>© <span id="yr"></span> Souqna <span id="footTxt">· السوق المغربي للإعلانات المبوبة.</span></span>
     <span style="display:flex;gap:8px;flex-wrap:wrap">
       <button type="button" id="earnBtn2">💼 كيفاش نربح</button>
       <button type="button" id="resetBtn">🗑️ رجّع الإعلانات الأصلية</button>
@@ -250,7 +254,6 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
   </div>
 </footer>
 
-<!-- listing detail -->
 <div class="modal" id="detail" role="dialog" aria-modal="true">
   <div class="sheet">
     <button class="close" type="button" data-close="detail">✕</button>
@@ -258,51 +261,49 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
   </div>
 </div>
 
-<!-- post ad -->
 <div class="modal" id="postModal" role="dialog" aria-modal="true">
   <div class="sheet">
     <button class="close" type="button" data-close="postModal">✕</button>
     <form class="form" id="postForm">
-      <h2>+ زيد إعلانك</h2>
+      <h2 id="postH">+ زيد إعلانك</h2>
       <div>
-        <label for="fTitle">العنوان *</label>
+        <label for="fTitle" id="lblTitle">العنوان *</label>
         <input id="fTitle" required maxlength="70" placeholder="مثال: iPhone 13 128GB حالة ممتازة">
       </div>
       <div class="row2">
         <div>
-          <label for="fCat">التصنيف *</label>
+          <label for="fCat" id="lblCat">التصنيف *</label>
           <select id="fCat" required></select>
         </div>
         <div>
-          <label for="fCity">المدينة *</label>
+          <label for="fCity" id="lblCity">المدينة *</label>
           <select id="fCity" required></select>
         </div>
       </div>
       <div class="row2">
         <div>
-          <label for="fPrice">الثمن (درهم) *</label>
+          <label for="fPrice" id="lblPrice">الثمن (درهم) *</label>
           <input id="fPrice" type="number" min="0" step="10" required placeholder="1200">
         </div>
         <div>
-          <label for="fPhone">الهاتف / واتساب</label>
+          <label for="fPhone" id="lblPhone">الهاتف / واتساب</label>
           <input id="fPhone" type="tel" inputmode="tel" placeholder="06XXXXXXXX" maxlength="20">
         </div>
       </div>
       <div>
-        <label for="fDesc">الوصف *</label>
+        <label for="fDesc" id="lblDesc">الوصف *</label>
         <textarea id="fDesc" required maxlength="600" placeholder="وصف مختصر: الحالة، الإكسسوارات، السبب ديال البيع..."></textarea>
       </div>
       <label class="note" style="display:flex;gap:8px;align-items:flex-start;font-weight:600;color:var(--txt)">
         <input type="checkbox" id="fFeat" style="width:auto;margin-top:3px">
-        <span>ميّز الإعلان بـ 20 درهم <small style="color:var(--dim);font-weight:400">— يطلع لفوق وياخد إطار ذهبي. من بعد النشر غادي نوريو لك كيفاش كتخلص.</small></span>
+        <span><span id="lblFeat">ميّز الإعلان بـ 20 درهم</span> <small id="lblFeatSub" style="color:var(--dim);font-weight:400">— يطلع لفوق وياخد إطار ذهبي.</small></span>
       </label>
-      <button class="submit" type="submit">نشر الإعلان</button>
-      <p class="note">الإعلانات كتسجّل فالهاتف ديالك (بلا سيرفر) وكتبان لك انت. ما تدخّلش معلومات حساسة.</p>
+      <button class="submit" type="submit" id="submitPost">نشر الإعلان</button>
+      <p class="note" id="postNote">الإعلانات كتسجّل فالهاتف ديالك (بلا سيرفر). ما تدخّلش معلومات حساسة.</p>
     </form>
   </div>
 </div>
 
-<!-- earn -->
 <div class="modal" id="earnModal" role="dialog" aria-modal="true">
   <div class="sheet">
     <button class="close" type="button" data-close="earnModal">✕</button>
@@ -310,7 +311,6 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
   </div>
 </div>
 
-<!-- share -->
 <div class="modal" id="shareModal" role="dialog" aria-modal="true">
   <div class="sheet">
     <button class="close" type="button" data-close="shareModal">✕</button>
@@ -318,105 +318,431 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
   </div>
 </div>
 
-<nav class="tabbar" aria-label="التنقل">
-  <button type="button" data-tab="home" class="on">🏠<span>الرئيسية</span></button>
-  <button type="button" data-tab="cats">🧭<span>الأقسام</span></button>
-  <button type="button" class="mid" id="tabPost" aria-label="زيد إعلان">+</button>
-  <button type="button" data-tab="fav">♥<span>المفضلة</span></button>
-  <button type="button" data-tab="share">📤<span>بارطاجي</span></button>
+<div class="modal" id="authModal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button class="close" type="button" data-close="authModal">✕</button>
+    <div class="sbody" id="authBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="accModal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button class="close" type="button" data-close="accModal">✕</button>
+    <div class="sbody" id="accBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="orderModal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button class="close" type="button" data-close="orderModal">✕</button>
+    <div class="sbody" id="orderBody"></div>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="nav">
+  <button type="button" data-tab="home" class="on">🏠<span id="tabHome">الرئيسية</span></button>
+  <button type="button" data-tab="cats">🧭<span id="tabCats">الأقسام</span></button>
+  <button type="button" class="mid" id="tabPost" aria-label="post">+</button>
+  <button type="button" data-tab="fav">♥<span id="tabFav">المفضلة</span></button>
+  <button type="button" data-tab="share">📤<span id="tabShare">بارطاجي</span></button>
 </nav>
 <div id="toast"><span id="toastTxt"></span></div>
 
 <script>
 (() => {
   'use strict';
-  const LS_L = 'mb_listings_v2', LS_F = 'mb_favs_v2';
+  const LS = { L: 'sq_listings_v1', F: 'sq_favs_v1', U: 'sq_users_v1', S: 'sq_session_v1', O: 'sq_orders_v1', G: 'sq_lang_v1' };
+
+  /* ---------------- i18n ---------------- */
+  const L = {
+    ar: {
+      docTitle: 'Souqna — سوقنا | السوق المغربي للإعلانات المبوبة',
+      brand: 'Souqna', brandSub: 'سوقنا · SOUK MAROC',
+      ph: 'شنيو كتقلب عليه؟ (سيارة، دار، آيفون...)', search: 'قلّب', fav: 'المفضلة', post: 'زيد إعلان',
+      login: 'دخول', logout: 'خروج', account: 'حسابي', install: 'ثبّت التطبيق',
+      installHint: 'من قائمة المتصفح: «إضافة إلى الشاشة الرئيسية» 📲',
+      kicker: '🇲🇦 SOUQNA · SOUK MAROC',
+      heroT1: 'كلشي كيتباع فالمغرب —', heroT2: 'بيع وشرا بلا تعقيد',
+      heroP: 'سيارات، عقار، موبايلات، دراجات، أثاث، ملابس، شغل وخدمات... زيد إعلانك فابور فـ30 ثانية، ولا قلّب على اللي بغيت قريب منك.',
+      statAds: 'إعلان', statCats: 'قسم', statCities: 'مدينة',
+      ctaPost: '+ زيد إعلانك فابور', ctaShare: '📤 بارطاجي السوق', ctaEarn: '💼 كيفاش نربح',
+      sortNew: '📅 الأحدث', sortCheap: '💸 الأرخص', sortExp: '💰 الأغلى',
+      pAll: 'كل الأثمنة', p1: 'أقل من 500', p2: '500 – 3 000', p3: '3 000 – 30 000', p4: '+ 30 000',
+      allCities: 'كل المدن',
+      emptyT: 'ملقيناش شي حاجة', emptyB: 'جرّب كلمة أخرى ولا بدّل المدينة.',
+      adT: '📢 مساحة إعلانية', adB: 'هنا تتدار إعلانات Google AdSense من بعد ما يتقبل الحساب (كتطلب 18+ — بالاسم ديال الوالد/ة).',
+      foot: '· السوق المغربي للإعلانات المبوبة.',
+      wa: '📱 واتساب', order: '🛒 اطلب / شري', favAdd: '♡ زيد للمفضلة', favIn: '♥ فالمفضلة',
+      feat: '⭐ ميّز بـ20 درهم', shareAd: '📤 بارطاجي', yourAd: 'هاد الإعلان ديالك', del: '🗑️ حيد',
+      postTitle: '+ زيد إعلانك', fTitle: 'العنوان *', fTitlePh: 'مثال: iPhone 13 128GB حالة ممتازة',
+      fCat: 'التصنيف *', fCity: 'المدينة *', fPrice: 'الثمن (درهم) *', fPhone: 'الهاتف / واتساب',
+      fDesc: 'الوصف *', fDescPh: 'وصف مختصر: الحالة، الإكسسوارات، السبب ديال البيع...',
+      fFeat: 'ميّز الإعلان بـ 20 درهم', fFeatSub: '— يطلع لفوق وياخد إطار ذهبي.', publish: 'نشر الإعلان',
+      postNote: 'الإعلانات كتسجّل فالهاتف ديالك (بلا سيرفر). ما تدخّلش معلومات حساسة.',
+      tPosted: '✅ تنشر الإعلان', tFill: 'عمر العنوان والوصف 🙏', tLoginFirst: 'سجّل دخولك باش تكمّل',
+      tCopied: '✅ تنسخ الرابط', tFavOn: '♥ غير المفضلة', tFavOff: 'غادي نوريو كلشي',
+      tWelcome: 'مرحبا بيك 👋', tBadLogin: 'الرقم ولا كلمة السر غالطة', tRegOk: '✅ تسجل الحساب',
+      tExists: 'هاد الرقم مسجل من قبل', tOrdered: '✅ صيفطنا الطلب للبايع', tOwnAd: 'ما تقدرش تطلب إعلانك',
+      tDeleted: '🗑️ تحيد الإعلان', tAccepted: '✅ قبلتي الطلب', tRefused: '❌ رفضتي الطلب', tDone: '✅ تم البيع',
+      tNeedFields: 'عمر الخانات 🙏', tOrderGone: 'هاد الإعلان ما بقاش',
+      shareTitle: '📤 بارطاجي Souqna', shWa: '💬 واتساب', shTg: '✈️ تيليغرام', shFb: '📘 فيسبوك', shCopy: '📋 نسخ الرابط',
+      shareDefault: 'Souqna — سوقنا: سوق مغربي بحال Avito — سيارات، عقار، موبايلات وأكثر 🇲🇦',
+      authLogin: 'دخول', authReg: 'تسجيل جديد', aPhone: 'الرقم (هاتف)', aName: 'الاسم', aPass: 'كلمة السر',
+      aDoLogin: 'دخول', aDoReg: 'سجّلني', aNeedPhone: 'عمر الرقم وكلمة السر',
+      aNote: 'الحساب كيتسجل فالهاتف ديالك برك.',
+      accTitle: '👤 حسابي', myAds: 'إعلاناتي', myOrders: 'الطلبات ديالي', incOrders: 'طلبات على إعلاناتي',
+      noAds: 'مازال ما زدتي حتى إعلان', noOrders: 'مازال ما طلبتي حتى حاجة', noIncoming: 'مازال ما وصلات حتى طلب',
+      buyer: 'المشتري', note: 'ملاحظة', qty: 'الكمية',
+      orderTitle: '🛒 اطلب هاد الإعلان', oQty: 'الكمية', oNote: 'ملاحظة للبايع (اختياري)',
+      oNotePh: 'مثال: بغيت نشوفو غدا...', oSend: 'صيفط الطلب',
+      accept: 'قبول', refuse: 'رفض', markDone: 'تم البيع',
+      earnTitle: '💼 كيفاش تربح من Souqna', earnP: '3 طرق واقعية:',
+      earn1T: '1) الإعلان المميز — 20 درهم ⭐', earn1B: 'الطالب كيصيفط 20 درهم (كاش/تحويل) ونتا كتميّز الإعلان من «حسابي».',
+      earn2T: '2) إعلانات Google AdSense 📢', earn2B: 'خاصك حساب AdSense (18+ باسم الوالد/ة) + ترافيك.',
+      earn3T: '3) إعلانات المحلات 🏪', earn3B: '50 درهم/شهر للمحل باش يبان فالصفحة الرئيسية.',
+      earnNote: '⚠️ باش تربح بجد خاصك دومين خاص + ترافيك + حساب الوالد/ة.',
+      ok: 'واخا', reset: '🗑️ رجّع الإعلانات الأصلية', resetT: 'رجعت الإعلانات الأصلية',
+      tabHome: 'الرئيسية', tabCats: 'الأقسام', tabFav: 'المفضلة', tabShare: 'بارطاجي',
+      onReq: 'على الأخبار', cur: 'درهم', featTag: '⭐ مميز',
+      ago: d => d <= 0 ? 'اليوم' : d === 1 ? 'أمس' : 'منذ ' + d + ' أيام',
+      cnt: (n, t) => `${n} إعلان • ${t} المجموع`,
+      status: s => s === 'done' ? '✅ تم' : s === 'refused' ? '❌ مرفوض' : s === 'accepted' ? '✅ مقبول' : '⏳ قيد الانتظار'
+    },
+    fr: {
+      docTitle: 'Souqna — سوقنا | Petites annonces au Maroc',
+      brand: 'Souqna', brandSub: 'سوقنا · SOUK MAROC',
+      ph: 'Que cherchez-vous ? (voiture, maison, iPhone...)', search: 'Chercher', fav: 'Favoris', post: 'Annonce',
+      login: 'Connexion', logout: 'Déconnexion', account: 'Mon compte', install: 'Installer l\'app',
+      installHint: 'Menu du navigateur : « Ajouter à l\'écran d\'accueil » 📲',
+      kicker: '🇲🇦 SOUQNA · SOUK MAROC',
+      heroT1: 'Tout se vend au Maroc —', heroT2: 'acheter & vendre sans complication',
+      heroP: 'Voitures, immobilier, téléphones, vélos, meubles, vêtements, emploi et services... Déposez votre annonce gratuitement en 30 secondes.',
+      statAds: 'annonces', statCats: 'catégories', statCities: 'villes',
+      ctaPost: '+ Déposer une annonce', ctaShare: '📤 Partager Souqna', ctaEarn: '💼 Comment gagner',
+      sortNew: '📅 Récent', sortCheap: '💸 Moins cher', sortExp: '💰 Plus cher',
+      pAll: 'Tous les prix', p1: '< 500', p2: '500 – 3 000', p3: '3 000 – 30 000', p4: '+ 30 000',
+      allCities: 'Toutes les villes',
+      emptyT: 'Aucun résultat', emptyB: 'Essayez un autre mot ou changez de ville.',
+      adT: '📢 Espace publicitaire', adB: 'Emplacement Google AdSense (compte 18+ au nom du parent).',
+      foot: '· Petites annonces au Maroc.',
+      wa: '📱 WhatsApp', order: '🛒 Commander', favAdd: '♡ Ajouter aux favoris', favIn: '♥ Dans les favoris',
+      feat: '⭐ Mettre en avant (20 DH)', shareAd: '📤 Partager', yourAd: 'C\'est votre annonce', del: '🗑️ Supprimer',
+      postTitle: '+ Nouvelle annonce', fTitle: 'Titre *', fTitlePh: 'Ex : iPhone 13 128GB très bon état',
+      fCat: 'Catégorie *', fCity: 'Ville *', fPrice: 'Prix (DH) *', fPhone: 'Téléphone / WhatsApp',
+      fDesc: 'Description *', fDescPh: 'Description courte : état, accessoires, raison de la vente...',
+      fFeat: 'Mettre en avant pour 20 DH', fFeatSub: '— remonte en haut avec un cadre doré.', publish: 'Publier l\'annonce',
+      postNote: 'Les annonces sont enregistrées sur votre téléphone (sans serveur). N\'entrez pas d\'informations sensibles.',
+      tPosted: '✅ Annonce publiée', tFill: 'Remplissez titre et description 🙏', tLoginFirst: 'Connectez-vous pour continuer',
+      tCopied: '✅ Lien copié', tFavOn: '♥ Favoris uniquement', tFavOff: 'Afficher tout',
+      tWelcome: 'Bienvenue 👋', tBadLogin: 'Numéro ou mot de passe incorrect', tRegOk: '✅ Compte créé',
+      tExists: 'Ce numéro est déjà inscrit', tOrdered: '✅ Commande envoyée au vendeur', tOwnAd: 'Impossible de commander votre annonce',
+      tDeleted: '🗑️ Annonce supprimée', tAccepted: '✅ Commande acceptée', tRefused: '❌ Commande refusée', tDone: '✅ Vendu',
+      tNeedFields: 'Remplissez les champs 🙏', tOrderGone: 'Annonce introuvable',
+      shareTitle: '📤 Partager Souqna', shWa: '💬 WhatsApp', shTg: '✈️ Telegram', shFb: '📘 Facebook', shCopy: '📋 Copier le lien',
+      shareDefault: 'Souqna — سوقنا : petites annonces au Maroc — voitures, immobilier, téléphones... 🇲🇦',
+      authLogin: 'Connexion', authReg: 'Créer un compte', aPhone: 'Numéro (téléphone)', aName: 'Nom', aPass: 'Mot de passe',
+      aDoLogin: 'Se connecter', aDoReg: 'Créer', aNeedPhone: 'Entrez numéro et mot de passe',
+      aNote: 'Le compte est enregistré sur ce téléphone uniquement.',
+      accTitle: '👤 Mon compte', myAds: 'Mes annonces', myOrders: 'Mes commandes', incOrders: 'Commandes reçues',
+      noAds: 'Aucune annonce pour l\'instant', noOrders: 'Aucune commande', noIncoming: 'Aucune commande reçue',
+      buyer: 'Acheteur', note: 'Note', qty: 'Quantité',
+      orderTitle: '🛒 Commander cette annonce', oQty: 'Quantité', oNote: 'Note au vendeur (optionnel)',
+      oNotePh: 'Ex : je veux voir demain...', oSend: 'Envoyer',
+      accept: 'Accepter', refuse: 'Refuser', markDone: 'Marquer vendu',
+      earnTitle: '💼 Comment gagner avec Souqna', earnP: '3 pistes réalistes :',
+      earn1T: '1) Annonce mise en avant — 20 DH ⭐', earn1B: 'L\'acheteur paie 20 DH (cash/virement), vous mettez en avant depuis « Mon compte ».',
+      earn2T: '2) Google AdSense 📢', earn2B: 'Compte AdSense (18+ au nom du parent) + trafic.',
+      earn3T: '3) Annonces de commerces 🏪', earn3B: '50 DH/mois pour apparaître sur la page d\'accueil.',
+      earnNote: '⚠️ Il faut un domaine propre + du trafic + le compte du parent.',
+      ok: 'OK', reset: '🗑️ Réinitialiser', resetT: 'Annonces réinitialisées',
+      tabHome: 'Accueil', tabCats: 'Catégories', tabFav: 'Favoris', tabShare: 'Partager',
+      onReq: 'Sur demande', cur: 'DH', featTag: '⭐ À la une',
+      ago: d => d <= 0 ? 'Aujourd\'hui' : d === 1 ? 'Hier' : 'Il y a ' + d + ' j',
+      cnt: (n, t) => `${n} annonces • ${t} au total`,
+      status: s => s === 'done' ? '✅ Terminé' : s === 'refused' ? '❌ Refusé' : s === 'accepted' ? '✅ Accepté' : '⏳ En attente'
+    },
+    en: {
+      docTitle: 'Souqna — سوقنا | Morocco classifieds',
+      brand: 'Souqna', brandSub: 'سوقنا · SOUK MAROC',
+      ph: 'What are you looking for? (car, house, iPhone...)', search: 'Search', fav: 'Favorites', post: 'Post ad',
+      login: 'Sign in', logout: 'Sign out', account: 'My account', install: 'Install app',
+      installHint: 'Browser menu: "Add to Home screen" 📲',
+      kicker: '🇲🇦 SOUQNA · SOUK MAROC',
+      heroT1: 'Everything sells in Morocco —', heroT2: 'buy & sell made simple',
+      heroP: 'Cars, real estate, phones, bikes, furniture, clothes, jobs and services... Post your ad free in 30 seconds.',
+      statAds: 'ads', statCats: 'categories', statCities: 'cities',
+      ctaPost: '+ Post an ad free', ctaShare: '📤 Share Souqna', ctaEarn: '💼 How to earn',
+      sortNew: '📅 Newest', sortCheap: '💸 Cheapest', sortExp: '💰 Most expensive',
+      pAll: 'All prices', p1: '< 500', p2: '500 – 3,000', p3: '3,000 – 30,000', p4: '+ 30,000',
+      allCities: 'All cities',
+      emptyT: 'Nothing found', emptyB: 'Try another keyword or change the city.',
+      adT: '📢 Ad space', adB: 'Google AdSense slot (18+ account in a parent\'s name).',
+      foot: '· Morocco classifieds.',
+      wa: '📱 WhatsApp', order: '🛒 Order / Buy', favAdd: '♡ Add to favorites', favIn: '♥ In favorites',
+      feat: '⭐ Feature for 20 DH', shareAd: '📤 Share', yourAd: 'This is your ad', del: '🗑️ Delete',
+      postTitle: '+ Post your ad', fTitle: 'Title *', fTitlePh: 'e.g. iPhone 13 128GB great condition',
+      fCat: 'Category *', fCity: 'City *', fPrice: 'Price (DH) *', fPhone: 'Phone / WhatsApp',
+      fDesc: 'Description *', fDescPh: 'Short description: condition, accessories, reason for selling...',
+      fFeat: 'Feature the ad for 20 DH', fFeatSub: '— moves to top with a golden frame.', publish: 'Publish ad',
+      postNote: 'Ads are stored on your phone only (no server). Do not enter sensitive info.',
+      tPosted: '✅ Ad published', tFill: 'Please fill title and description 🙏', tLoginFirst: 'Sign in to continue',
+      tCopied: '✅ Link copied', tFavOn: '♥ Favorites only', tFavOff: 'Showing everything',
+      tWelcome: 'Welcome 👋', tBadLogin: 'Wrong number or password', tRegOk: '✅ Account created',
+      tExists: 'This number is already registered', tOrdered: '✅ Order sent to the seller', tOwnAd: 'You cannot order your own ad',
+      tDeleted: '🗑️ Ad deleted', tAccepted: '✅ Order accepted', tRefused: '❌ Order refused', tDone: '✅ Marked sold',
+      tNeedFields: 'Please fill the fields 🙏', tOrderGone: 'Ad not found',
+      shareTitle: '📤 Share Souqna', shWa: '💬 WhatsApp', shTg: '✈️ Telegram', shFb: '📘 Facebook', shCopy: '📋 Copy link',
+      shareDefault: 'Souqna — سوقنا: Morocco classifieds — cars, real estate, phones and more 🇲🇦',
+      authLogin: 'Sign in', authReg: 'Create account', aPhone: 'Phone number', aName: 'Name', aPass: 'Password',
+      aDoLogin: 'Sign in', aDoReg: 'Create', aNeedPhone: 'Enter number and password',
+      aNote: 'The account is stored on this phone only.',
+      accTitle: '👤 My account', myAds: 'My ads', myOrders: 'My orders', incOrders: 'Orders on my ads',
+      noAds: 'No ads yet', noOrders: 'No orders yet', noIncoming: 'No incoming orders yet',
+      buyer: 'Buyer', note: 'Note', qty: 'Quantity',
+      orderTitle: '🛒 Order this ad', oQty: 'Quantity', oNote: 'Note for seller (optional)',
+      oNotePh: 'e.g. I want to see it tomorrow...', oSend: 'Send order',
+      accept: 'Accept', refuse: 'Refuse', markDone: 'Mark sold',
+      earnTitle: '💼 How to earn with Souqna', earnP: '3 realistic ways:',
+      earn1T: '1) Featured ad — 20 DH ⭐', earn1B: 'Buyer pays 20 DH (cash/transfer), you feature the ad from "My account".',
+      earn2T: '2) Google AdSense 📢', earn2B: 'Needs an AdSense account (18+ in parent\'s name) + traffic.',
+      earn3T: '3) Shop ads 🏪', earn3B: '50 DH/month to appear on the home page.',
+      earnNote: '⚠️ You need your own domain + traffic + the parent\'s account.',
+      ok: 'OK', reset: '🗑️ Reset default ads', resetT: 'Default ads restored',
+      tabHome: 'Home', tabCats: 'Categories', tabFav: 'Favorites', tabShare: 'Share',
+      onReq: 'On request', cur: 'MAD', featTag: '⭐ Featured',
+      ago: d => d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : d + ' days ago',
+      cnt: (n, t) => `${n} ads • ${t} total`,
+      status: s => s === 'done' ? '✅ Done' : s === 'refused' ? '❌ Refused' : s === 'accepted' ? '✅ Accepted' : '⏳ Pending'
+    },
+    es: {
+      docTitle: 'Souqna — سوقنا | Anuncios clasificados en Marruecos',
+      brand: 'Souqna', brandSub: 'سوقنا · SOUK MAROC',
+      ph: '¿Qué buscas? (coche, casa, iPhone...)', search: 'Buscar', fav: 'Favoritos', post: 'Anuncio',
+      login: 'Entrar', logout: 'Salir', account: 'Mi cuenta', install: 'Instalar app',
+      installHint: 'Menú del navegador: «Añadir a pantalla de inicio» 📲',
+      kicker: '🇲🇦 SOUQNA · SOUK MAROC',
+      heroT1: 'Todo se vende en Marruecos —', heroT2: 'comprar y vender fácil',
+      heroP: 'Coches, inmuebles, móviles, bicis, muebles, ropa, empleo y servicios... Publica tu anuncio gratis en 30 segundos.',
+      statAds: 'anuncios', statCats: 'categorías', statCities: 'ciudades',
+      ctaPost: '+ Publicar anuncio gratis', ctaShare: '📤 Compartir Souqna', ctaEarn: '💼 Cómo ganar',
+      sortNew: '📅 Recientes', sortCheap: '💸 Más baratos', sortExp: '💰 Más caros',
+      pAll: 'Todos los precios', p1: '< 500', p2: '500 – 3 000', p3: '3 000 – 30 000', p4: '+ 30 000',
+      allCities: 'Todas las ciudades',
+      emptyT: 'Sin resultados', emptyB: 'Prueba otra palabra o cambia de ciudad.',
+      adT: '📢 Espacio publicitario', adB: 'Espacio de Google AdSense (cuenta 18+ a nombre del padre/madre).',
+      foot: '· Anuncios clasificados en Marruecos.',
+      wa: '📱 WhatsApp', order: '🛒 Pedir / Comprar', favAdd: '♡ Añadir a favoritos', favIn: '♥ En favoritos',
+      feat: '⭐ Destacar por 20 DH', shareAd: '📤 Compartir', yourAd: 'Este anuncio es tuyo', del: '🗑️ Borrar',
+      postTitle: '+ Nuevo anuncio', fTitle: 'Título *', fTitlePh: 'Ej: iPhone 13 128GB buen estado',
+      fCat: 'Categoría *', fCity: 'Ciudad *', fPrice: 'Precio (DH) *', fPhone: 'Teléfono / WhatsApp',
+      fDesc: 'Descripción *', fDescPh: 'Descripción breve: estado, accesorios, motivo de venta...',
+      fFeat: 'Destacar el anuncio por 20 DH', fFeatSub: '— sube arriba con marco dorado.', publish: 'Publicar anuncio',
+      postNote: 'Los anuncios se guardan solo en tu teléfono (sin servidor). No pongas datos sensibles.',
+      tPosted: '✅ Anuncio publicado', tFill: 'Rellena título y descripción 🙏', tLoginFirst: 'Inicia sesión para continuar',
+      tCopied: '✅ Enlace copiado', tFavOn: '♥ Solo favoritos', tFavOff: 'Mostrar todo',
+      tWelcome: 'Bienvenido 👋', tBadLogin: 'Número o contraseña incorrectos', tRegOk: '✅ Cuenta creada',
+      tExists: 'Este número ya está registrado', tOrdered: '✅ Pedido enviado al vendedor', tOwnAd: 'No puedes pedir tu propio anuncio',
+      tDeleted: '🗑️ Anuncio borrado', tAccepted: '✅ Pedido aceptado', tRefused: '❌ Pedido rechazado', tDone: '✅ Marcado como vendido',
+      tNeedFields: 'Rellena los campos 🙏', tOrderGone: 'Anuncio no encontrado',
+      shareTitle: '📤 Compartir Souqna', shWa: '💬 WhatsApp', shTg: '✈️ Telegram', shFb: '📘 Facebook', shCopy: '📋 Copiar enlace',
+      shareDefault: 'Souqna — سوقنا: clasificados de Marruecos — coches, inmuebles, móviles y más 🇲🇦',
+      authLogin: 'Entrar', authReg: 'Crear cuenta', aPhone: 'Número (teléfono)', aName: 'Nombre', aPass: 'Contraseña',
+      aDoLogin: 'Entrar', aDoReg: 'Crear', aNeedPhone: 'Pon número y contraseña',
+      aNote: 'La cuenta se guarda solo en este teléfono.',
+      accTitle: '👤 Mi cuenta', myAds: 'Mis anuncios', myOrders: 'Mis pedidos', incOrders: 'Pedidos recibidos',
+      noAds: 'Aún no tienes anuncios', noOrders: 'Aún no has pedido nada', noIncoming: 'Aún no hay pedidos',
+      buyer: 'Comprador', note: 'Nota', qty: 'Cantidad',
+      orderTitle: '🛒 Pedir este anuncio', oQty: 'Cantidad', oNote: 'Nota para el vendedor (opcional)',
+      oNotePh: 'Ej: quiero verlo mañana...', oSend: 'Enviar pedido',
+      accept: 'Aceptar', refuse: 'Rechazar', markDone: 'Marcar vendido',
+      earnTitle: '💼 Cómo ganar con Souqna', earnP: '3 formas realistas:',
+      earn1T: '1) Anuncio destacado — 20 DH ⭐', earn1B: 'El comprador paga 20 DH (efectivo/transferencia) y tú destacas desde «Mi cuenta».',
+      earn2T: '2) Google AdSense 📢', earn2B: 'Necesitas cuenta AdSense (18+ a nombre del padre/madre) + tráfico.',
+      earn3T: '3) Anuncios de tiendas 🏪', earn3B: '50 DH/mes para aparecer en la portada.',
+      earnNote: '⚠️ Necesitas dominio propio + tráfico + la cuenta del padre/madre.',
+      ok: 'OK', reset: '🗑️ Restaurar anuncios', resetT: 'Anuncios restaurados',
+      tabHome: 'Inicio', tabCats: 'Categorías', tabFav: 'Favoritos', tabShare: 'Compartir',
+      onReq: 'A consultar', cur: 'MAD', featTag: '⭐ Destacado',
+      ago: d => d <= 0 ? 'Hoy' : d === 1 ? 'Ayer' : 'Hace ' + d + ' días',
+      cnt: (n, t) => `${n} anuncios • ${t} en total`,
+      status: s => s === 'done' ? '✅ Hecho' : s === 'refused' ? '❌ Rechazado' : s === 'accepted' ? '✅ Aceptado' : '⏳ Pendiente'
+    }
+  };
+
+  /* ---------------- data ---------------- */
   const CATS = [
-    { id: 'all',   label: 'الكل',            icon: '✨' },
-    { id: 'cars',  label: 'سيارات',          icon: '🚗' },
-    { id: 'moto',  label: 'دراجات نارية',    icon: '🏍️' },
-    { id: 'parts', label: 'قطع غيار',        icon: '🔧' },
-    { id: 'home',  label: 'عقار',            icon: '🏠' },
-    { id: 'phone', label: 'موبايلات',        icon: '📱' },
-    { id: 'elec',  label: 'كمبيوتر وإلكترونيات', icon: '💻' },
-    { id: 'cloth', label: 'ملابس',           icon: '👕' },
-    { id: 'shoes', label: 'أحذية وشنط',      icon: '👟' },
-    { id: 'watch', label: 'ساعات ومجوهرات',  icon: '⌚' },
-    { id: 'house', label: 'أثاث وديكور',     icon: '🛋️' },
-    { id: 'kitchen', label: 'كوزينة ومنزل',  icon: '🍳' },
-    { id: 'beauty', label: 'جمال وعناية',    icon: '💄' },
-    { id: 'baby',  label: 'بيبي ودراري',     icon: '🧸' },
-    { id: 'sport', label: 'رياضة ودراجات',   icon: '⚽' },
-    { id: 'games', label: 'ألعاب فيديو',     icon: '🎮' },
-    { id: 'books', label: 'كتب وموسيقى',     icon: '🎵' },
-    { id: 'animals', label: 'حيوانات',       icon: '🐾' },
-    { id: 'food',  label: 'ماكلة وفلاحة',    icon: '🌾' },
-    { id: 'build', label: 'مواد البناء',     icon: '🧱' },
-    { id: 'jobs',  label: 'شغل',             icon: '💼' },
-    { id: 'serv',  label: 'خدمات',           icon: '🛠️' },
-    { id: 'other', label: 'أخرى',            icon: '📦' }
-  ]; const CITIES = ['الدار البيضاء','الرباط','مراكش','فاس','طنجة','أكادير','مكناس','أوجدة','الجديدة','تطوان','القنيطرة','بني ملال'];
-  const TONES = ['#FFE9DA','#E8F5E9','#E3F2FD','#F3E5F5','#FFF8E1','#FCE4EC','#E0F7FA','#EDE7F6'];
+    { id: 'all', icon: '✨', n: { ar: 'الكل', fr: 'Tout', en: 'All', es: 'Todo' } },
+    { id: 'cars', icon: '🚗', n: { ar: 'سيارات', fr: 'Voitures', en: 'Cars', es: 'Coches' } },
+    { id: 'moto', icon: '🏍️', n: { ar: 'دراجات نارية', fr: 'Motos', en: 'Motorbikes', es: 'Motos' } },
+    { id: 'parts', icon: '🔧', n: { ar: 'قطع غيار', fr: 'Pièces auto', en: 'Car parts', es: 'Repuestos' } },
+    { id: 'home', icon: '🏠', n: { ar: 'عقار', fr: 'Immobilier', en: 'Real estate', es: 'Inmuebles' } },
+    { id: 'phone', icon: '📱', n: { ar: 'موبايلات', fr: 'Téléphones', en: 'Phones', es: 'Móviles' } },
+    { id: 'elec', icon: '💻', n: { ar: 'كمبيوتر وإلكترونيات', fr: 'Informatique & électronique', en: 'Computers & electronics', es: 'Informática y electrónica' } },
+    { id: 'cloth', icon: '👕', n: { ar: 'ملابس', fr: 'Vêtements', en: 'Clothing', es: 'Ropa' } },
+    { id: 'shoes', icon: '👟', n: { ar: 'أحذية وشنط', fr: 'Chaussures & sacs', en: 'Shoes & bags', es: 'Zapatos y bolsos' } },
+    { id: 'watch', icon: '⌚', n: { ar: 'ساعات ومجوهرات', fr: 'Montres & bijoux', en: 'Watches & jewelry', es: 'Relojes y joyas' } },
+    { id: 'house', icon: '🛋️', n: { ar: 'أثاث وديكور', fr: 'Meubles & déco', en: 'Furniture & decor', es: 'Muebles y decoración' } },
+    { id: 'kitchen', icon: '🍳', n: { ar: 'كوزينة ومنزل', fr: 'Cuisine & maison', en: 'Kitchen & home', es: 'Cocina y hogar' } },
+    { id: 'beauty', icon: '💄', n: { ar: 'جمال وعناية', fr: 'Beauté & soins', en: 'Beauty & care', es: 'Belleza y cuidado' } },
+    { id: 'baby', icon: '🧸', n: { ar: 'بيبي ودراري', fr: 'Bébé & enfants', en: 'Baby & kids', es: 'Bebés y niños' } },
+    { id: 'sport', icon: '⚽', n: { ar: 'رياضة ودراجات', fr: 'Sport & vélos', en: 'Sports & bikes', es: 'Deportes y bicis' } },
+    { id: 'games', icon: '🎮', n: { ar: 'ألعاب فيديو', fr: 'Jeux vidéo', en: 'Video games', es: 'Videojuegos' } },
+    { id: 'books', icon: '🎵', n: { ar: 'كتب وموسيقى', fr: 'Livres & musique', en: 'Books & music', es: 'Libros y música' } },
+    { id: 'animals', icon: '🐾', n: { ar: 'حيوانات', fr: 'Animaux', en: 'Animals', es: 'Animales' } },
+    { id: 'food', icon: '🌾', n: { ar: 'ماكلة وفلاحة', fr: 'Alimentation & agriculture', en: 'Food & farming', es: 'Comida y agricultura' } },
+    { id: 'build', icon: '🧱', n: { ar: 'مواد البناء', fr: 'Matériaux de construction', en: 'Building materials', es: 'Materiales de construcción' } },
+    { id: 'jobs', icon: '💼', n: { ar: 'شغل', fr: 'Emploi', en: 'Jobs', es: 'Empleo' } },
+    { id: 'serv', icon: '🛠️', n: { ar: 'خدمات', fr: 'Services', en: 'Services', es: 'Servicios' } },
+    { id: 'other', icon: '📦', n: { ar: 'أخرى', fr: 'Autres', en: 'Other', es: 'Otros' } }
+  ];
+
+  const CITIES = [
+    ['الدار البيضاء', 'Casablanca'], ['الرباط', 'Rabat'], ['مراكش', 'Marrakech'], ['فاس', 'Fès'], ['طنجة', 'Tanger'],
+    ['أكادير', 'Agadir'], ['مكناس', 'Meknès'], ['أوجدة', 'Oujda'], ['القنيطرة', 'Kénitra'], ['تطوان', 'Tétouan'],
+    ['سلا', 'Salé'], ['تمارة', 'Témara'], ['المحمدية', 'Mohammedia'], ['آسفي', 'Safi'], ['الجديدة', 'El Jadida'],
+    ['بني ملال', 'Beni Mellal'], ['الناظور', 'Nador'], ['خريبكة', 'Khouribga'], ['سطات', 'Settat'], ['العرائش', 'Larache'],
+    ['القصر الكبير', 'Ksar El Kebir'], ['برشيد', 'Berrechid'], ['الخميسات', 'Khémisset'], ['الرشيدية', 'Errachidia'], ['ورزازات', 'Ouarzazate'],
+    ['الصويرة', 'Essaouira'], ['تارودانت', 'Taroudant'], ['واد زم', 'Oued Zem'], ['الفقيه بن صالح', 'Fquih Ben Salah'], ['تازة', 'Taza'],
+    ['وزان', 'Ouezzane'], ['جرسيف', 'Guercif'], ['تنغير', 'Tinghir'], ['سيدي قاسم', 'Sidi Kacem'], ['سيدي سليمان', 'Sidi Slimane'],
+    ['أزرو', 'Azrou'], ['ميدلت', 'Midelt'], ['صفرو', 'Sefrou'], ['تاوريرت', 'Taourirt'], ['بركان', 'Berkane'],
+    ['أولاد تايمة', 'Oulad Teima'], ['سيدي بنور', 'Sidi Bennour'], ['اليوسفية', 'Youssoufia'], ['مارتيل', 'Martil'], ['أيت ملول', 'Aït Melloul'],
+    ['إنزكان', 'Inezgane'], ['الدشيرة', 'Dcheira'], ['بنسليمان', 'Benslimane'], ['بوزنيقة', 'Bouznika'], ['الصخيرات', 'Skhirat'],
+    ['شفشاون', 'Chefchaouen'], ['أصيلة', 'Asilah'], ['الحسيمة', 'Al Hoceima'], ['إمزورن', 'Imzouren'], ['زاكورة', 'Zagora'],
+    ['أرفود', 'Erfoud'], ['بوجدور', 'Boujdour'], ['الداخلة', 'Dakhla'], ['العيون', 'Laâyoune'], ['السمارة', 'Smara'],
+    ['كلميم', 'Guelmim'], ['طانطان', 'Tan-Tan'], ['سيدي إفني', 'Sidi Ifni'], ['خنيفرة', 'Khénifra'], ['سوق أربعاء الغرب', 'Souk El Arbaa'],
+    ['مشرع بلقصيري', 'Mechra Bel Ksiri'], ['مولاي يعقوب', 'Moulay Yacoub'], ['قلعة السراغنة', 'El Kelaa des Sraghna'], ['بن جرير', 'Ben Guerir'], ['أزمور', 'Azemmour'],
+    ['الفنيدق', 'Fnideq'], ['المضيق', "M'diq"], ['بوعرفة', 'Bouarfa'], ['جرادة', 'Jerada']
+  ];
+  const CITIES_LATIN = {}; CITIES.forEach(([a, l]) => { CITIES_LATIN[a] = l; });
+  const TONES = ['#FFE9DA', '#E8F5E9', '#E3F2FD', '#F3E5F5', '#FFF8E1', '#FCE4EC', '#E0F7FA', '#EDE7F6'];
   const catOf = id => CATS.find(c => c.id === id) || CATS[0];
 
   const daysAgo = n => Date.now() - n * 86400000;
   const SEED = [
-    { title:'Dacia Logan 2017 ديزل', cat:'cars', price:95000, city:'الدار البيضاء', emoji:'🚗', feat:true, t:daysAgo(0), desc:'Dacia Logan 2017، 190 000 كم، ديزل، صيانة دورية عند الميكانيكي، بلا حوادث. البيع سريع.' },
-    { title:'iPhone 13 128GB حالة ممتازة', cat:'phone', price:5200, city:'الرباط', emoji:'📱', feat:true, t:daysAgo(1), desc:'iPhone 13 128GB، البطارية 91%، مع الشارجور والأصلية والبوكس. التبادل ممكن.' },
-    { title:'شقة مفروشة 2 غرف — كراء شهري', cat:'home', price:3500, city:'مراكش', emoji:'🏠', feat:false, t:daysAgo(2), desc:'شقة مفروشة قرب جامع الفنا، 2 غرف + صالون + كوزينة، كراء شهري 3500 درهم، ضمانة شهرين.' },
-    { title:'MacBook Air M1 8/256', cat:'elec', price:7400, city:'الدار البيضاء', emoji:'💻', feat:false, t:daysAgo(2), desc:'MacBook Air M1، 8GB RAM، 256GB SSD، التهم 82%، مع الشارجور الأصلي.' },
-    { title:'طقم صالون مغربي جديد (7 مقاعد)', cat:'house', price:4800, city:'فاس', emoji:'🛋️', feat:true, t:daysAgo(3), desc:'صالون مغربي تقليدي، خشب مصنوع يدوياً، 7 مقاعد، اللون بني ذهبي. التوصيل داخل المدينة.' },
-    { title:'جامبوت Caftan مطرز — مقاس 40', cat:'cloth', price:850, city:'الرباط', emoji:'👗', feat:false, t:daysAgo(4), desc:'قفطان جديد بلا استعمال، تطريز يدوي، مقاس 40، اللون عنابي. مع الحزام.' },
-    { title:'خدمة تركيب كاميرات مراقبة', cat:'serv', price:450, city:'طنجة', emoji:'🛠️', feat:false, t:daysAgo(4), desc:'تركيب وصيانة كاميرات المراقبة للمنازل والمحلات. الضمان سنتين. التثمنة كتبدأ من 450 درهم للكاميرا.' },
-    { title:'Renault Clio 4 2016', cat:'cars', price:78000, city:'أكادير', emoji:'🚗', feat:false, t:daysAgo(5), desc:'Clio 4 2016، بنزين، 140 000 كم، contrôle technique صالح، فابريك.' },
-    { title:'Samsung Galaxy S22 Ultra 256GB', cat:'phone', price:4300, city:'مكناس', emoji:'📱', feat:false, t:daysAgo(5), desc:'S22 Ultra، مع القلم، الحالة ممتازة، بلا خدوش. الشاحن الأصلي.' },
-    { title:'فيلا R+1 للبيع — حي النخيل', cat:'home', price:1250000, city:'الدار البيضاء', emoji:'🏡', feat:false, t:daysAgo(6), desc:'فيلا R+1 على 300م²، 4 غرف، 3 حمامات، مرآب، واجهة على الشارع.' },
-    { title:'PC Gamer RTX 3060 + Ryzen 5', cat:'elec', price:6300, city:'الرباط', emoji:'🖥️', feat:false, t:daysAgo(7), desc:'PC Gamer: RTX 3060 12GB، Ryzen 5 5600، 16GB RAM، SSD 1TB. مع شاشة 144Hz.' },
-    { title:'دراجات نارية Yamaha YBR 125', cat:'moto', price:19000, city:'مراكش', emoji:'🏍️', feat:false, t:daysAgo(8), desc:'Yamaha YBR 125 موديل 2019، 8000 كم، وراق رسمية، حالة ممتازة.' },
-    { title:'آلة قهوة Espresso جديدة', cat:'elec', price:1200, city:'الدار البيضاء', emoji:'☕', feat:false, t:daysAgo(9), desc:'آلة قهوة إسبرسو 15 بار، جديدة فالبوكس، ضمان سنة.' },
-    { title:'دورة دعم مدرسي — الرياضيات والفيزياء', cat:'serv', price:250, city:'فاس', emoji:'📚', feat:false, t:daysAgo(10), desc:'دروس دعم فـالرياضيات والفيزياء لباكالوريا، الشهر 250 درهم، حضوري أو أونلاين.' }, 
-    { title:'قطع غيار Dacia Logan (أبواب، مرايا)', cat:'parts', price:1200, city:'الدار البيضاء', emoji:'🔧', feat:false, t:daysAgo(1), desc:'قطع غيار أصلية ومستعملة لـDacia Logan: أبواب، مرايا، مصابيح، فرامل. الثمن حسب القطعة.' },
-    { title:'ساعة Casio G-Shock أصلية', cat:'watch', price:950, city:'الرباط', emoji:'⌚', feat:false, t:daysAgo(2), desc:'Casio G-Shock أصلية، بلا خدوش، مع البوكس والضمان.' },
-    { title:'Nike Air Force 1 مقاس 42 جديدة', cat:'shoes', price:650, city:'مراكش', emoji:'👟', feat:false, t:daysAgo(3), desc:'Nike Air Force 1 بيضاء، مقاس 42، جديدة فالبوكس، أصلية 100%.' },
-    { title:'فران كوزينة + ميكرو أوند', cat:'kitchen', price:1400, city:'فاس', emoji:'🍳', feat:false, t:daysAgo(4), desc:'فران كوزينة 60 سم + ميكرو أوند، مستعملين شهور، حالة ممتازة.' },
-    { title:'كريمات ومكياج — طقم كامل', cat:'beauty', price:320, city:'الدار البيضاء', emoji:'💄', feat:false, t:daysAgo(5), desc:'طقم مكياج كامل (فاونديشن، روج، مسكارا...) ماركات أصلية، بلا استعمال.' },
-    { title:'عربة أطفال + كرسي سيارة', cat:'baby', price:1100, city:'أكادير', emoji:'🧸', feat:false, t:daysAgo(6), desc:'عربة أطفال قابلة للطي + كرسي سيارة للأطفال، حالة جيدة.' },
-    { title:'دراجة جبلية VTT 27.5 مقاس L', cat:'sport', price:1600, city:'تطوان', emoji:'🚵', feat:false, t:daysAgo(7), desc:'دراجة جبلية VTT، 21 سرعة، فرامل ديسك، حالة ممتازة.' },
-    { title:'PlayStation 5 + 2 يدات + لعبتين', cat:'games', price:4800, city:'الدار البيضاء', emoji:'🎮', feat:true, t:daysAgo(0), desc:'PS5 نسخة الديسك، مع يدتين و2 ألعاب (FIFA, Spider-Man)، حالة ممتازة.' },
-    { title:'مجموعة كتب مغربية + روايات', cat:'books', price:180, city:'مكناس', emoji:'📚', feat:false, t:daysAgo(9), desc:'15 كتاب: روايات مغربية وعالمية، حالة جيدة.' },
-    { title:'كلب صغير (Puppy) بلدي', cat:'animals', price:400, city:'الجديدة', emoji:'🐶', feat:false, t:daysAgo(3), desc:'جراء صغيرة عمرها شهرين، مطعّمة، لطيفة جداً مع الدراري.' },
-    { title:'زيت الزيتون بلدي 5 لتر', cat:'food', price:450, city:'بني ملال', emoji:'🫒', feat:false, t:daysAgo(2), desc:'زيت زيتون بلدي عصرة أولى، 5 لتر، من ضيعة العائلة.' },
-    { title:'إسمنت + حديد البناء (بالحملة)', cat:'build', price:75, city:'القنيطرة', emoji:'🧱', feat:false, t:daysAgo(8), desc:'إسمنت 50 كغ وحديد البناء، أثمنة الجملة، توصيل ممكن.' },
-    { title:'مجموعة طوابع وعملات قديمة', cat:'other', price:700, city:'الرباط', emoji:'📦', feat:false, t:daysAgo(4), desc:'مجموعة طوابع مغربية قديمة وعملات فضية، للهواة والمجموعين.' },
-    { title:'مطلوب: بائع فـحانوت ملابس', cat:'jobs', price:0, city:'الرباط', emoji:'💼', feat:false, t:daysAgo(1), desc:'نقلب على بائع/ة للعمل فـحانوت ملابس فـالرباط، دوام كامل، الراتب 3000 درهم + نسبة.' }
+    { title: 'Dacia Logan 2017 ديزل', cat: 'cars', price: 95000, city: 'الدار البيضاء', emoji: '🚗', feat: true, t: daysAgo(0), desc: 'Dacia Logan 2017، 190 000 كم، ديزل، صيانة دورية عند الميكانيكي، بلا حوادث. البيع سريع.' },
+    { title: 'iPhone 13 128GB حالة ممتازة', cat: 'phone', price: 5200, city: 'الرباط', emoji: '📱', feat: true, t: daysAgo(1), desc: 'iPhone 13 128GB، البطارية 91%، مع الشارجور والأصلية والبوكس. التبادل ممكن.' },
+    { title: 'شقة مفروشة 2 غرف — كراء شهري', cat: 'home', price: 3500, city: 'مراكش', emoji: '🏠', feat: false, t: daysAgo(2), desc: 'شقة مفروشة قرب جامع الفنا، 2 غرف + صالون + كوزينة، كراء شهري 3500 درهم، ضمانة شهرين.' },
+    { title: 'MacBook Air M1 8/256', cat: 'elec', price: 7400, city: 'الدار البيضاء', emoji: '💻', feat: false, t: daysAgo(2), desc: 'MacBook Air M1، 8GB RAM، 256GB SSD، التهم 82%، مع الشارجور الأصلي.' },
+    { title: 'طقم صالون مغربي جديد (7 مقاعد)', cat: 'house', price: 4800, city: 'فاس', emoji: '🛋️', feat: true, t: daysAgo(3), desc: 'صالون مغربي تقليدي، خشب مصنوع يدوياً، 7 مقاعد، اللون بني ذهبي. التوصيل داخل المدينة.' },
+    { title: 'جامبوت Caftan مطرز — مقاس 40', cat: 'cloth', price: 850, city: 'الرباط', emoji: '👗', feat: false, t: daysAgo(4), desc: 'قفطان جديد بلا استعمال، تطريز يدوي، مقاس 40، اللون عنابي. مع الحزام.' },
+    { title: 'خدمة تركيب كاميرات مراقبة', cat: 'serv', price: 450, city: 'طنجة', emoji: '🛠️', feat: false, t: daysAgo(4), desc: 'تركيب وصيانة كاميرات المراقبة للمنازل والمحلات. الضمان سنتين. التثمنة كتبدأ من 450 درهم للكاميرا.' },
+    { title: 'Renault Clio 4 2016', cat: 'cars', price: 78000, city: 'أكادير', emoji: '🚗', feat: false, t: daysAgo(5), desc: 'Clio 4 2016، بنزين، 140 000 كم، contrôle technique صالح، فابريك.' },
+    { title: 'Samsung Galaxy S22 Ultra 256GB', cat: 'phone', price: 4300, city: 'مكناس', emoji: '📱', feat: false, t: daysAgo(5), desc: 'S22 Ultra، مع القلم، الحالة ممتازة، بلا خدوش. الشاحن الأصلي.' },
+    { title: 'فيلا R+1 للبيع — حي النخيل', cat: 'home', price: 1250000, city: 'الدار البيضاء', emoji: '🏡', feat: false, t: daysAgo(6), desc: 'فيلا R+1 على 300م²، 4 غرف، 3 حمامات، مرآب، واجهة على الشارع.' },
+    { title: 'PC Gamer RTX 3060 + Ryzen 5', cat: 'elec', price: 6300, city: 'الرباط', emoji: '🖥️', feat: false, t: daysAgo(7), desc: 'PC Gamer: RTX 3060 12GB، Ryzen 5 5600، 16GB RAM، SSD 1TB. مع شاشة 144Hz.' },
+    { title: 'دراجات نارية Yamaha YBR 125', cat: 'moto', price: 19000, city: 'مراكش', emoji: '🏍️', feat: false, t: daysAgo(8), desc: 'Yamaha YBR 125 موديل 2019، 8000 كم، وراق رسمية، حالة ممتازة.' },
+    { title: 'آلة قهوة Espresso جديدة', cat: 'elec', price: 1200, city: 'الدار البيضاء', emoji: '☕', feat: false, t: daysAgo(9), desc: 'آلة قهوة إسبرسو 15 بار، جديدة فالبوكس، ضمان سنة.' },
+    { title: 'دورة دعم مدرسي — الرياضيات والفيزياء', cat: 'serv', price: 250, city: 'فاس', emoji: '📚', feat: false, t: daysAgo(10), desc: 'دروس دعم فـالرياضيات والفيزياء لباكالوريا، الشهر 250 درهم، حضوري أو أونلاين.' },
+    { title: 'قطع غيار Dacia Logan (أبواب، مرايا)', cat: 'parts', price: 1200, city: 'الدار البيضاء', emoji: '🔧', feat: false, t: daysAgo(1), desc: 'قطع غيار أصلية ومستعملة لـDacia Logan: أبواب، مرايا، مصابيح، فرامل. الثمن حسب القطعة.' },
+    { title: 'ساعة Casio G-Shock أصلية', cat: 'watch', price: 950, city: 'الرباط', emoji: '⌚', feat: false, t: daysAgo(2), desc: 'Casio G-Shock أصلية، بلا خدوش، مع البوكس والضمان.' },
+    { title: 'Nike Air Force 1 مقاس 42 جديدة', cat: 'shoes', price: 650, city: 'مراكش', emoji: '👟', feat: false, t: daysAgo(3), desc: 'Nike Air Force 1 بيضاء، مقاس 42، جديدة فالبوكس، أصلية 100%.' },
+    { title: 'فران كوزينة + ميكرو أوند', cat: 'kitchen', price: 1400, city: 'فاس', emoji: '🍳', feat: false, t: daysAgo(4), desc: 'فران كوزينة 60 سم + ميكرو أوند، مستعملين شهور، حالة ممتازة.' },
+    { title: 'كريمات ومكياج — طقم كامل', cat: 'beauty', price: 320, city: 'الدار البيضاء', emoji: '💄', feat: false, t: daysAgo(5), desc: 'طقم مكياج كامل (فاونديشن، روج، مسكارا...) ماركات أصلية، بلا استعمال.' },
+    { title: 'عربة أطفال + كرسي سيارة', cat: 'baby', price: 1100, city: 'أكادير', emoji: '🧸', feat: false, t: daysAgo(6), desc: 'عربة أطفال قابلة للطي + كرسي سيارة للأطفال، حالة جيدة.' },
+    { title: 'دراجة جبلية VTT 27.5 مقاس L', cat: 'sport', price: 1600, city: 'تطوان', emoji: '🚵', feat: false, t: daysAgo(7), desc: 'دراجة جبلية VTT، 21 سرعة، فرامل ديسك، حالة ممتازة.' },
+    { title: 'PlayStation 5 + 2 يدات + لعبتين', cat: 'games', price: 4800, city: 'الدار البيضاء', emoji: '🎮', feat: true, t: daysAgo(0), desc: 'PS5 نسخة الديسك، مع يدتين و2 ألعاب (FIFA, Spider-Man)، حالة ممتازة.' },
+    { title: 'مجموعة كتب مغربية + روايات', cat: 'books', price: 180, city: 'مكناس', emoji: '📚', feat: false, t: daysAgo(9), desc: '15 كتاب: روايات مغربية وعالمية، حالة جيدة.' },
+    { title: 'كلب صغير (Puppy) بلدي', cat: 'animals', price: 400, city: 'الجديدة', emoji: '🐶', feat: false, t: daysAgo(3), desc: 'جراء صغيرة عمرها شهرين، مطعّمة، لطيفة جداً مع الدراري.' },
+    { title: 'زيت الزيتون بلدي 5 لتر', cat: 'food', price: 450, city: 'بني ملال', emoji: '🫒', feat: false, t: daysAgo(2), desc: 'زيت زيتون بلدي عصرة أولى، 5 لتر، من ضيعة العائلة.' },
+    { title: 'إسمنت + حديد البناء (بالحملة)', cat: 'build', price: 75, city: 'القنيطرة', emoji: '🧱', feat: false, t: daysAgo(8), desc: 'إسمنت 50 كغ وحديد البناء، أثمنة الجملة، توصيل ممكن.' },
+    { title: 'مجموعة طوابع وعملات قديمة', cat: 'other', price: 700, city: 'الرباط', emoji: '📦', feat: false, t: daysAgo(4), desc: 'مجموعة طوابع مغربية قديمة وعملات فضية، للهواة والمجموعين.' },
+    { title: 'مطلوب: بائع فـحانوت ملابس', cat: 'jobs', price: 0, city: 'الرباط', emoji: '💼', feat: false, t: daysAgo(1), desc: 'نقلب على بائع/ة للعمل فـحانوت ملابس فـالرباط، دوام كامل، الراتب 3000 درهم + نسبة.' }
   ];
 
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const money = n => (+n || 0) === 0 ? 'على الأخبار' : (+n).toLocaleString('fr-MA') + ' درهم';
-  const ago = t => { const d = Math.floor((Date.now() - t) / 86400000); return d <= 0 ? 'اليوم' : d === 1 ? 'أمس' : 'منذ ' + d + ' أيام'; };
+  /* ---------------- helpers ---------------- */
+  let lang = localStorage.getItem(LS.G) || 'ar';
+  if (!L[lang]) lang = 'ar';
+  const D = () => L[lang];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = n => (+n || 0) === 0 ? D().onReq : (+n).toLocaleString('en-US') + ' ' + D().cur;
+  const ago = t => { const d = Math.floor((Date.now() - t) / 86400000); return D().ago(d); };
   const $ = id => document.getElementById(id);
-
-  /* ---------- storage ---------- */
+  const catName = id => catOf(id).n[lang];
   const load = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fb; } catch { return fb; } };
-  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
 
-  let listings = load(LS_L, null);
+  let listings = load(LS.L, null);
   if (!Array.isArray(listings) || !listings.length) {
-    listings = SEED.map((x, i) => ({ id: 's' + i + '_' + x.t, ...x, phone: '' }));
-    save(LS_L, listings);
+    listings = SEED.map((x, i) => ({ id: 's' + i + '_' + x.t, ...x, phone: '', owner: null }));
+    save(LS.L, listings);
   }
-  let favs = load(LS_F, []);
-  if (!Array.isArray(favs)) favs = [];
+  let favs = load(LS.F, []); if (!Array.isArray(favs)) favs = [];
+  let users = load(LS.U, []); if (!Array.isArray(users)) users = [];
+  let orders = load(LS.O, []); if (!Array.isArray(orders)) orders = [];
+  let sessionId = localStorage.getItem(LS.S) || '';
+  let user = users.find(u => u.id === sessionId) || null;
+  if (!user) sessionId = '';
 
   const state = { cat: 'all', q: '', city: 'all', price: 'a', sort: 'new', onlyFav: false };
 
-  /* ---------- UI build ---------- */
-  $('yr').textContent = new Date().getFullYear();
+  /* ---------------- static i18n ---------- */
+  function applyLang() {
+    const d = D();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = d.docTitle;
+    $('brandT').textContent = d.brand;
+    $('brandSub').textContent = d.brandSub;
+    $('q').placeholder = d.ph;
+    $('searchBtn').textContent = d.search;
+    $('favLab').textContent = d.fav;
+    $('postLab').textContent = d.post;
+    $('accLab').textContent = user ? d.account : d.login;
+    $('installLab').textContent = d.install;
+    $('langSel').value = lang;
+    $('heroKick').textContent = d.kicker;
+    $('heroTitle').innerHTML = esc(d.heroT1) + ' <em>' + esc(d.heroT2) + '</em>';
+    $('heroP').textContent = d.heroP;
+    $('statAds').textContent = d.statAds;
+    $('statCats').textContent = d.statCats;
+    $('statCities').textContent = d.statCities;
+    $('heroPost').textContent = d.ctaPost;
+    $('heroShare').textContent = d.ctaShare;
+    $('earnBtn').textContent = d.ctaEarn;
+    $('earnBtn2').textContent = d.ctaEarn;
+    $('resetBtn').textContent = d.reset;
+    $('adT').textContent = d.adT;
+    $('adB').textContent = d.adB;
+    $('footTxt').textContent = d.foot;
+    $('empty').innerHTML = '<b>🔎</b>' + esc(d.emptyT) + '<br>' + esc(d.emptyB);
+    $('tabHome').textContent = d.tabHome;
+    $('tabCats').textContent = d.tabCats;
+    $('tabFav').textContent = d.tabFav;
+    $('tabShare').textContent = d.tabShare;
+    $('postH').textContent = d.postTitle;
+    $('lblTitle').textContent = d.fTitle;
+    $('fTitle').placeholder = d.fTitlePh;
+    $('lblCat').textContent = d.fCat;
+    $('lblCity').textContent = d.fCity;
+    $('lblPrice').textContent = d.fPrice;
+    $('lblPhone').textContent = d.fPhone;
+    $('lblDesc').textContent = d.fDesc;
+    $('fDesc').placeholder = d.fDescPh;
+    $('lblFeat').textContent = d.fFeat;
+    $('lblFeatSub').textContent = d.fFeatSub;
+    $('submitPost').textContent = d.publish;
+    $('postNote').textContent = d.postNote;
+    const curCity = state.city;
+    $('citySel').innerHTML = `<option value="all">${esc(d.allCities)}</option>` + CITIES.map(([a]) => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
+    $('citySel').value = curCity;
+    const curFCity = $('fCity').value;
+    $('fCity').innerHTML = CITIES.map(([a]) => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
+    if (curFCity && CITIES.some(([a]) => a === curFCity)) $('fCity').value = curFCity;
+    const curFCat = $('fCat').value;
+    $('fCat').innerHTML = CATS.filter(c => c.id !== 'all').map(c => `<option value="${c.id}">${c.icon} ${esc(catName(c.id))}</option>`).join('');
+    if (curFCat) $('fCat').value = curFCat;
+    const cs = state.sort, cp = state.price;
+    $('sortSel').innerHTML = `<option value="new">${esc(d.sortNew)}</option><option value="cheap">${esc(d.sortCheap)}</option><option value="exp">${esc(d.sortExp)}</option>`;
+    $('sortSel').value = cs;
+    $('priceSel').innerHTML = `<option value="a">${esc(d.pAll)}</option><option value="1">${esc(d.p1)}</option><option value="2">${esc(d.p2)}</option><option value="3">${esc(d.p3)}</option><option value="4">${esc(d.p4)}</option>`;
+    $('priceSel').value = cp;
+    renderChips();
+    render();
+  }
 
-  $('citySel').innerHTML = '<option value="all">كل المدن</option>' + CITIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-  $('fCity').innerHTML = CITIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-  $('fCat').innerHTML = CATS.filter(c => c.id !== 'all').map(c => `<option value="${c.id}">${c.icon} ${esc(c.label)}</option>`).join('');
-  $('cats').innerHTML = CATS.map(c => `<button class="chip${c.id === 'all' ? ' on' : ''}" type="button" data-cat="${c.id}">${c.icon} ${esc(c.label)}</button>`).join('');
+  function renderChips() {
+    $('cats').innerHTML = CATS.map(c => `<button class="chip${c.id === state.cat ? ' on' : ''}" type="button" data-cat="${c.id}">${c.icon} ${esc(catName(c.id))}</button>`).join('');
+  }
 
   function filtered() {
     let r = listings.slice();
@@ -425,7 +751,7 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
     if (state.city !== 'all') r = r.filter(x => x.city === state.city);
     if (state.q) {
       const q = state.q.toLowerCase();
-      r = r.filter(x => (x.title + ' ' + x.desc + ' ' + (x.city || '')).toLowerCase().includes(q));
+      r = r.filter(x => (x.title + ' ' + x.desc + ' ' + (x.city || '') + ' ' + (CITIES_LATIN[x.city] || '') + ' ' + catName(x.cat)).toLowerCase().includes(q));
     }
     const p = state.price;
     if (p !== 'a') r = r.filter(x => p === '1' ? x.price < 500 : p === '2' ? x.price >= 500 && x.price < 3000 : p === '3' ? x.price >= 3000 && x.price < 30000 : x.price >= 30000);
@@ -442,9 +768,9 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
     return `<article class="card${x.feat ? ' feat' : ''}" data-id="${esc(x.id)}">
       <div class="ph" style="background:linear-gradient(145deg,${tone},#fff)">
         ${x.photo ? `<img src="${x.photo}" alt="" style="width:100%;height:100%;object-fit:cover">` : `<span>${x.emoji || c.icon}</span>`}
-        ${x.feat ? '<em class="tag">⭐ مميز</em>' : ''}
-        <span class="cat">${c.icon} ${esc(c.label)}</span>
-        <button class="fav${fav ? ' on' : ''}" type="button" data-fav="${esc(x.id)}" aria-label="مفضلة">♥</button>
+        ${x.feat ? `<em class="tag">${esc(D().featTag)}</em>` : ''}
+        <span class="cat">${c.icon} ${esc(catName(x.cat))}</span>
+        <button class="fav${fav ? ' on' : ''}" type="button" data-fav="${esc(x.id)}" aria-label="fav">♥</button>
       </div>
       <div class="cbody">
         <h3>${esc(x.title)}</h3>
@@ -458,7 +784,7 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
     const list = filtered();
     $('grid').innerHTML = list.map(cardHtml).join('');
     $('empty').classList.toggle('hidden', list.length > 0);
-    $('count').textContent = list.length + ' إعلان • ' + listings.length + ' المجموع';
+    $('count').textContent = D().cnt(list.length, listings.length);
     $('hAds').textContent = listings.length;
     $('hCats').textContent = CATS.length - 1;
     $('hCities').textContent = CITIES.length;
@@ -468,16 +794,341 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
     $('favBtn').style.background = state.onlyFav ? 'var(--txt)' : '';
     $('favBtn').style.color = state.onlyFav ? '#fff' : '';
     $('favBtn').style.borderColor = state.onlyFav ? 'var(--txt)' : '';
+    $('accLab').textContent = user ? D().account : D().login;
+    $('yr').textContent = new Date().getFullYear();
   }
 
+  let toastT;
   function toast(msg) {
     $('toastTxt').textContent = msg;
     $('toast').classList.add('on');
-    clearTimeout(toast._t);
-    toast._t = setTimeout(() => $('toast').classList.remove('on'), 1600);
+    clearTimeout(toastT);
+    toastT = setTimeout(() => $('toast').classList.remove('on'), 1800);
   }
 
-  /* ---------- events ---------- */
+  /* ---------------- modals ---------------- */
+  function openModal(id) { $(id).classList.add('on'); document.body.style.overflow = 'hidden'; }
+  function closeAll() {
+    document.querySelectorAll('.modal.on').forEach(m => m.classList.remove('on'));
+    document.body.style.overflow = '';
+    try { if (location.search.includes('ad=')) history.replaceState(null, '', location.pathname); } catch { }
+  }
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeAll));
+  document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeAll(); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+
+  const siteURL = () => location.href.split('?')[0].split('#')[0];
+
+  function openShare(o) {
+    o = o || {};
+    const d = D();
+    const url = o.url || siteURL();
+    const text = o.text || d.shareDefault;
+    if (navigator.share) {
+      navigator.share({ title: o.title || 'Souqna — سوقنا', text, url }).catch(() => { });
+      return;
+    }
+    const enc = encodeURIComponent;
+    $('shareBody').innerHTML = `
+      <h2 style="margin:0 0 4px;font-size:18px">${esc(d.shareTitle)}</h2>
+      <p style="margin:0 0 12px;font-size:12.5px;color:var(--dim);line-height:1.7">${esc(o.title || d.shareDefault)}</p>
+      <div class="srow" style="flex-direction:column">
+        <button class="wa" type="button" data-share="https://wa.me/?text=${enc(text + ' ' + url)}">${esc(d.shWa)}</button>
+        <button class="gh" type="button" data-share="https://t.me/share/url?url=${enc(url)}&text=${enc(text)}">${esc(d.shTg)}</button>
+        <button class="gh" type="button" data-share="https://www.facebook.com/sharer/sharer.php?u=${enc(url)}">${esc(d.shFb)}</button>
+        <button class="gh" type="button" id="copyLink">${esc(d.shCopy)}</button>
+      </div>`;
+    $('shareBody').querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', () => window.open(b.dataset.share, '_blank')));
+    $('copyLink').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(url + '\n' + text); toast(D().tCopied); }
+      catch { prompt('URL:', url); }
+    });
+    openModal('shareModal');
+  }
+
+  /* ---------------- detail ---------------- */
+  function openDetail(id) {
+    const d = D();
+    const x = listings.find(l => l.id === id); if (!x) return;
+    const c = catOf(x.cat);
+    const tone = TONES[(String(x.id).length + x.title.length) % TONES.length];
+    const phoneDigits = String(x.phone || '').replace(/[^0-9]/g, '').replace(/^0/, '212');
+    const waTxt = encodeURIComponent(`سلام! شفت الإعلان ديالك فـSouqna — سوقنا: ${x.title} — ${money(x.price)}`);
+    const wa = phoneDigits ? `https://wa.me/${phoneDigits}?text=${waTxt}` : `https://wa.me/?text=${waTxt}`;
+    const mine = user && x.owner === user.id;
+    const myOrder = user && orders.find(o => o.adId === x.id && o.buyerId === user.id);
+    $('detailBody').innerHTML = `
+      <div class="dhero" style="background:linear-gradient(135deg,${tone},#FFF3E6)">
+        ${x.photo ? `<img src="${x.photo}" alt="" style="width:100%;height:100%;object-fit:cover">` : `<span>${x.emoji || c.icon}</span>`}
+      </div>
+      <div class="sbody">
+        <h2>${esc(x.title)} ${x.feat ? '⭐' : ''}</h2>
+        <div class="dprice">${money(x.price)}</div>
+        <div class="dmeta">${c.icon} ${esc(catName(x.cat))} · 📍 ${esc(x.city)} · ${ago(x.t)}${x.phone ? ' · 📞 ' + esc(x.phone) : ''}</div>
+        <div class="ddesc">${esc(x.desc)}</div>
+        ${mine ? `<div style="margin-top:10px;font-size:12px;font-weight:700;color:var(--green)">${esc(d.yourAd)}</div>` : ''}
+        ${myOrder ? `<div style="margin-top:10px;font-size:12px;font-weight:700">${esc(d.status(myOrder.status))} — ${esc(myOrder.qty)} × ${money(x.price)}</div>` : ''}
+        <div class="srow">
+          <button class="wa" type="button" id="detailWa">${esc(d.wa)}</button>
+          <button class="gh" type="button" id="detailFav">${favs.includes(x.id) ? esc(d.favIn) : esc(d.favAdd)}</button>
+        </div>
+        ${mine ? '' : `<div class="srow"><button class="gd" type="button" id="detailOrder">${esc(d.order)}</button></div>`}
+        <div class="srow">
+          <button class="gh" type="button" id="promoteBtn">${esc(d.feat)}</button>
+          <button class="gh" type="button" id="shareAdBtn">${esc(d.shareAd)}</button>
+        </div>
+        ${mine ? `<div class="srow"><button class="gh" type="button" id="delAdBtn">${esc(d.del)}</button></div>` : ''}
+      </div>`;
+    $('detailWa').addEventListener('click', () => window.open(wa, '_blank'));
+    $('detailFav').addEventListener('click', () => {
+      const i = favs.indexOf(x.id); if (i >= 0) favs.splice(i, 1); else favs.push(x.id);
+      save(LS.F, favs); render(); openDetail(id);
+    });
+    const ordBtn = $('detailOrder');
+    if (ordBtn) ordBtn.addEventListener('click', () => {
+      if (!user) { requireLogin(() => openOrder(x.id)); return; }
+      if (x.owner === user.id) { toast(d.tOwnAd); return; }
+      openOrder(x.id);
+    });
+    $('promoteBtn').addEventListener('click', () => { closeAll(); openEarn(); });
+    $('shareAdBtn').addEventListener('click', () => openShare({
+      title: x.title + ' — ' + money(x.price),
+      text: x.title + ' — ' + money(x.price) + ' · ' + x.city + ' | Souqna — سوقنا',
+      url: siteURL() + '?ad=' + encodeURIComponent(x.id)
+    }));
+    const delBtn = $('delAdBtn');
+    if (delBtn) delBtn.addEventListener('click', () => {
+      listings = listings.filter(l => l.id !== x.id);
+      save(LS.L, listings); closeAll(); render(); toast(d.tDeleted);
+    });
+    try { history.replaceState(null, '', location.pathname + '?ad=' + encodeURIComponent(id)); } catch { }
+    openModal('detail');
+  }
+
+  /* ---------------- auth ---------------- */
+  let authNext = null;
+  function requireLogin(next) { authNext = next || null; renderAuth('login'); openModal('authModal'); }
+
+  function renderAuth(mode) {
+    const d = D();
+    const isLogin = mode !== 'reg';
+    $('authBody').innerHTML = `
+      <div class="authTabs">
+        <button type="button" id="tabLogin" class="${isLogin ? 'on' : ''}">${esc(d.authLogin)}</button>
+        <button type="button" id="tabReg" class="${isLogin ? '' : 'on'}">${esc(d.authReg)}</button>
+      </div>
+      <form id="authForm" class="form" style="padding:0">
+        <div>
+          <label for="aPhone">${esc(d.aPhone)} *</label>
+          <input id="aPhone" type="tel" inputmode="tel" required maxlength="20" placeholder="06XXXXXXXX">
+        </div>
+        ${isLogin ? '' : `<div>
+          <label for="aName">${esc(d.aName)}</label>
+          <input id="aName" type="text" maxlength="40" placeholder="${esc(d.aName)}">
+        </div>`}
+        <div>
+          <label for="aPass">${esc(d.aPass)} *</label>
+          <input id="aPass" type="password" required maxlength="40">
+        </div>
+        <button class="submit" type="submit">${esc(isLogin ? d.aDoLogin : d.aDoReg)}</button>
+        <p class="note">${esc(d.aNote)}</p>
+      </form>`;
+    $('tabLogin').addEventListener('click', () => renderAuth('login'));
+    $('tabReg').addEventListener('click', () => renderAuth('reg'));
+    $('authForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const d2 = D();
+      const phone = $('aPhone').value.replace(/[^0-9+]/g, '').trim();
+      const pass = $('aPass').value.trim();
+      if (!phone || !pass) { toast(d2.aNeedPhone); return; }
+      if (isLogin) {
+        const u = users.find(x => x.phone === phone && x.pass === pass);
+        if (!u) { toast(d2.tBadLogin); return; }
+        user = u; sessionId = u.id;
+        localStorage.setItem(LS.S, sessionId);
+        toast(d2.tWelcome + ' ' + u.name);
+        closeAll(); render();
+        const n = authNext; authNext = null; if (n) setTimeout(n, 200);
+      } else {
+        if (users.some(x => x.phone === phone)) { toast(d2.tExists); return; }
+        const name = ($('aName').value || '').trim() || phone;
+        const u = { id: 'u' + Date.now(), name, phone, pass };
+        users.push(u); save(LS.U, users);
+        user = u; sessionId = u.id;
+        localStorage.setItem(LS.S, sessionId);
+        toast(d2.tRegOk + ' ' + name);
+        closeAll(); render();
+        const n = authNext; authNext = null; if (n) setTimeout(n, 200);
+      }
+    });
+  }
+
+  /* ---------------- orders ---------------- */
+  function openOrder(adId) {
+    const d = D();
+    const x = listings.find(l => l.id === adId);
+    if (!x) { toast(d.tOrderGone); return; }
+    $('orderBody').innerHTML = `
+      <h2 style="margin:0 0 6px;font-size:18px">${esc(d.orderTitle)}</h2>
+      <div class="row" style="margin-bottom:12px">
+        <b class="t">${esc(x.title)}</b>
+        <div class="sub">${money(x.price)} · 📍 ${esc(x.city)}</div>
+      </div>
+      <form id="orderForm" class="form" style="padding:0">
+        <div>
+          <label for="oQty">${esc(d.oQty)} *</label>
+          <input id="oQty" type="number" min="1" max="99" value="1" required>
+        </div>
+        <div>
+          <label for="oNote">${esc(d.oNote)}</label>
+          <textarea id="oNote" maxlength="300" placeholder="${esc(d.oNotePh)}"></textarea>
+        </div>
+        <button class="submit" type="submit">${esc(d.oSend)}</button>
+      </form>`;
+    $('orderForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const d2 = D();
+      if (!user) { closeAll(); requireLogin(() => openOrder(adId)); return; }
+      const qty = Math.max(1, Math.min(99, Number($('oQty').value) || 1));
+      const note = $('oNote').value.trim();
+      const o = {
+        id: 'o' + Date.now(),
+        adId: x.id, adTitle: x.title, price: x.price,
+        qty, note,
+        buyerId: user.id, buyerName: user.name, buyerPhone: user.phone,
+        sellerId: x.owner || null,
+        status: 'pending', t: Date.now()
+      };
+      orders.unshift(o); save(LS.O, orders);
+      closeAll(); toast(d2.tOrdered);
+    });
+    openModal('orderModal');
+  }
+
+  function accRow(o, seller) {
+    const d = D();
+    return `<div class="row">
+      <b class="t">${esc(o.adTitle)}</b>
+      <div class="sub">${esc(d.qty)}: ${esc(o.qty)} · ${money(o.price * o.qty)} · ${esc(d.status(o.status))}</div>
+      ${o.note ? `<div class="sub">📝 ${esc(o.note)}</div>` : ''}
+      <div class="sub">👤 ${esc(d.buyer)}: ${esc(o.buyerName || '—')} · 📞 ${esc(o.buyerPhone || '—')}</div>
+      ${seller && o.status === 'pending' ? `<div class="acts">
+        <button class="ok" type="button" data-act="st" data-id="${esc(o.id)}" data-st="accepted">${esc(d.accept)}</button>
+        <button class="no" type="button" data-act="st" data-id="${esc(o.id)}" data-st="refused">${esc(d.refuse)}</button>
+      </div>` : ''}
+      ${seller && o.status === 'accepted' ? `<div class="acts">
+        <button class="ok" type="button" data-act="st" data-id="${esc(o.id)}" data-st="done">${esc(d.markDone)}</button>
+      </div>` : ''}
+    </div>`;
+  }
+
+  function openAccount() {
+    const d = D(); if (!user) return;
+    const myAds = listings.filter(a => a.owner === user.id);
+    const myOrders = orders.filter(o => o.buyerId === user.id);
+    const inc = orders.filter(o => o.sellerId === user.id);
+    $('accBody').innerHTML = `
+      <h2 style="margin:0 0 4px;font-size:18px">${esc(d.accTitle)}</h2>
+      <div class="sub" style="color:var(--dim);font-size:12px">${esc(user.name)} · 📞 ${esc(user.phone)}</div>
+      <div class="secT">📢 ${esc(d.myAds)} (${myAds.length})</div>
+      <div class="list">${myAds.length ? myAds.map(a => `
+        <div class="row">
+          <b class="t">${esc(a.title)} ${a.feat ? '⭐' : ''}</b>
+          <div class="sub">${money(a.price)} · 📍 ${esc(a.city)} · ${ago(a.t)}</div>
+          <div class="acts">
+            <button type="button" data-act="feat" data-id="${esc(a.id)}">${esc(d.feat)}</button>
+            <button class="no" type="button" data-act="del" data-id="${esc(a.id)}">${esc(d.del)}</button>
+          </div>
+        </div>`).join('') : `<div class="row"><div class="sub">${esc(d.noAds)}</div></div>`}</div>
+      <div class="secT">🛒 ${esc(d.incOrders)} (${inc.length})</div>
+      <div class="list">${inc.length ? inc.map(o => accRow(o, true)).join('') : `<div class="row"><div class="sub">${esc(d.noIncoming)}</div></div>`}</div>
+      <div class="secT">📦 ${esc(d.myOrders)} (${myOrders.length})</div>
+      <div class="list">${myOrders.length ? myOrders.map(o => accRow(o, false)).join('') : `<div class="row"><div class="sub">${esc(d.noOrders)}</div></div>`}</div>
+      <div class="srow">
+        <button class="gh" type="button" id="accLogout">${esc(d.logout)}</button>
+      </div>`;
+    $('accBody').querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+      const act = b.dataset.act, id = b.dataset.id;
+      if (act === 'del') {
+        listings = listings.filter(l => l.id !== id);
+        save(LS.L, listings);
+        toast(D().tDeleted);
+        render(); openAccount();
+      } else if (act === 'feat') {
+        const a = listings.find(l => l.id === id);
+        if (a) { a.feat = !a.feat; save(LS.L, listings); render(); openAccount(); }
+      } else if (act === 'st') {
+        const o = orders.find(x => x.id === id);
+        if (o) {
+          o.status = b.dataset.st;
+          save(LS.O, orders);
+          toast(o.status === 'accepted' ? D().tAccepted : o.status === 'refused' ? D().tRefused : D().tDone);
+          openAccount();
+        }
+      }
+    }));
+    $('accLogout').addEventListener('click', () => {
+      user = null; sessionId = '';
+      localStorage.removeItem(LS.S);
+      closeAll(); render();
+      toast(D().logout);
+    });
+    openModal('accModal');
+  }
+
+  /* ---------------- post ad ---------------- */
+  function startPost() {
+    if (!user) { requireLogin(startPost); return; }
+    openModal('postModal'); $('fTitle').focus();
+  }
+  $('postForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const d = D();
+    if (!user) { closeAll(); requireLogin(startPost); return; }
+    const title = $('fTitle').value.trim();
+    const price = Math.max(0, Number($('fPrice').value) || 0);
+    const desc = $('fDesc').value.trim();
+    const city = $('fCity').value, cat = $('fCat').value;
+    const phone = $('fPhone').value.trim();
+    if (!title || !desc) { toast(d.tFill); return; }
+    const feat = $('fFeat').checked;
+    const item = {
+      id: 'u' + Date.now() + Math.floor(Math.random() * 999),
+      title, cat, price, city, desc, phone,
+      emoji: catOf(cat).icon, feat, t: Date.now(), owner: user.id
+    };
+    listings.unshift(item);
+    save(LS.L, listings);
+    e.target.reset();
+    closeAll();
+    state.onlyFav = false; state.cat = 'all'; state.q = ''; state.city = 'all'; state.price = 'a';
+    $('q').value = ''; $('citySel').value = 'all'; $('priceSel').value = 'a';
+    renderChips(); render();
+    toast(d.tPosted);
+    if (feat) setTimeout(openEarn, 500);
+  });
+
+  /* ---------------- earn ---------------- */
+  function openEarn() {
+    const d = D();
+    const shareTxt = encodeURIComponent(d.shareDefault + ' ' + siteURL());
+    $('earnBody').innerHTML = `
+      <h2 style="margin:0 0 8px;font-size:18px">${esc(d.earnTitle)}</h2>
+      <p style="margin:0 0 12px;font-size:12.5px;color:var(--dim);line-height:1.8">${esc(d.earnP)}</p>
+      <div class="ddesc" style="margin-bottom:10px"><b>${esc(d.earn1T)}</b><br>${esc(d.earn1B)}</div>
+      <div class="ddesc" style="margin-bottom:10px"><b>${esc(d.earn2T)}</b><br>${esc(d.earn2B)}</div>
+      <div class="ddesc" style="margin-bottom:10px"><b>${esc(d.earn3T)}</b><br>${esc(d.earn3B)}</div>
+      <p class="note" style="font-size:11.5px">${esc(d.earnNote)}</p>
+      <div class="srow">
+        <button class="wa" type="button" id="earnShare">📤</button>
+        <button class="gh" type="button" id="earnOk">${esc(d.ok)}</button>
+      </div>`;
+    $('earnShare').addEventListener('click', () => window.open('https://wa.me/?text=' + shareTxt, '_blank'));
+    $('earnOk').addEventListener('click', closeAll);
+    openModal('earnModal');
+  }
+
+  /* ---------------- events ---------------- */
   $('cats').addEventListener('click', e => {
     const b = e.target.closest('[data-cat]'); if (!b) return;
     state.cat = b.dataset.cat;
@@ -497,7 +1148,10 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
   $('q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doSearch(); } });
   ['citySel', 'priceSel', 'sortSel'].forEach(id => $(id).addEventListener('change', doSearch));
 
-  $('favBtn').addEventListener('click', () => { state.onlyFav = !state.onlyFav; render(); toast(state.onlyFav ? '♥ غير المفضلة' : 'غادي نوريو كلشي'); });
+  $('favBtn').addEventListener('click', () => {
+    state.onlyFav = !state.onlyFav; render();
+    toast(state.onlyFav ? D().tFavOn : D().tFavOff);
+  });
 
   $('grid').addEventListener('click', e => {
     const fb = e.target.closest('[data-fav]');
@@ -506,8 +1160,7 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
       const id = fb.dataset.fav;
       const i = favs.indexOf(id);
       if (i >= 0) favs.splice(i, 1); else favs.push(id);
-      save(LS_F, favs);
-      fb.classList.toggle('on', i < 0);
+      save(LS.F, favs);
       render();
       return;
     }
@@ -515,169 +1168,76 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
     openDetail(card.dataset.id);
   });
 
-  function openDetail(id) {
-    const x = listings.find(l => l.id === id); if (!x) return;
-    const c = catOf(x.cat);
-    const tone = TONES[(String(x.id).length + x.title.length) % TONES.length];
-    const phoneDigits = String(x.phone || '').replace(/[^0-9]/g, '').replace(/^0/, '212');
-    const waTxt = encodeURIComponent(`سلام! شفت الإعلان ديالك فـSouqna — سوقنا: ${x.title} — ${money(x.price)}`);
-    const wa = phoneDigits
-      ? `https://wa.me/${phoneDigits}?text=${waTxt}`
-      : `https://wa.me/?text=${waTxt}`;
-    $('detailBody').innerHTML = `
-      <div class="dhero" style="background:linear-gradient(135deg,${tone},#FFF3E6)">
-        ${x.photo ? `<img src="${x.photo}" alt="" style="width:100%;height:100%;object-fit:cover">` : `<span>${x.emoji || c.icon}</span>`}
-      </div>
-      <div class="sbody">
-        <h2>${esc(x.title)} ${x.feat ? '⭐' : ''}</h2>
-        <div class="dprice">${money(x.price)}</div>
-        <div class="dmeta">${c.icon} ${esc(c.label)} · 📍 ${esc(x.city)} · ${ago(x.t)}${x.phone ? ' · 📞 ' + esc(x.phone) : ''}</div>
-        <div class="ddesc">${esc(x.desc)}</div>
-        <div class="srow">
-          <button class="wa" type="button" data-open="${wa}">📱 تواصل عبر واتساب</button>
-          <button class="gh" type="button" id="detailFav">${favs.includes(x.id) ? '♥ فالمفضلة' : '♡ زيد للمفضلة'}</button>
-        </div>
-        <div class="srow">
-          <button class="gh" type="button" id="promoteBtn">⭐ ميّز هاد الإعلان بـ20 درهم</button>
-          <button class="gh" type="button" id="shareAdBtn">📤 بارطاجي</button>
-        </div>
-      </div>`;
-    $('detailBody').querySelector('[data-open]').addEventListener('click', e => window.open(e.currentTarget.dataset.open, '_blank'));
-    $('detailFav').addEventListener('click', () => {
-      const i = favs.indexOf(x.id);
-      if (i >= 0) favs.splice(i, 1); else favs.push(x.id);
-      save(LS_F, favs); render(); openDetail(id);
-    });
-    $('promoteBtn').addEventListener('click', () => { closeAll(); openEarn(); });
-    $('shareAdBtn').addEventListener('click', () => openShare({
-      title: x.title + ' — ' + money(x.price),
-      text: x.title + ' — ' + money(x.price) + ' · ' + x.city + ' | Souqna — سوقنا',
-      url: siteURL() + '?ad=' + encodeURIComponent(x.id)
-    }));
-    try { history.replaceState(null, '', location.pathname + '?ad=' + encodeURIComponent(id)); } catch {}
-    openModal('detail');
-  }
+  $('shareBtn').addEventListener('click', () => openShare({}));
+  $('heroShare').addEventListener('click', () => openShare({}));
+  $('earnBtn').addEventListener('click', openEarn);
+  $('earnBtn2').addEventListener('click', openEarn);
+  $('postBtn').addEventListener('click', startPost);
+  $('heroPost').addEventListener('click', startPost);
+  $('tabPost').addEventListener('click', startPost);
 
-  /* ---------- modals ---------- */
-  function openModal(id) { $(id).classList.add('on'); document.body.style.overflow = 'hidden'; }
-  function closeAll() {
-    document.querySelectorAll('.modal.on').forEach(m => m.classList.remove('on'));
-    document.body.style.overflow = '';
-    try { if (location.search.includes('ad=')) history.replaceState(null, '', location.pathname); } catch {}
-  }
-
-  const siteURL = () => location.href.split('?')[0].split('#')[0];
-  function openShare(o) {
-    o = o || {};
-    const url = o.url || siteURL();
-    const text = o.text || 'Souqna — سوقنا: سوق مغربي بحال Avito — سيارات، عقار، موبايلات وأكثر 🇲🇦';
-    if (navigator.share) {
-      navigator.share({ title: o.title || 'Souqna — سوقنا', text, url }).catch(() => {});
-      return;
-    }
-    const enc = encodeURIComponent;
-    $('shareBody').innerHTML = `
-      <h2 style="margin:0 0 4px;font-size:18px">📤 بارطاجي Souqna</h2>
-      <p style="margin:0 0 12px;font-size:12.5px;color:var(--dim);line-height:1.7">${esc(o.title || 'Souqna — سوقنا: سوق مغربي للإعلانات المبوبة')}</p>
-      <div class="srow" style="flex-direction:column">
-        <button class="wa" type="button" data-share="https://wa.me/?text=${enc(text + ' ' + url)}">💬 واتساب</button>
-        <button class="gh" type="button" data-share="https://t.me/share/url?url=${enc(url)}&text=${enc(text)}">✈️ تيليغرام</button>
-        <button class="gh" type="button" data-share="https://www.facebook.com/sharer/sharer.php?u=${enc(url)}">📘 فيسبوك</button>
-        <button class="gh" type="button" id="copyLink">📋 نسخ الرابط</button>
-      </div>`;
-    $('shareBody').querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', () => window.open(b.dataset.share, '_blank')));
-    $('copyLink').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(url + '\n' + text); toast('✅ تنسخ الرابط'); }
-      catch { prompt('انسخ الرابط:', url); }
-    });
-    openModal('shareModal');
-  }
-  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeAll));
-  document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeAll(); }));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
-
-  /* ---------- post ad ---------- */
-  $('postBtn').addEventListener('click', () => { openModal('postModal'); $('fTitle').focus(); });
-
-  $('postForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const title = $('fTitle').value.trim();
-    const price = Math.max(0, Number($('fPrice').value) || 0);
-    const desc = $('fDesc').value.trim();
-    const city = $('fCity').value, cat = $('fCat').value;
-    const phone = $('fPhone').value.trim();
-    if (!title || !desc) { toast('عمر العنوان والوصف 🙏'); return; }
-    const feat = $('fFeat').checked;
-    const item = {
-      id: 'u' + Date.now() + Math.floor(Math.random() * 999),
-      title, cat, price, city, desc, phone,
-      emoji: catOf(cat).icon, feat, t: Date.now()
-    };
-    listings.unshift(item);
-    save(LS_L, listings);
-    e.target.reset();
-    closeAll();
-    state.onlyFav = false; state.cat = 'all'; state.q = ''; state.city = 'all'; state.price = 'a';
-    $('q').value = ''; $('citySel').value = 'all'; $('priceSel').value = 'a';
-    document.querySelectorAll('#cats .chip').forEach(c => c.classList.toggle('on', c.dataset.cat === 'all'));
-    render();
-    toast('✅ تنشر الإعلان ديالك');
-    if (feat) { setTimeout(openEarn, 500); }
+  $('accBtn').addEventListener('click', () => {
+    if (user) openAccount(); else requireLogin(null);
   });
 
-  /* ---------- earn ---------- */
-  function openEarn() {
-    const shareTxt = encodeURIComponent('شوف Souqna — سوقنا — سوق مغربي للإعلانات المبوبة 🇲🇦 https://nova-achraf.github.io/nova-site/souqna.html');
-    $('earnBody').innerHTML = `
-      <h2 style="margin:0 0 8px;font-size:18px">💼 كيفاش تربح من Souqna</h2>
-      <p style="margin:0 0 12px;font-size:12.5px;color:var(--dim);line-height:1.8">3 طرق واقعية كيبداو صغار وكيكبرو مع الوقت:</p>
-      <div class="ddesc" style="margin-bottom:10px">
-        <b>1) الإعلانات المميزة — 20 درهم للإعلان ⭐</b>
-        الإعلان المميز كيطلع فوق وكياخد إطار ذهبي. الطريقة البسيطة دابا: المشتري كيصيفط 20 درهم (كاش/تحويل) وكيبعت لك صورة الإعلان، ونتا كتقلب عليه feat من الكود ولا كتعاود تنشرو.
-      </div>
-      <div class="ddesc" style="margin-bottom:10px">
-        <b>2) إعلانات Google AdSense 📢</b>
-        المساحات الإعلانية واجدة فالصفحة. خاصك حساب AdSense (18+ — يتدار باسم الوالد/ة) + 1000 زيارة تقريباً قبل القبول. الأرباح كتبدا من 0.5$ لـ2$ لكل 1000 مشاهدة.
-      </div>
-      <div class="ddesc" style="margin-bottom:10px">
-        <b>3) عمولة على البيوع 🛍️</b>
-        من بعد ما يبدا يكون عندك زوار، تقدر تزيد «إعلان مدفوع للمحلات» (مثلاً 50 درهم/شهر للمحل باش يبان فالصفحة الرئيسية).
-      </div>
-      <p class="note" style="font-size:11.5px">⚠️ باش تربح بجد خاصك: (1) دومين خاص (مثلاً souqna.ma)، (2) ترافيك من فيسبوك/تيكتوك، (3) حساب الوالد/ة فـAdSense. حتى دابا الموقع خدام وكيجمع الإعلانات فالهاتف ديالك.</p>
-      <div class="srow">
-        <button class="wa" type="button" data-open="https://wa.me/?text=${shareTxt}">📤 شارك الموقع</button>
-        <button class="gh" type="button" data-close2="1">واخا</button>
-      </div>`;
-    $('earnBody').querySelector('[data-open]').addEventListener('click', e => window.open(e.currentTarget.dataset.open, '_blank'));
-    $('earnBody').querySelector('[data-close2]').addEventListener('click', closeAll);
-    openModal('earnModal');
-  }
-  $('heroPost').addEventListener('click', () => { openModal('postModal'); $('fTitle').focus(); });
-  $('heroShare').addEventListener('click', () => openShare({}));
-  $('tabPost').addEventListener('click', () => { openModal('postModal'); $('fTitle').focus(); });
+  $('langSel').addEventListener('change', () => {
+    const v = $('langSel').value;
+    if (!L[v]) return;
+    lang = v;
+    try { localStorage.setItem(LS.G, v); } catch { }
+    closeAll();
+    applyLang();
+  });
+
   document.querySelectorAll('.tabbar [data-tab]').forEach(bn => bn.addEventListener('click', () => {
     const t = bn.dataset.tab;
     if (t === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
     else if (t === 'cats') $('cats').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    else if (t === 'fav') { state.onlyFav = !state.onlyFav; render(); toast(state.onlyFav ? '♥ غير المفضلة' : 'غادي نوريو كلشي'); $('grid').scrollIntoView({ behavior: 'smooth' }); }
+    else if (t === 'fav') {
+      state.onlyFav = !state.onlyFav; render();
+      toast(state.onlyFav ? D().tFavOn : D().tFavOff);
+      $('grid').scrollIntoView({ behavior: 'smooth' });
+    }
     else if (t === 'share') openShare({});
-    if (t !== 'share' && t !== 'cats') document.querySelectorAll('.tabbar [data-tab]').forEach(x => x.classList.toggle('on', x === bn));
+    if (t !== 'share') document.querySelectorAll('.tabbar [data-tab]').forEach(x => x.classList.toggle('on', x === bn));
   }));
-  $('shareBtn').addEventListener('click', () => openShare({}));
-  $('earnBtn').addEventListener('click', openEarn);
-  $('earnBtn2').addEventListener('click', openEarn);
 
   $('resetBtn').addEventListener('click', () => {
-    localStorage.removeItem(LS_L);
-    toast('رجعت الإعلانات الأصلية');
+    localStorage.removeItem(LS.L);
+    toast(D().resetT);
     setTimeout(() => location.reload(), 400);
   });
 
-  render();
+  /* ---------------- PWA ---------------- */
+  let deferredPrompt = null;
+  function showInstall() { $('installBtn').classList.remove('hidden'); }
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); deferredPrompt = e; showInstall();
+  });
+  $('installBtn').addEventListener('click', async () => {
+    if (!deferredPrompt) { toast(D().installHint); return; }
+    try {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      $('installBtn').classList.add('hidden');
+    } catch { toast(D().installHint); }
+  });
+  window.addEventListener('appinstalled', () => { $('installBtn').classList.add('hidden'); });
+  if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) { $('installBtn').classList.add('hidden'); }
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./souqna-sw.js').catch(() => { });
+    });
+  }
+
+  /* ---------------- boot ---------------- */
+  applyLang();
   try {
     const ad = new URLSearchParams(location.search).get('ad');
     if (ad && listings.some(l => l.id === ad)) setTimeout(() => openDetail(ad), 80);
-  } catch {}
+    if (new URLSearchParams(location.search).get('src') === 'pwa') showInstall();
+  } catch { }
 })();
 </script>
 </body>
