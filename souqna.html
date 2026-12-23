@@ -976,7 +976,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       <div class="cbody">
         <h3>${esc(x.title)}</h3>
         <div class="price">${money(x.price)}</div>
-        <div class="meta"><span>📍 ${esc(x.city)}</span><span>${ago(x.t)}</span></div>
+        <div class="meta"><span>📍 ${esc(x.city)}</span><span>👁 ${x.views || 0} · ${ago(x.t)}</span></div>
       </div>
     </article>`;
   }
@@ -1064,6 +1064,10 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
   function openDetail(id) {
     const d = D();
     const x = listings.find(l => l.id === id); if (!x) return;
+    x.views = (x.views || 0) + 1;
+    save(LS.L, listings);
+    const vc = document.querySelector(`#grid .card[data-id="${String(x.id).replace(/"/g, '')}"] .meta span:last-child`);
+    if (vc) vc.textContent = '👁 ' + x.views + ' · ' + ago(x.t);
     const c = catOf(x.cat);
     const tone = TONES[(String(x.id).length + x.title.length) % TONES.length];
     const phoneDigits = String(x.phone || '').replace(/[^0-9]/g, '').replace(/^0/, '212');
@@ -1081,7 +1085,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       <div class="sbody">
         <h2>${esc(x.title)} ${x.feat ? '⭐' : ''}</h2>
         <div class="dprice">${money(x.price)}</div>
-        <div class="dmeta">${c.icon} ${esc(catName(x.cat))} · 📍 ${esc(x.city)} · ${ago(x.t)}${x.phone ? ' · 📞 ' + esc(x.phone) : ''}</div>
+        <div class="dmeta">${c.icon} ${esc(catName(x.cat))} · 📍 ${esc(x.city)} · 👁 ${x.views || 0} · ${ago(x.t)}${x.phone ? ' · 📞 ' + esc(x.phone) : ''}</div>
         ${sr ? `<div class="dmeta" style="margin-top:-4px">⭐ ${sr.avg} / 5 · ${sr.count}</div>` : ''}
         <div class="ddesc">${esc(x.desc)}</div>
         ${mine ? `<div style="margin-top:10px;font-size:12px;font-weight:700;color:var(--green)">${esc(d.yourAd)}</div>` : ''}
