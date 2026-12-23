@@ -215,6 +215,9 @@ html.dark .saves .x,html.dark .sellerBar button{color:var(--accent)}
 .footlinks button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;color:var(--txt);cursor:pointer}
 .stars{display:flex;gap:6px;justify-content:center;margin:14px 0}
 .stars button{border:1.5px solid var(--line);background:#fff;border-radius:12px;font-size:22px;padding:6px 10px;cursor:pointer;color:#D4A72C}
+.discNote{display:flex;gap:9px;align-items:flex-start;background:#FFF7E8;border:1.5px solid #F0DDBB;border-radius:16px;padding:11px 14px;font-size:11.5px;line-height:1.85;color:#8A5A12;margin:12px 0 10px}
+.discNote b{font-weight:800}
+html.dark .discNote{background:#2A2115;border-color:#4A3A1E;color:#E7C67A}
 textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:11px;background:#fff;color:var(--txt);direction:ltr}
 </style>
 </head>
@@ -265,6 +268,8 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       <button class="p3" type="button" id="earnBtn">💼 كيفاش نربح</button>
     </div>
   </section>
+
+  <div class="discNote" id="discNote" role="note"></div>
 
   <div class="toolbar">
     <span class="count" id="count">—</span>
@@ -458,6 +463,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       ownNote: '👑 الربح (الإعلانات المميزة + AdSense + إعلانات المحلات) ديال صاحب التطبيق فقط — المستعملين كينشرو فابور وما كيربحوش.',
       disclaimer: '⚠️ الموقع غير مسؤول عن أي معاملات مشبوهة أو نصب — كل معاملة كتكون بين البايع والشاري وكل واحد مسؤول على راسو.',
       ownerOnly: '👑 ملاحظة: الربح من الموقع كامل ديال صاحب التطبيق فقط. النشر والإعلان فابور لجميع المستعملين.',
+      disc: '⚠️ Souqna ساحة إعلانات فقط — الموقع غير مسؤول عن أي معاملة أو نصب أو إعلان مشبوه. تلاقاو فبلاصة عامرة، شوفو السلعة، وخلصو غير بعد التأكد.',
       theme: 'الوضع الليلي', condLbl: 'الحالة', condAll: 'كل الحالات', condNew: 'جديد', condUsed: 'مستعمل',
       minP: 'أقل ثمن', maxP: 'أقصى ثمن', saveSearch: 'حفظ البحث', tSaved: '✅ تحفظ البحث', sellerAds: 'إعلانات البايع', sellerNone: 'بايع',
       report: '🚩 إبلاغ', tReported: '✅ توصلنا بالإبلاغ، شكراً', rate: '⭐ قيّم البايع', rateT: 'قيّم تجربتك', tRated: '✅ شكراً على التقييم',
@@ -524,6 +530,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       ownNote: '👑 Tous les revenus (annonces en avant + AdSense + annonces de commerces) reviennent uniquement au propriétaire de l\'application — les utilisateurs publient gratuitement.',
       disclaimer: '⚠️ Le site n’est pas responsable des transactions suspectes ou des arnaques — chaque échange se fait entre acheteur et vendeur, chacun sous sa responsabilité.',
       ownerOnly: '👑 Note : tous les revenus du site reviennent uniquement au propriétaire de l\'application. La publication est gratuite pour tous.',
+      disc: '⚠️ Souqna est une vitrine d\'annonces — le site n\'est pas responsable des transactions, des arnaques ou des annonces suspectes. Rencontrez-vous dans un lieu public, vérifiez l\'article et ne payez qu\'après vérification.',
       theme: 'Mode sombre', condLbl: 'État', condAll: 'Tous les états', condNew: 'Neuf', condUsed: 'Occasion',
       minP: 'Prix min', maxP: 'Prix max', saveSearch: 'Enregistrer la recherche', tSaved: '✅ Recherche enregistrée', sellerAds: 'Annonces du vendeur', sellerNone: 'Vendeur',
       report: '🚩 Signaler', tReported: '✅ Signalement envoyé, merci', rate: '⭐ Noter le vendeur', rateT: 'Notez votre expérience', tRated: '✅ Merci pour la note',
@@ -590,6 +597,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       ownNote: '👑 All revenue (featured ads + AdSense + shop ads) belongs only to the app owner — users post for free and do not earn.',
       disclaimer: '⚠️ The site is not responsible for suspicious transactions or scams — every deal is between buyer and seller, each at their own responsibility.',
       ownerOnly: '👑 Note: all site revenue belongs only to the app owner. Posting is free for every user.',
+      disc: '⚠️ Souqna is an ads board only — the site is not responsible for any transaction, scam or suspicious ad. Meet in a public place, inspect the item and pay only after checking.',
       theme: 'Dark mode', condLbl: 'Condition', condAll: 'Any condition', condNew: 'New', condUsed: 'Used',
       minP: 'Min price', maxP: 'Max price', saveSearch: 'Save search', tSaved: '✅ Search saved', sellerAds: 'Seller ads', sellerNone: 'Seller',
       report: '🚩 Report', tReported: '✅ Report sent, thank you', rate: '⭐ Rate seller', rateT: 'Rate your experience', tRated: '✅ Thanks for rating',
@@ -656,6 +664,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       ownNote: '👑 Todos los ingresos (anuncios destacados + AdSense + anuncios de tiendas) son solo del propietario de la aplicación — los usuarios publican gratis y no ganan.',
       disclaimer: '⚠️ El sitio no se responsabiliza de transacciones sospechosas ni estafas — cada operación es entre comprador y vendedor, cada uno bajo su responsabilidad.',
       ownerOnly: '👑 Nota: todos los ingresos del sitio son solo del propietario de la aplicación. Publicar es gratis para todos.',
+      disc: '⚠️ Souqna es solo un tablón de anuncios — el sitio no es responsable de transacciones, estafas o anuncios sospechosos. Quedad en un lugar público, revisad el artículo y pagad solo tras comprobar.',
       theme: 'Modo oscuro', condLbl: 'Estado', condAll: 'Cualquier estado', condNew: 'Nuevo', condUsed: 'Usado',
       minP: 'Precio mín', maxP: 'Precio máx', saveSearch: 'Guardar búsqueda', tSaved: '✅ Búsqueda guardada', sellerAds: 'Anuncios del vendedor', sellerNone: 'Vendedor',
       report: '🚩 Reportar', tReported: '✅ Reporte enviado, gracias', rate: '⭐ Valorar vendedor', rateT: 'Valora tu experiencia', tRated: '✅ Gracias por tu valoración',
@@ -930,6 +939,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
     $('fCond').innerHTML = `<option value="used">${esc(d.condUsed)}</option><option value="new">${esc(d.condNew)}</option>`;
     $('infoFaq').textContent = d.infoFaq; $('infoSafe').textContent = d.infoSafe;
     $('infoLegal').textContent = d.infoLegal; $('infoAbout').textContent = d.infoAbout; $('infoFeats').textContent = d.infoFeats;
+    $('discNote').textContent = d.disc;
     $('themeBtn').title = d.theme;
     $('themeBtn').setAttribute('aria-label', d.theme);
     renderSaves();
@@ -1106,6 +1116,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
           <button class="gh" type="button" id="shareAdBtn">${esc(d.shareAd)}</button>
         </div>
         ${mine ? `<div class="srow"><button class="gh" type="button" id="delAdBtn">${esc(d.del)}</button></div>` : ''}
+        <p style="font-size:10.5px;color:var(--dim);line-height:1.75;margin:10px 0 0">${esc(d.disc)}</p>
         ${seller ? `<div class="srow"><button class="gh" type="button" id="sellerBtn">👤 ${esc(d.sellerAds)}: ${esc(seller.name || d.sellerNone)} (${sellerN})</button></div>` : ''}
         <div class="srow"><button class="gh" type="button" id="reportBtn">${esc(d.report)}</button></div>
       </div>`;
