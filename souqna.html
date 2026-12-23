@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Souqna — سوقنا">
 <meta property="og:title" content="Souqna — سوقنا | السوق المغربي للإعلانات المبوبة">
-<meta property="og:description" content="بيع وشرا فالمغرب: سيارات، عقار، موبايلات، أثاث، شغل وخدمات — 22 قسم، 74 مدينة. زيد إعلانك فابور 🇲🇦">
+<meta property="og:description" content="بيع وشرا فالمغرب: سيارات، عقار، موبايلات، أثاث، شغل وخدمات — 22 قسم، 159 مدينة مغربية + 74 مدينة عالمية. زيد إعلانك فابور 🇲🇦">
 <meta property="og:url" content="https://nova-achraf.github.io/nova-site/souqna.html">
 <meta property="og:image" content="https://nova-achraf.github.io/nova-site/souqna-icon-512.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -281,6 +281,10 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
           <select id="fCity" required></select>
         </div>
       </div>
+      <div id="fCityOtherWrap" class="hidden">
+        <label for="fCityOther" id="lblCityOther">اكتب سمية المدينة *</label>
+        <input id="fCityOther" type="text" maxlength="40" placeholder="مثال: إموزار كندر">
+      </div>
       <div class="row2">
         <div>
           <label for="fPrice" id="lblPrice">الثمن (درهم) *</label>
@@ -294,6 +298,13 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
       <div>
         <label for="fDesc" id="lblDesc">الوصف *</label>
         <textarea id="fDesc" required maxlength="600" placeholder="وصف مختصر: الحالة، الإكسسوارات، السبب ديال البيع..."></textarea>
+      </div>
+      <div>
+        <label for="fPhoto" id="lblPhoto">📷 صورة المنتوج (اختياري)</label>
+        <input id="fPhoto" type="file" accept="image/*" style="padding:8px">
+        <img id="fPhotoPrev" alt="" style="display:none;margin-top:8px;width:100%;max-height:190px;object-fit:cover;border-radius:12px;border:1.5px solid var(--line)">
+        <div id="fPhotoKB" style="font-size:11px;color:var(--dim);margin-top:4px"></div>
+        <div id="fPhotoHint" style="font-size:11px;color:var(--dim);line-height:1.7;margin-top:2px"></div>
       </div>
       <label class="note" style="display:flex;gap:8px;align-items:flex-start;font-weight:600;color:var(--txt)">
         <input type="checkbox" id="fFeat" style="width:auto;margin-top:3px">
@@ -375,6 +386,9 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
       foot: '· السوق المغربي للإعلانات المبوبة. النشر فابور للجميع 🇲🇦',
       ownNote: '👑 الربح (الإعلانات المميزة + AdSense + إعلانات المحلات) ديال صاحب التطبيق فقط — المستعملين كينشرو فابور وما كيربحوش.',
       ownerOnly: '👑 ملاحظة: الربح من الموقع كامل ديال صاحب التطبيق فقط. النشر والإعلان فابور لجميع المستعملين.',
+      morocco: 'المغرب', world: 'عالمي', otherCity: '➕ مدينة أخرى (كتبها)', cityOtherLbl: 'اكتب سمية المدينة *',
+      photoLbl: '📷 صورة المنتوج (اختياري)', photoHint: 'صوّر المنتوج بضوء النهار — الصورة كتصغر وكتسجل مع الإعلان.',
+      photoBig: 'الصورة كبيرة بزاف، جرّب صورة صغيرة', photoErr: 'اختار صورة صالحة (JPG/PNG)',
       wa: '📱 واتساب', order: '🛒 اطلب / شري', favAdd: '♡ زيد للمفضلة', favIn: '♥ فالمفضلة',
       feat: '⭐ ميّز بـ20 درهم', shareAd: '📤 بارطاجي', yourAd: 'هاد الإعلان ديالك', del: '🗑️ حيد',
       postTitle: '+ زيد إعلانك', fTitle: 'العنوان *', fTitlePh: 'مثال: iPhone 13 128GB حالة ممتازة',
@@ -430,6 +444,9 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
       foot: '· Petites annonces au Maroc. Publication gratuite pour tous 🇲🇦',
       ownNote: '👑 Tous les revenus (annonces en avant + AdSense + annonces de commerces) reviennent uniquement au propriétaire de l\'application — les utilisateurs publient gratuitement.',
       ownerOnly: '👑 Note : tous les revenus du site reviennent uniquement au propriétaire de l\'application. La publication est gratuite pour tous.',
+      morocco: 'Maroc', world: 'International', otherCity: '➕ Autre ville (écrire)', cityOtherLbl: 'Écrire le nom de la ville *',
+      photoLbl: '📷 Photo du produit (optionnel)', photoHint: 'Photo nette en pleine lumière — elle est compressée et enregistrée avec l\'annonce.',
+      photoBig: 'Photo trop lourde, essayez une plus petite', photoErr: 'Choisissez une image valide (JPG/PNG)',
       wa: '📱 WhatsApp', order: '🛒 Commander', favAdd: '♡ Ajouter aux favoris', favIn: '♥ Dans les favoris',
       feat: '⭐ Mettre en avant (20 DH)', shareAd: '📤 Partager', yourAd: 'C\'est votre annonce', del: '🗑️ Supprimer',
       postTitle: '+ Nouvelle annonce', fTitle: 'Titre *', fTitlePh: 'Ex : iPhone 13 128GB très bon état',
@@ -485,6 +502,9 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
       foot: '· Morocco classifieds. Free posting for everyone 🇲🇦',
       ownNote: '👑 All revenue (featured ads + AdSense + shop ads) belongs only to the app owner — users post for free and do not earn.',
       ownerOnly: '👑 Note: all site revenue belongs only to the app owner. Posting is free for every user.',
+      morocco: 'Morocco', world: 'Worldwide', otherCity: '➕ Other city (type it)', cityOtherLbl: 'Type the city name *',
+      photoLbl: '📷 Product photo (optional)', photoHint: 'Clear daylight photo — it is compressed and saved with the ad.',
+      photoBig: 'Photo too large, try a smaller one', photoErr: 'Choose a valid image (JPG/PNG)',
       wa: '📱 WhatsApp', order: '🛒 Order / Buy', favAdd: '♡ Add to favorites', favIn: '♥ In favorites',
       feat: '⭐ Feature for 20 DH', shareAd: '📤 Share', yourAd: 'This is your ad', del: '🗑️ Delete',
       postTitle: '+ Post your ad', fTitle: 'Title *', fTitlePh: 'e.g. iPhone 13 128GB great condition',
@@ -540,6 +560,9 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
       foot: '· Anuncios clasificados en Marruecos. Publicar es gratis para todos 🇲🇦',
       ownNote: '👑 Todos los ingresos (anuncios destacados + AdSense + anuncios de tiendas) son solo del propietario de la aplicación — los usuarios publican gratis y no ganan.',
       ownerOnly: '👑 Nota: todos los ingresos del sitio son solo del propietario de la aplicación. Publicar es gratis para todos.',
+      morocco: 'Marruecos', world: 'Internacional', otherCity: '➕ Otra ciudad (escríbela)', cityOtherLbl: 'Escribe el nombre de la ciudad *',
+      photoLbl: '📷 Foto del producto (opcional)', photoHint: 'Foto con luz natural — se comprime y se guarda con el anuncio.',
+      photoBig: 'Foto demasiado grande, prueba una más pequeña', photoErr: 'Elige una imagen válida (JPG/PNG)',
       wa: '📱 WhatsApp', order: '🛒 Pedir / Comprar', favAdd: '♡ Añadir a favoritos', favIn: '♥ En favoritos',
       feat: '⭐ Destacar por 20 DH', shareAd: '📤 Compartir', yourAd: 'Este anuncio es tuyo', del: '🗑️ Borrar',
       postTitle: '+ Nuevo anuncio', fTitle: 'Título *', fTitlePh: 'Ej: iPhone 13 128GB buen estado',
@@ -605,7 +628,7 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
     { id: 'other', icon: '📦', n: { ar: 'أخرى', fr: 'Autres', en: 'Other', es: 'Otros' } }
   ];
 
-  const CITIES = [
+  const MOROCCO = [
     ['الدار البيضاء', 'Casablanca'], ['الرباط', 'Rabat'], ['مراكش', 'Marrakech'], ['فاس', 'Fès'], ['طنجة', 'Tanger'],
     ['أكادير', 'Agadir'], ['مكناس', 'Meknès'], ['أوجدة', 'Oujda'], ['القنيطرة', 'Kénitra'], ['تطوان', 'Tétouan'],
     ['سلا', 'Salé'], ['تمارة', 'Témara'], ['المحمدية', 'Mohammedia'], ['آسفي', 'Safi'], ['الجديدة', 'El Jadida'],
@@ -620,15 +643,43 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
     ['أرفود', 'Erfoud'], ['بوجدور', 'Boujdour'], ['الداخلة', 'Dakhla'], ['العيون', 'Laâyoune'], ['السمارة', 'Smara'],
     ['كلميم', 'Guelmim'], ['طانطان', 'Tan-Tan'], ['سيدي إفني', 'Sidi Ifni'], ['خنيفرة', 'Khénifra'], ['سوق أربعاء الغرب', 'Souk El Arbaa'],
     ['مشرع بلقصيري', 'Mechra Bel Ksiri'], ['مولاي يعقوب', 'Moulay Yacoub'], ['قلعة السراغنة', 'El Kelaa des Sraghna'], ['بن جرير', 'Ben Guerir'], ['أزمور', 'Azemmour'],
-    ['الفنيدق', 'Fnideq'], ['المضيق', "M'diq"], ['بوعرفة', 'Bouarfa'], ['جرادة', 'Jerada'],
-    ['إيموزار كندر', 'Imouzzer Kandar'], ['إيموزار مرموشة', 'Imouzzer Marmoucha'], ['إفران', 'Ifrane'], ['أزيلال', 'Azilal'], ['قصبة تادلة', 'Kasba Tadla'],
-    ['زاوية الشيخ', 'Zaouiat Cheikh'], ['الحاجب', 'El Hajeb'], ['مريرت', 'Mrirt'], ['تاونات', 'Taounate'], ['أكنول', 'Aknoul'],
-    ['تارجيست', 'Targuist'], ['بني بوعياش', 'Beni Bouayach'], ['ميسور', 'Missour'], ['بولمان', 'Boulemane'], ['الريصاني', 'Rissani'],
-    ['طاطا', 'Tata'], ['فم زكيد', 'Foum Zguid'], ['شيشاوة', 'Chichaoua'], ['إمنتانوت', 'Imintanoute'], ['تيزنيت', 'Tiznit'],
-    ['بيوكرى', 'Biougra'], ['تفراوت', 'Tafraout'], ['أكدز', 'Agdz'], ['الزاك', 'Zag'], ['بوذنيب', 'Boudnib'],
-    ['سيدي إسماعيل', 'Sidi Ismail'], ['زومي', 'Zoumi'], ['بوفكران', 'Boufekrane'], ['أيت أورير', 'Ait Ourir'], ['تحناوت', 'Tahannaout'],
-    ['مولاي إدريس زرهون', 'Moulay Idriss Zerhoun']
+    ['الفنيدق', 'Fnideq'], ['المضيق', "M'diq"], ['بوعرفة', 'Bouarfa'], ['جرادة', 'Jerada'], ['إيموزار كندر', 'Imouzzer Kandar'],
+    ['إيموزار مرموشة', 'Imouzzer Marmoucha'], ['إفران', 'Ifrane'], ['أزيلال', 'Azilal'], ['قصبة تادلة', 'Kasba Tadla'], ['زاوية الشيخ', 'Zaouiat Cheikh'],
+    ['الحاجب', 'El Hajeb'], ['مريرت', 'Mrirt'], ['تاونات', 'Taounate'], ['أكنول', 'Aknoul'], ['تارجيست', 'Targuist'],
+    ['بني بوعياش', 'Beni Bouayach'], ['ميسور', 'Missour'], ['بولمان', 'Boulemane'], ['الريصاني', 'Rissani'], ['طاطا', 'Tata'],
+    ['فم زكيد', 'Foum Zguid'], ['شيشاوة', 'Chichaoua'], ['إمنتانوت', 'Imintanoute'], ['تيزنيت', 'Tiznit'], ['بيوكرى', 'Biougra'],
+    ['تفراوت', 'Tafraout'], ['أكدز', 'Agdz'], ['الزاك', 'Zag'], ['بوذنيب', 'Boudnib'], ['سيدي إسماعيل', 'Sidi Ismail'],
+    ['زومي', 'Zoumi'], ['بوفكران', 'Boufekrane'], ['أيت أورير', 'Ait Ourir'], ['تحناوت', 'Tahannaout'], ['مولاي إدريس زرهون', 'Moulay Idriss Zerhoun'],
+    ['عين العودة', 'Aïn El Aouda'], ['تامسنا', 'Tamesna'], ['تيفلت', 'Tiflet'], ['الرماني', 'Rommani'], ['سيدي يحيى الغرب', 'Sidi Yahya El Gharb'],
+    ['بوقنادل', 'Bouknadel'], ['النواصر', 'Nouaceur'], ['دار بوعزة', 'Dar Bouazza'], ['البروج', 'El Borouj'], ['أولاد عبو', 'Oulad Abbou'],
+    ['ابن أحمد', 'Ibn Ahmed'], ['عين حرودة', 'Aïn Harrouda'], ['سيدي رحال', 'Sidi Rahhal'], ['صخور الرحامنة', 'Skhour Rhamna'], ['الشماعية', 'Chemaïa'],
+    ['أغمات', 'Aghmat'], ['تاملالت', 'Tamellalt'], ['تاهلة', 'Tahla'], ['سبع عيون', 'Sebaa Aïoun'], ['عين تاوجطات', 'Aïn Taoujdate'],
+    ['غفساي', 'Ghafsai'], ['باب برد', 'Bab Berred'], ['باب تازة', 'Bab Taza'], ['أجدير', 'Ajdir'], ['تمسمان', 'Temsamane'],
+    ['إملشيل', 'Imilchil'], ['قلعة مكونة', "Kalaat M'Gouna"], ['بومالن دادس', 'Boumalne Dadès'], ['تنجداد', 'Tinejdad'], ['أولاد برحيل', 'Oulad Berhil'],
+    ['القليعة', 'Lqliaa'], ['أيت باها', 'Aït Baha'], ['ماسة', 'Massa'], ['بويزكارن', 'Bouizakarne'], ['أقا', 'Aqqa'],
+    ['المحبس', 'Al Mahbes'], ['فم الواد', 'Foum El Oued'], ['أوسرد', 'Aousserd'], ['بئر أنزران', 'Bir Anzarane'], ['الكويرة', 'Lagouira'],
+    ['زاييو', 'Zaïo'], ['العيون سيدي ملوك', 'El Aïoun Sidi Mellouk'], ['دريوش', 'Driouch'], ['أزغنغان', 'Azaghnan'], ['بني انصار', 'Beni Ensar'],
+    ['دبدو', 'Debdou'], ['تالسينت', 'Talssint'], ['بوعنان', 'Bouanane'], ['عين بني مطهر', 'Aïn Beni Mathar'], ['فكيك', 'Figuig'],
+    ['السعيدية', 'Saïdia'], ['أحفير', 'Ahfir'], ['أولاد عياد', 'Oulad Ayad'], ['أغبالو', 'Aghbalu']
   ];
+  const WORLD = [
+    ['باريس', 'Paris'], ['مرسيليا', 'Marseille'], ['ليون', 'Lyon'], ['ليل', 'Lille'], ['بوردو', 'Bordeaux'],
+    ['تولوز', 'Toulouse'], ['نيس', 'Nice'], ['بروكسيل', 'Bruxelles'], ['أنتويرب', 'Anvers'], ['أمستردام', 'Amsterdam'],
+    ['روتردام', 'Rotterdam'], ['مدريد', 'Madrid'], ['برشلونة', 'Barcelona'], ['فالنسيا', 'Valencia'], ['إشبيلية', 'Séville'],
+    ['مالقة', 'Málaga'], ['مورسيا', 'Murcia'], ['روما', 'Rome'], ['ميلانو', 'Milan'], ['تورينو', 'Turin'],
+    ['جنوة', 'Gênes'], ['برلين', 'Berlin'], ['فرانكفورت', 'Francfort'], ['ميونيخ', 'Munich'], ['هامبورغ', 'Hambourg'],
+    ['كولونيا', 'Cologne'], ['لندن', 'Londres'], ['مانشستر', 'Manchester'], ['برمنغهام', 'Birmingham'], ['جنيف', 'Genève'],
+    ['زيوريخ', 'Zurich'], ['بازل', 'Bâle'], ['مونتريال', 'Montréal'], ['تورونتو', 'Toronto'], ['أوتاوا', 'Ottawa'],
+    ['نيويورك', 'New York'], ['بوسطن', 'Boston'], ['واشنطن', 'Washington'], ['شيكاغو', 'Chicago'], ['ميامي', 'Miami'],
+    ['لوس أنجلوس', 'Los Angeles'], ['دبي', 'Dubaï'], ['أبوظبي', 'Abou Dabi'], ['الدوحة', 'Doha'], ['الرياض', 'Riyad'],
+    ['جدة', 'Djeddah'], ['الكويت', 'Koweït'], ['القاهرة', 'Le Caire'], ['الإسكندرية', 'Alexandrie'], ['تونس', 'Tunis'],
+    ['الجزائر', 'Alger'], ['وهران', 'Oran'], ['داكار', 'Dakar'], ['نواكشوط', 'Nouakchott'], ['باماكو', 'Bamako'],
+    ['أبيدجان', 'Abidjan'], ['لاغوس', 'Lagos'], ['إسطنبول', 'Istanbul'], ['أثينا', 'Athènes'], ['لشبونة', 'Lisbonne'],
+    ['بورتو', 'Porto'], ['ستوكهولم', 'Stockholm'], ['أوسلو', 'Oslo'], ['كوبنهاغن', 'Copenhague'], ['فيينا', 'Vienne'],
+    ['براغ', 'Prague'], ['وارسو', 'Varsovie'], ['موسكو', 'Moscou'], ['بكين', 'Pékin'], ['شنغهاي', 'Shanghai'],
+    ['طوكيو', 'Tokyo'], ['سيول', 'Séoul'], ['سيدني', 'Sydney'], ['ملبورن', 'Melbourne']
+  ];
+  const CITIES = MOROCCO.concat(WORLD);
   const CITIES_LATIN = {}; CITIES.forEach(([a, l]) => { CITIES_LATIN[a] = l; });
   const TONES = ['#FFE9DA', '#E8F5E9', '#E3F2FD', '#F3E5F5', '#FFF8E1', '#FCE4EC', '#E0F7FA', '#EDE7F6'];
   const catOf = id => CATS.find(c => c.id === id) || CATS[0];
@@ -675,7 +726,7 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
   const $ = id => document.getElementById(id);
   const catName = id => catOf(id).n[lang];
   const load = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fb; } catch { return fb; } };
-  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 
   let listings = load(LS.L, null);
   if (!Array.isArray(listings) || !listings.length) {
@@ -692,6 +743,16 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
   const state = { cat: 'all', q: '', city: 'all', price: 'a', sort: 'new', onlyFav: false };
 
   /* ---------------- static i18n ---------- */
+  function cityOpts(includeAll, d) {
+    let h = includeAll ? `<option value="all">${esc(d.allCities)}</option>` : '';
+    h += `<optgroup label="🇲🇦 ${esc(d.morocco)}">` + MOROCCO.map(([a]) => `<option value="${esc(a)}">${esc(a)}</option>`).join('') + '</optgroup>';
+    h += `<optgroup label="🌍 ${esc(d.world)}">` + WORLD.map(([a]) => `<option value="${esc(a)}">🌍 ${esc(a)}</option>`).join('') + '</optgroup>';
+    const extras = [...new Set(listings.map(x => x.city).filter(c => c && !CITIES_LATIN[c]))];
+    if (extras.length) h += `<optgroup label="${esc(d.otherCity)}">` + extras.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('') + '</optgroup>';
+    if (!includeAll) h += `<option value="__other__">${esc(d.otherCity)}</option>`;
+    return h;
+  }
+
   function applyLang() {
     const d = D();
     document.documentElement.lang = lang;
@@ -735,16 +796,18 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
     $('lblPhone').textContent = d.fPhone;
     $('lblDesc').textContent = d.fDesc;
     $('fDesc').placeholder = d.fDescPh;
+    $('lblPhoto').textContent = d.photoLbl;
+    $('fPhotoHint').textContent = d.photoHint;
     $('lblFeat').textContent = d.fFeat;
     $('lblFeatSub').textContent = d.fFeatSub;
     $('submitPost').textContent = d.publish;
     $('postNote').textContent = d.postNote;
     const curCity = state.city;
-    $('citySel').innerHTML = `<option value="all">${esc(d.allCities)}</option>` + CITIES.map(([a]) => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
+    $('citySel').innerHTML = cityOpts(true, d);
     $('citySel').value = curCity;
     const curFCity = $('fCity').value;
-    $('fCity').innerHTML = CITIES.map(([a]) => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
-    if (curFCity && CITIES.some(([a]) => a === curFCity)) $('fCity').value = curFCity;
+    $('fCity').innerHTML = cityOpts(false, d);
+    if (curFCity && (CITIES_LATIN[curFCity] || curFCity === '__other__')) $('fCity').value = curFCity;
     const curFCat = $('fCat').value;
     $('fCat').innerHTML = CATS.filter(c => c.id !== 'all').map(c => `<option value="${c.id}">${c.icon} ${esc(catName(c.id))}</option>`).join('');
     if (curFCat) $('fCat').value = curFCat;
@@ -797,7 +860,19 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
     </article>`;
   }
 
+  let lastExtras = '';
+  function refreshCitySel() {
+    const d = D();
+    const extras = [...new Set(listings.map(x => x.city).filter(c => c && !CITIES_LATIN[c]))].sort().join('|');
+    if (extras === lastExtras) return;
+    lastExtras = extras;
+    const v = $('citySel').value || state.city;
+    $('citySel').innerHTML = cityOpts(true, d);
+    if ([...$('citySel').options].some(o => o.value === v)) $('citySel').value = v;
+  }
+
   function render() {
+    refreshCitySel();
     const list = filtered();
     $('grid').innerHTML = list.map(cardHtml).join('');
     $('empty').classList.toggle('hidden', list.length > 0);
@@ -1105,18 +1180,27 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
     const title = $('fTitle').value.trim();
     const price = Math.max(0, Number($('fPrice').value) || 0);
     const desc = $('fDesc').value.trim();
-    const city = $('fCity').value, cat = $('fCat').value;
+    let city = $('fCity').value;
+    if (city === '__other__') city = $('fCityOther').value.trim();
+    const cat = $('fCat').value;
     const phone = $('fPhone').value.trim();
-    if (!title || !desc) { toast(d.tFill); return; }
+    if (!title || !desc || !city) { toast(d.tFill); return; }
     const feat = $('fFeat').checked;
     const item = {
       id: 'u' + Date.now() + Math.floor(Math.random() * 999),
       title, cat, price, city, desc, phone,
-      emoji: catOf(cat).icon, feat, t: Date.now(), owner: user.id
+      emoji: catOf(cat).icon, feat, t: Date.now(), owner: user.id,
+      photo: pendingPhoto || undefined
     };
     listings.unshift(item);
-    save(LS.L, listings);
+    if (!save(LS.L, listings)) {
+      delete item.photo;
+      save(LS.L, listings);
+      toast(D().photoBig);
+    }
     e.target.reset();
+    resetPhoto();
+    $('fCityOtherWrap').classList.add('hidden');
     closeAll();
     state.onlyFav = false; state.cat = 'all'; state.q = ''; state.city = 'all'; state.price = 'a';
     $('q').value = ''; $('citySel').value = 'all'; $('priceSel').value = 'a';
@@ -1248,6 +1332,46 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
       navigator.serviceWorker.register('./souqna-sw.js').catch(() => { });
     });
   }
+
+  /* ---------------- photo upload + custom city ---------------- */
+  let pendingPhoto = null;
+  function resetPhoto() {
+    pendingPhoto = null;
+    const p = $('fPhotoPrev');
+    if (p) { p.style.display = 'none'; p.removeAttribute('src'); }
+    const kb = $('fPhotoKB');
+    if (kb) kb.textContent = '';
+  }
+  $('fPhoto').addEventListener('change', () => {
+    const f = $('fPhoto').files && $('fPhoto').files[0];
+    if (!f) { resetPhoto(); return; }
+    if (!/^image\//.test(f.type || '')) { resetPhoto(); toast(D().photoErr); return; }
+    const fr = new FileReader();
+    fr.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const MAX = 720;
+        let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        const sc = Math.min(1, MAX / Math.max(w, h));
+        w = Math.max(1, Math.round(w * sc)); h = Math.max(1, Math.round(h * sc));
+        const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        try {
+          pendingPhoto = cv.toDataURL('image/jpeg', 0.72);
+          $('fPhotoPrev').src = pendingPhoto;
+          $('fPhotoPrev').style.display = 'block';
+          $('fPhotoKB').textContent = Math.round(pendingPhoto.length / 1024) + ' KB';
+        } catch { pendingPhoto = null; toast(D().photoErr); }
+      };
+      img.onerror = () => { resetPhoto(); toast(D().photoErr); };
+      img.src = fr.result;
+    };
+    fr.onerror = () => { resetPhoto(); toast(D().photoErr); };
+    fr.readAsDataURL(f);
+  });
+  $('fCity').addEventListener('change', () => {
+    $('fCityOtherWrap').classList.toggle('hidden', $('fCity').value !== '__other__');
+  });
 
   /* ---------------- boot ---------------- */
   applyLang();
