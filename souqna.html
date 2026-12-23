@@ -375,6 +375,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
         <span><span id="lblFeat">ميّز الإعلان بـ 20 درهم</span> <small id="lblFeatSub" style="color:var(--dim);font-weight:400">— يطلع لفوق وياخد إطار ذهبي.</small></span>
       </label>
       <button class="submit" type="submit" id="submitPost">نشر الإعلان</button>
+      <p class="discNote" id="postDisc" style="margin:0;font-size:11px"></p>
       <p class="note" id="postNote">الإعلانات كتسجّل فالهاتف ديالك (بلا سيرفر). ما تدخّلش معلومات حساسة.</p>
     </form>
   </div>
@@ -916,6 +917,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
     $('lblFeatSub').textContent = d.fFeatSub;
     $('submitPost').textContent = d.publish;
     $('postNote').textContent = d.postNote;
+    $('postDisc').textContent = d.disc;
     const curCity = state.city;
     $('citySel').innerHTML = cityOpts(true, d);
     $('citySel').value = curCity;
