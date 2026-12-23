@@ -360,6 +360,10 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
         </div>
       </div>
       <div>
+        <label for="fMail" id="lblMail">البريد الإلكتروني (اختياري)</label>
+        <input id="fMail" type="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="example@gmail.com">
+      </div>
+      <div>
         <label for="fDesc" id="lblDesc">الوصف *</label>
         <textarea id="fDesc" required maxlength="600" placeholder="وصف مختصر: الحالة، الإكسسوارات، السبب ديال البيع..."></textarea>
       </div>
@@ -465,6 +469,9 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       disclaimer: '⚠️ الموقع غير مسؤول عن أي معاملات مشبوهة أو نصب — كل معاملة كتكون بين البايع والشاري وكل واحد مسؤول على راسو.',
       ownerOnly: '👑 ملاحظة: الربح من الموقع كامل ديال صاحب التطبيق فقط. النشر والإعلان فابور لجميع المستعملين.',
       disc: '⚠️ Souqna ساحة إعلانات فقط — الموقع غير مسؤول عن أي معاملة أو نصب أو إعلان مشبوه. تلاقاو فبلاصة عامرة، شوفو السلعة، وخلصو غير بعد التأكد.',
+      aEmail: 'البريد الإلكتروني (اختياري)', aEmailPh: 'example@gmail.com',
+      tBadMail: '⚠️ البريد الإلكتروني ماشي صحيح', mail: '✉️ إيميل', mailLbl: 'البريد الإلكتروني (اختياري)', mailPh: 'example@gmail.com',
+      mailSub: 'Souqna — بخصوص الإعلان', mailBody: 'سلام، بغيت نسول على الإعلان ديالك فـSouqna: ',
       theme: 'الوضع الليلي', condLbl: 'الحالة', condAll: 'كل الحالات', condNew: 'جديد', condUsed: 'مستعمل',
       minP: 'أقل ثمن', maxP: 'أقصى ثمن', saveSearch: 'حفظ البحث', tSaved: '✅ تحفظ البحث', sellerAds: 'إعلانات البايع', sellerNone: 'بايع',
       report: '🚩 إبلاغ', tReported: '✅ توصلنا بالإبلاغ، شكراً', rate: '⭐ قيّم البايع', rateT: 'قيّم تجربتك', tRated: '✅ شكراً على التقييم',
@@ -532,6 +539,9 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       disclaimer: '⚠️ Le site n’est pas responsable des transactions suspectes ou des arnaques — chaque échange se fait entre acheteur et vendeur, chacun sous sa responsabilité.',
       ownerOnly: '👑 Note : tous les revenus du site reviennent uniquement au propriétaire de l\'application. La publication est gratuite pour tous.',
       disc: '⚠️ Souqna est une vitrine d\'annonces — le site n\'est pas responsable des transactions, des arnaques ou des annonces suspectes. Rencontrez-vous dans un lieu public, vérifiez l\'article et ne payez qu\'après vérification.',
+      aEmail: 'E-mail (optionnel)', aEmailPh: 'exemple@gmail.com',
+      tBadMail: '⚠️ E-mail invalide', mail: '✉️ E-mail', mailLbl: 'E-mail (optionnel)', mailPh: 'exemple@gmail.com',
+      mailSub: 'Souqna — à propos de l\'annonce', mailBody: 'Bonjour, je vous contacte au sujet de votre annonce sur Souqna : ',
       theme: 'Mode sombre', condLbl: 'État', condAll: 'Tous les états', condNew: 'Neuf', condUsed: 'Occasion',
       minP: 'Prix min', maxP: 'Prix max', saveSearch: 'Enregistrer la recherche', tSaved: '✅ Recherche enregistrée', sellerAds: 'Annonces du vendeur', sellerNone: 'Vendeur',
       report: '🚩 Signaler', tReported: '✅ Signalement envoyé, merci', rate: '⭐ Noter le vendeur', rateT: 'Notez votre expérience', tRated: '✅ Merci pour la note',
@@ -599,6 +609,9 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       disclaimer: '⚠️ The site is not responsible for suspicious transactions or scams — every deal is between buyer and seller, each at their own responsibility.',
       ownerOnly: '👑 Note: all site revenue belongs only to the app owner. Posting is free for every user.',
       disc: '⚠️ Souqna is an ads board only — the site is not responsible for any transaction, scam or suspicious ad. Meet in a public place, inspect the item and pay only after checking.',
+      aEmail: 'Email (optional)', aEmailPh: 'example@gmail.com',
+      tBadMail: '⚠️ Invalid email address', mail: '✉️ Email', mailLbl: 'Email (optional)', mailPh: 'example@gmail.com',
+      mailSub: 'Souqna — about your ad', mailBody: 'Hello, I am writing about your ad on Souqna: ',
       theme: 'Dark mode', condLbl: 'Condition', condAll: 'Any condition', condNew: 'New', condUsed: 'Used',
       minP: 'Min price', maxP: 'Max price', saveSearch: 'Save search', tSaved: '✅ Search saved', sellerAds: 'Seller ads', sellerNone: 'Seller',
       report: '🚩 Report', tReported: '✅ Report sent, thank you', rate: '⭐ Rate seller', rateT: 'Rate your experience', tRated: '✅ Thanks for rating',
@@ -666,6 +679,9 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       disclaimer: '⚠️ El sitio no se responsabiliza de transacciones sospechosas ni estafas — cada operación es entre comprador y vendedor, cada uno bajo su responsabilidad.',
       ownerOnly: '👑 Nota: todos los ingresos del sitio son solo del propietario de la aplicación. Publicar es gratis para todos.',
       disc: '⚠️ Souqna es solo un tablón de anuncios — el sitio no es responsable de transacciones, estafas o anuncios sospechosos. Quedad en un lugar público, revisad el artículo y pagad solo tras comprobar.',
+      aEmail: 'Correo electrónico (opcional)', aEmailPh: 'ejemplo@gmail.com',
+      tBadMail: '⚠️ Correo electrónico no válido', mail: '✉️ Correo', mailLbl: 'Correo electrónico (opcional)', mailPh: 'ejemplo@gmail.com',
+      mailSub: 'Souqna — sobre tu anuncio', mailBody: 'Hola, te escribo por tu anuncio en Souqna: ',
       theme: 'Modo oscuro', condLbl: 'Estado', condAll: 'Cualquier estado', condNew: 'Nuevo', condUsed: 'Usado',
       minP: 'Precio mín', maxP: 'Precio máx', saveSearch: 'Guardar búsqueda', tSaved: '✅ Búsqueda guardada', sellerAds: 'Anuncios del vendedor', sellerNone: 'Vendedor',
       report: '🚩 Reportar', tReported: '✅ Reporte enviado, gracias', rate: '⭐ Valorar vendedor', rateT: 'Valora tu experiencia', tRated: '✅ Gracias por tu valoración',
@@ -908,6 +924,8 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
     $('lblCity').textContent = d.fCity;
     $('lblPrice').textContent = d.fPrice;
     $('lblPhone').textContent = d.fPhone;
+    $('lblMail').textContent = d.mailLbl;
+    $('fMail').placeholder = d.mailPh;
     $('lblDesc').textContent = d.fDesc;
     $('fDesc').placeholder = d.fDescPh;
     $('lblPhoto').textContent = d.photoLbl;
@@ -1110,6 +1128,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
         ${myOrder ? `<div style="margin-top:10px;font-size:12px;font-weight:700">${esc(d.status(myOrder.status))} — ${esc(myOrder.qty)} × ${money(x.price)}</div>` : ''}
         <div class="srow">
           <button class="wa" type="button" id="detailWa">${esc(d.wa)}</button>
+          ${x.mail ? `<button class="gh" type="button" id="detailMail">${esc(d.mail)}</button>` : ''}
           <button class="gh" type="button" id="detailFav">${favs.includes(x.id) ? esc(d.favIn) : esc(d.favAdd)}</button>
         </div>
         ${mine ? '' : `<div class="srow"><button class="gd" type="button" id="detailOrder">${esc(d.order)}</button></div>`}
@@ -1123,6 +1142,12 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
         <div class="srow"><button class="gh" type="button" id="reportBtn">${esc(d.report)}</button></div>
       </div>`;
     $('detailWa').addEventListener('click', () => window.open(wa, '_blank'));
+    const mailBtn = $('detailMail');
+    if (mailBtn) mailBtn.addEventListener('click', () => {
+      const subj = encodeURIComponent(d.mailSub + ': ' + x.title);
+      const body = encodeURIComponent(d.mailBody + x.title + ' — ' + money(x.price) + ' — ' + x.city + '\n' + siteURL() + '?ad=' + encodeURIComponent(x.id));
+      window.location.href = 'mailto:' + x.mail + '?subject=' + subj + '&body=' + body;
+    });
     $('detailFav').addEventListener('click', () => {
       const i = favs.indexOf(x.id); if (i >= 0) favs.splice(i, 1); else favs.push(x.id);
       save(LS.F, favs); render(); openDetail(id);
@@ -1171,6 +1196,10 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
         ${isLogin ? '' : `<div>
           <label for="aName">${esc(d.aName)}</label>
           <input id="aName" type="text" maxlength="40" placeholder="${esc(d.aName)}">
+        </div>
+        <div>
+          <label for="aEmail">${esc(d.aEmail)}</label>
+          <input id="aEmail" type="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="${esc(d.aEmailPh)}">
         </div>`}
         <div>
           <label for="aPass">${esc(d.aPass)} *</label>
@@ -1197,8 +1226,10 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
         const n = authNext; authNext = null; if (n) setTimeout(n, 200);
       } else {
         if (users.some(x => x.phone === phone)) { toast(d2.tExists); return; }
+        const mail = (($('aEmail') && $('aEmail').value) || '').trim();
+        if (mail && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail)) { toast(d2.tBadMail); return; }
         const name = ($('aName').value || '').trim() || phone;
-        const u = { id: 'u' + Date.now(), name, phone, pass };
+        const u = { id: 'u' + Date.now(), name, phone, pass, mail };
         users.push(u); save(LS.U, users);
         user = u; sessionId = u.id;
         localStorage.setItem(LS.S, sessionId);
@@ -1278,7 +1309,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
     const inc = orders.filter(o => o.sellerId === user.id);
     $('accBody').innerHTML = `
       <h2 style="margin:0 0 4px;font-size:18px">${esc(d.accTitle)}</h2>
-      <div class="sub" style="color:var(--dim);font-size:12px">${esc(user.name)} · 📞 ${esc(user.phone)}</div>
+      <div class="sub" style="color:var(--dim);font-size:12px">${esc(user.name)} · 📞 ${esc(user.phone)}${user.mail ? ' · ✉️ ' + esc(user.mail) : ''}</div>
       <div class="secT">📢 ${esc(d.myAds)} (${myAds.length})</div>
       <div class="list">${myAds.length ? myAds.map(a => `
         <div class="row">
@@ -1346,11 +1377,13 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
     const cat = $('fCat').value;
     const phone = $('fPhone').value.trim();
     const cond = $('fCond').value === 'new' ? 'new' : 'used';
+    const mail = ($('fMail').value || '').trim();
+    if (mail && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail)) { toast(d.tBadMail); return; }
     if (!title || !desc || !city) { toast(d.tFill); return; }
     const feat = $('fFeat').checked;
     const item = {
       id: 'u' + Date.now() + Math.floor(Math.random() * 999),
-      title, cat, price, city, desc, phone, cond,
+      title, cat, price, city, desc, phone, cond, mail: mail || '',
       emoji: catOf(cat).icon, feat, t: Date.now(), owner: user.id,
       photo: pendingPhoto || undefined
     };
@@ -1486,7 +1519,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
   function b64enc(str) { return btoa(unescape(encodeURIComponent(str))); }
   function b64dec(str) { return decodeURIComponent(escape(atob(str))); }
   function adLink(x) {
-    const mini = { t: x.title, c: x.cat, p: x.price, ci: x.city, d: x.desc, ph: x.phone || '', cd: x.cond || '', f: !!x.feat, e: x.emoji || '' };
+    const mini = { t: x.title, c: x.cat, p: x.price, ci: x.city, d: x.desc, ph: x.phone || '', cd: x.cond || '', f: !!x.feat, e: x.emoji || '', ml: x.mail || '' };
     return siteURL() + '#ad=' + encodeURIComponent(b64enc(JSON.stringify(mini)));
   }
 
@@ -1504,10 +1537,13 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
         <div class="ddesc">${esc(mini.d)}</div>
         <div class="srow">
           <button class="wa" type="button" id="shWa">${esc(d.wa)}</button>
+          ${mini.ml ? `<button class="gh" type="button" id="shMail">${esc(d.mail)}</button>` : ''}
           <button class="gh" type="button" id="shSave">${esc(d.shareSave)}</button>
         </div>
       </div>`;
     $('shWa').addEventListener('click', () => window.open(wa, '_blank'));
+    const sm = $('shMail');
+    if (sm) sm.addEventListener('click', () => { window.location.href = 'mailto:' + mini.ml + '?subject=' + encodeURIComponent(d.mailSub + ': ' + mini.t) + '&body=' + encodeURIComponent(d.mailBody + mini.t + ' — ' + money(mini.p) + ' — ' + mini.ci); });
     $('shSave').addEventListener('click', () => {
       listings.unshift({ id: 'sh' + Date.now(), title: mini.t, cat: mini.c, price: mini.p, city: mini.ci, desc: mini.d, phone: mini.ph || '', cond: mini.cd || '', feat: false, emoji: mini.e || c.icon, t: Date.now(), owner: null });
       save(LS.L, listings); closeAll(); render(); toast(d.tSavedAd);
@@ -1700,8 +1736,27 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
   window.addEventListener('appinstalled', () => { $('installBtn').classList.add('hidden'); });
   if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) { $('installBtn').classList.add('hidden'); }
   if ('serviceWorker' in navigator) {
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloading) return;
+      reloading = true;
+      location.reload();
+    });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./souqna-sw.js').catch(() => { });
+      navigator.serviceWorker.register('./souqna-sw.js', { updateViaCache: 'none' }).then(reg => {
+        const check = () => { try { reg.update(); } catch { } };
+        check();
+        setInterval(check, 180000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) nw.postMessage({ type: 'SKIP_WAITING' });
+          });
+        });
+      }).catch(() => { });
     });
   }
 
