@@ -247,6 +247,7 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Souqna <span id="footTxt">· السوق المغربي للإعلانات المبوبة.</span></span>
+    <p id="ownNote" style="flex-basis:100%;margin:0;font-size:11.5px;line-height:1.8;color:var(--dim)"></p>
     <span style="display:flex;gap:8px;flex-wrap:wrap">
       <button type="button" id="earnBtn2">💼 كيفاش نربح</button>
       <button type="button" id="resetBtn">🗑️ رجّع الإعلانات الأصلية</button>
@@ -371,7 +372,9 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
       allCities: 'كل المدن',
       emptyT: 'ملقيناش شي حاجة', emptyB: 'جرّب كلمة أخرى ولا بدّل المدينة.',
       adT: '📢 مساحة إعلانية', adB: 'هنا تتدار إعلانات Google AdSense من بعد ما يتقبل الحساب (كتطلب 18+ — بالاسم ديال الوالد/ة).',
-      foot: '· السوق المغربي للإعلانات المبوبة.',
+      foot: '· السوق المغربي للإعلانات المبوبة. النشر فابور للجميع 🇲🇦',
+      ownNote: '👑 الربح (الإعلانات المميزة + AdSense + إعلانات المحلات) ديال صاحب التطبيق فقط — المستعملين كينشرو فابور وما كيربحوش.',
+      ownerOnly: '👑 ملاحظة: الربح من الموقع كامل ديال صاحب التطبيق فقط. النشر والإعلان فابور لجميع المستعملين.',
       wa: '📱 واتساب', order: '🛒 اطلب / شري', favAdd: '♡ زيد للمفضلة', favIn: '♥ فالمفضلة',
       feat: '⭐ ميّز بـ20 درهم', shareAd: '📤 بارطاجي', yourAd: 'هاد الإعلان ديالك', del: '🗑️ حيد',
       postTitle: '+ زيد إعلانك', fTitle: 'العنوان *', fTitlePh: 'مثال: iPhone 13 128GB حالة ممتازة',
@@ -424,7 +427,9 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
       allCities: 'Toutes les villes',
       emptyT: 'Aucun résultat', emptyB: 'Essayez un autre mot ou changez de ville.',
       adT: '📢 Espace publicitaire', adB: 'Emplacement Google AdSense (compte 18+ au nom du parent).',
-      foot: '· Petites annonces au Maroc.',
+      foot: '· Petites annonces au Maroc. Publication gratuite pour tous 🇲🇦',
+      ownNote: '👑 Tous les revenus (annonces en avant + AdSense + annonces de commerces) reviennent uniquement au propriétaire de l\'application — les utilisateurs publient gratuitement.',
+      ownerOnly: '👑 Note : tous les revenus du site reviennent uniquement au propriétaire de l\'application. La publication est gratuite pour tous.',
       wa: '📱 WhatsApp', order: '🛒 Commander', favAdd: '♡ Ajouter aux favoris', favIn: '♥ Dans les favoris',
       feat: '⭐ Mettre en avant (20 DH)', shareAd: '📤 Partager', yourAd: 'C\'est votre annonce', del: '🗑️ Supprimer',
       postTitle: '+ Nouvelle annonce', fTitle: 'Titre *', fTitlePh: 'Ex : iPhone 13 128GB très bon état',
@@ -477,7 +482,9 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
       allCities: 'All cities',
       emptyT: 'Nothing found', emptyB: 'Try another keyword or change the city.',
       adT: '📢 Ad space', adB: 'Google AdSense slot (18+ account in a parent\'s name).',
-      foot: '· Morocco classifieds.',
+      foot: '· Morocco classifieds. Free posting for everyone 🇲🇦',
+      ownNote: '👑 All revenue (featured ads + AdSense + shop ads) belongs only to the app owner — users post for free and do not earn.',
+      ownerOnly: '👑 Note: all site revenue belongs only to the app owner. Posting is free for every user.',
       wa: '📱 WhatsApp', order: '🛒 Order / Buy', favAdd: '♡ Add to favorites', favIn: '♥ In favorites',
       feat: '⭐ Feature for 20 DH', shareAd: '📤 Share', yourAd: 'This is your ad', del: '🗑️ Delete',
       postTitle: '+ Post your ad', fTitle: 'Title *', fTitlePh: 'e.g. iPhone 13 128GB great condition',
@@ -530,7 +537,9 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
       allCities: 'Todas las ciudades',
       emptyT: 'Sin resultados', emptyB: 'Prueba otra palabra o cambia de ciudad.',
       adT: '📢 Espacio publicitario', adB: 'Espacio de Google AdSense (cuenta 18+ a nombre del padre/madre).',
-      foot: '· Anuncios clasificados en Marruecos.',
+      foot: '· Anuncios clasificados en Marruecos. Publicar es gratis para todos 🇲🇦',
+      ownNote: '👑 Todos los ingresos (anuncios destacados + AdSense + anuncios de tiendas) son solo del propietario de la aplicación — los usuarios publican gratis y no ganan.',
+      ownerOnly: '👑 Nota: todos los ingresos del sitio son solo del propietario de la aplicación. Publicar es gratis para todos.',
       wa: '📱 WhatsApp', order: '🛒 Pedir / Comprar', favAdd: '♡ Añadir a favoritos', favIn: '♥ En favoritos',
       feat: '⭐ Destacar por 20 DH', shareAd: '📤 Compartir', yourAd: 'Este anuncio es tuyo', del: '🗑️ Borrar',
       postTitle: '+ Nuevo anuncio', fTitle: 'Título *', fTitlePh: 'Ej: iPhone 13 128GB buen estado',
@@ -611,7 +620,14 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
     ['أرفود', 'Erfoud'], ['بوجدور', 'Boujdour'], ['الداخلة', 'Dakhla'], ['العيون', 'Laâyoune'], ['السمارة', 'Smara'],
     ['كلميم', 'Guelmim'], ['طانطان', 'Tan-Tan'], ['سيدي إفني', 'Sidi Ifni'], ['خنيفرة', 'Khénifra'], ['سوق أربعاء الغرب', 'Souk El Arbaa'],
     ['مشرع بلقصيري', 'Mechra Bel Ksiri'], ['مولاي يعقوب', 'Moulay Yacoub'], ['قلعة السراغنة', 'El Kelaa des Sraghna'], ['بن جرير', 'Ben Guerir'], ['أزمور', 'Azemmour'],
-    ['الفنيدق', 'Fnideq'], ['المضيق', "M'diq"], ['بوعرفة', 'Bouarfa'], ['جرادة', 'Jerada']
+    ['الفنيدق', 'Fnideq'], ['المضيق', "M'diq"], ['بوعرفة', 'Bouarfa'], ['جرادة', 'Jerada'],
+    ['إيموزار كندر', 'Imouzzer Kandar'], ['إيموزار مرموشة', 'Imouzzer Marmoucha'], ['إفران', 'Ifrane'], ['أزيلال', 'Azilal'], ['قصبة تادلة', 'Kasba Tadla'],
+    ['زاوية الشيخ', 'Zaouiat Cheikh'], ['الحاجب', 'El Hajeb'], ['مريرت', 'Mrirt'], ['تاونات', 'Taounate'], ['أكنول', 'Aknoul'],
+    ['تارجيست', 'Targuist'], ['بني بوعياش', 'Beni Bouayach'], ['ميسور', 'Missour'], ['بولمان', 'Boulemane'], ['الريصاني', 'Rissani'],
+    ['طاطا', 'Tata'], ['فم زكيد', 'Foum Zguid'], ['شيشاوة', 'Chichaoua'], ['إمنتانوت', 'Imintanoute'], ['تيزنيت', 'Tiznit'],
+    ['بيوكرى', 'Biougra'], ['تفراوت', 'Tafraout'], ['أكدز', 'Agdz'], ['الزاك', 'Zag'], ['بوذنيب', 'Boudnib'],
+    ['سيدي إسماعيل', 'Sidi Ismail'], ['زومي', 'Zoumi'], ['بوفكران', 'Boufekrane'], ['أيت أورير', 'Ait Ourir'], ['تحناوت', 'Tahannaout'],
+    ['مولاي إدريس زرهون', 'Moulay Idriss Zerhoun']
   ];
   const CITIES_LATIN = {}; CITIES.forEach(([a, l]) => { CITIES_LATIN[a] = l; });
   const TONES = ['#FFE9DA', '#E8F5E9', '#E3F2FD', '#F3E5F5', '#FFF8E1', '#FCE4EC', '#E0F7FA', '#EDE7F6'];
@@ -704,6 +720,7 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
     $('adT').textContent = d.adT;
     $('adB').textContent = d.adB;
     $('footTxt').textContent = d.foot;
+    $('ownNote').textContent = d.ownNote;
     $('empty').innerHTML = '<b>🔎</b>' + esc(d.emptyT) + '<br>' + esc(d.emptyB);
     $('tabHome').textContent = d.tabHome;
     $('tabCats').textContent = d.tabCats;
@@ -1118,6 +1135,7 @@ body{background:radial-gradient(1000px 420px at 100% -8%,#FFE9D8 0,transparent 6
       <div class="ddesc" style="margin-bottom:10px"><b>${esc(d.earn1T)}</b><br>${esc(d.earn1B)}</div>
       <div class="ddesc" style="margin-bottom:10px"><b>${esc(d.earn2T)}</b><br>${esc(d.earn2B)}</div>
       <div class="ddesc" style="margin-bottom:10px"><b>${esc(d.earn3T)}</b><br>${esc(d.earn3B)}</div>
+      <p class="note" style="font-size:11.5px;margin-bottom:10px">${esc(d.ownerOnly)}</p>
       <p class="note" style="font-size:11.5px">${esc(d.earnNote)}</p>
       <div class="srow">
         <button class="wa" type="button" id="earnShare">📤</button>
