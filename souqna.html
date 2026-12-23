@@ -295,6 +295,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
   <div class="wrap">
     <span>© <span id="yr"></span> Souqna <span id="footTxt">· السوق المغربي للإعلانات المبوبة.</span></span>
     <p id="ownNote" style="flex-basis:100%;margin:0;font-size:11.5px;line-height:1.8;color:var(--dim)"></p>
+    <p id="disclaimer" style="flex-basis:100%;margin:0;font-size:11.5px;line-height:1.8;color:var(--dim);font-weight:700"></p>
     <div class="footlinks">
       <button type="button" data-info="faq" id="infoFaq">❓ أسئلة</button>
       <button type="button" data-info="safe" id="infoSafe">🛡️ الأمان</button>
@@ -455,6 +456,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       adT: '📢 مساحة إعلانية', adB: 'هنا تتدار إعلانات Google AdSense من بعد ما يتقبل الحساب (كتطلب 18+ — بالاسم ديال الوالد/ة).',
       foot: '· السوق المغربي للإعلانات المبوبة. النشر فابور للجميع 🇲🇦',
       ownNote: '👑 الربح (الإعلانات المميزة + AdSense + إعلانات المحلات) ديال صاحب التطبيق فقط — المستعملين كينشرو فابور وما كيربحوش.',
+      disclaimer: '⚠️ الموقع غير مسؤول عن أي معاملات مشبوهة أو نصب — كل معاملة كتكون بين البايع والشاري وكل واحد مسؤول على راسو.',
       ownerOnly: '👑 ملاحظة: الربح من الموقع كامل ديال صاحب التطبيق فقط. النشر والإعلان فابور لجميع المستعملين.',
       theme: 'الوضع الليلي', condLbl: 'الحالة', condAll: 'كل الحالات', condNew: 'جديد', condUsed: 'مستعمل',
       minP: 'أقل ثمن', maxP: 'أقصى ثمن', saveSearch: 'حفظ البحث', tSaved: '✅ تحفظ البحث', sellerAds: 'إعلانات البايع', sellerNone: 'بايع',
@@ -520,6 +522,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       adT: '📢 Espace publicitaire', adB: 'Emplacement Google AdSense (compte 18+ au nom du parent).',
       foot: '· Petites annonces au Maroc. Publication gratuite pour tous 🇲🇦',
       ownNote: '👑 Tous les revenus (annonces en avant + AdSense + annonces de commerces) reviennent uniquement au propriétaire de l\'application — les utilisateurs publient gratuitement.',
+      disclaimer: '⚠️ Le site n’est pas responsable des transactions suspectes ou des arnaques — chaque échange se fait entre acheteur et vendeur, chacun sous sa responsabilité.',
       ownerOnly: '👑 Note : tous les revenus du site reviennent uniquement au propriétaire de l\'application. La publication est gratuite pour tous.',
       theme: 'Mode sombre', condLbl: 'État', condAll: 'Tous les états', condNew: 'Neuf', condUsed: 'Occasion',
       minP: 'Prix min', maxP: 'Prix max', saveSearch: 'Enregistrer la recherche', tSaved: '✅ Recherche enregistrée', sellerAds: 'Annonces du vendeur', sellerNone: 'Vendeur',
@@ -585,6 +588,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       adT: '📢 Ad space', adB: 'Google AdSense slot (18+ account in a parent\'s name).',
       foot: '· Morocco classifieds. Free posting for everyone 🇲🇦',
       ownNote: '👑 All revenue (featured ads + AdSense + shop ads) belongs only to the app owner — users post for free and do not earn.',
+      disclaimer: '⚠️ The site is not responsible for suspicious transactions or scams — every deal is between buyer and seller, each at their own responsibility.',
       ownerOnly: '👑 Note: all site revenue belongs only to the app owner. Posting is free for every user.',
       theme: 'Dark mode', condLbl: 'Condition', condAll: 'Any condition', condNew: 'New', condUsed: 'Used',
       minP: 'Min price', maxP: 'Max price', saveSearch: 'Save search', tSaved: '✅ Search saved', sellerAds: 'Seller ads', sellerNone: 'Seller',
@@ -650,6 +654,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
       adT: '📢 Espacio publicitario', adB: 'Espacio de Google AdSense (cuenta 18+ a nombre del padre/madre).',
       foot: '· Anuncios clasificados en Marruecos. Publicar es gratis para todos 🇲🇦',
       ownNote: '👑 Todos los ingresos (anuncios destacados + AdSense + anuncios de tiendas) son solo del propietario de la aplicación — los usuarios publican gratis y no ganan.',
+      disclaimer: '⚠️ El sitio no se responsabiliza de transacciones sospechosas ni estafas — cada operación es entre comprador y vendedor, cada uno bajo su responsabilidad.',
       ownerOnly: '👑 Nota: todos los ingresos del sitio son solo del propietario de la aplicación. Publicar es gratis para todos.',
       theme: 'Modo oscuro', condLbl: 'Estado', condAll: 'Cualquier estado', condNew: 'Nuevo', condUsed: 'Usado',
       minP: 'Precio mín', maxP: 'Precio máx', saveSearch: 'Guardar búsqueda', tSaved: '✅ Búsqueda guardada', sellerAds: 'Anuncios del vendedor', sellerNone: 'Vendedor',
@@ -880,6 +885,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
     $('adB').textContent = d.adB;
     $('footTxt').textContent = d.foot;
     $('ownNote').textContent = d.ownNote;
+    $('disclaimer').textContent = d.disclaimer;
     $('empty').innerHTML = '<b>🔎</b>' + esc(d.emptyT) + '<br>' + esc(d.emptyB);
     $('tabHome').textContent = d.tabHome;
     $('tabCats').textContent = d.tabCats;
@@ -1536,7 +1542,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
     ar: {
     faq: `<b>❓ أسئلة متكررة</b><ul><li><b>واش النشر فابور؟</b> — إيه، زيد إعلانك فابور بلا حدود؛ غير «إعلان مميز» بـ20 درهم اختياري.</li><li><b>شحال من مدينة؟</b> — 159 مدينة مغربية + 74 مدينة عالمية، وتقدر تكتب أي مدينة أخرى.</li><li><b>كيفاش نتواصل مع البايع؟</b> — بزر واتساب وسط الإعلان، ولا رقم الهاتف إلا كان مكتوب.</li><li><b>فين كيتسجلو الإعلانات؟</b> — فالهاتف ديالك (بلا سيرفر)؛ استعمل «نسخة احتياطية» باش تحفظهم.</li><li><b>كيفاش نبيع؟</b> — زيد إعلان، تابع «طلبات على إعلاناتي»، وقبل الطلب.</li><li><b>واش خاصني حساب؟</b> — إيه، حساب بالهاتف وكلمة السر باش تنشر وتتبع الطلبات.</li></ul>`,
     safe: `<b>🛡️ نصائح الأمان</b><ul><li>تلاقى فبلاصة عامرة (قهوة، محطة...).</li><li>شوف السلعة بعينيك قبل ما تخلص.</li><li>ما تصيفطش فلوس مسبقاً لبائع ما شفتيهش.</li><li>ما تعطي حتى معلومة بنكية ولا كود SMS.</li><li>إلا شي إعلان مشبوه، ورك عليه 🚩 إبلاغ.</li></ul>`,
-    legal: `<b>📜 الشروط والخصوصية</b><ul><li>النشر فابور لجميع المستعملين، والربح كامل (إعلانات مميزة + AdSense + إعلانات المحلات) ديال صاحب التطبيق فقط.</li><li>ممنوع: السلع الممنوعة قانونياً، الإعلانات الكاذبة، المحتوى المسيء.</li><li>كل معاملة كتكون بين البايع والشاري، والموقع ما كيتدخلش فيها.</li><li>المعلومات (الحساب، الإعلانات، الصور) كتسجل فالهاتف ديالك فقط.</li><li>ما تدخّلش معلومات حساسة (بطاقة بنكية، كلمات سر...).</li></ul>`,
+    legal: `<b>📜 الشروط والخصوصية</b><ul><li>النشر فابور لجميع المستعملين، والربح كامل (إعلانات مميزة + AdSense + إعلانات المحلات) ديال صاحب التطبيق فقط.</li><li>ممنوع: السلع الممنوعة قانونياً، الإعلانات الكاذبة، المحتوى المسيء.</li><li>كل معاملة كتكون بين البايع والشاري، والموقع ما كيتدخلش فيها.</li><li>المعلومات (الحساب، الإعلانات، الصور) كتسجل فالهاتف ديالك فقط.</li><li>ما تدخّلش معلومات حساسة (بطاقة بنكية، كلمات سر...).</li></ul<li>⚠️ الموقع غير مسؤول عن أي معاملات مشبوهة أو نصب.</li></ul>`,
     about: `<b>ℹ️ على Souqna — سوقنا</b><ul><li>سوق مغربي شامل للإعلانات المبوبة: 22 قسم، 233 مدينة، 4 لغات.</li><li>كيخدم بلا إنترنت (PWA) وكتقدر تثبتو فالشاشة الرئيسية.</li><li>من إنجاز: أشرف الحسني أزامي — NOVA.</li></ul>`,
     feats: `<b>✅ كل المميزات</b><ul><li>🔎 بحث + فلترة بالمدينة، القسم، الثمن (أقل/أقصى)، الحالة (جديد/مستعمل) + ترتيب.</li><li>🔔 بحوث محفوظة + ♥ مفضلة + 👤 صفحة البايع.</li><li>🛒 طلبات + قبول/رفض + «تم البيع» + ⭐ تقييم البايع.</li><li>📷 صور المنتوجات (كتضغط أوتوماتيكياً) + 233 مدينة + مدينة حرة.</li><li>💬 واتساب + 📤 بارطاج (رابط الإعلان كيحمل البيانات ديالو).</li><li>🌙 وضع ليلي + 4 لغات (عربية/فرنسية/إنجليزية/إسبانية).</li><li>💾 نسخة احتياطية (نسخ/استرجاع) + 🚩 إبلاغ + 🛡️ الأمان + 📜 الشروط.</li><li>📲 PWA قابل للتثبيت + كيخدم أوفلاين.</li></ul>`
 
@@ -1544,7 +1550,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
     fr: {
     faq: `<b>❓ FAQ</b><ul><li><b>Publier est gratuit ?</b> — Oui, pour tous ; seule la mise en avant coûte 20 DH.</li><li><b>Combien de villes ?</b> — 159 villes marocaines + 74 villes mondiales, et vous pouvez écrire une autre ville.</li><li><b>Comment contacter le vendeur ?</b> — Bouton WhatsApp dans l'annonce ou son numéro.</li><li><b>Où sont stockées les annonces ?</b> — Sur votre téléphone (sans serveur) ; utilisez « Sauvegarde ».</li><li><b>Il faut un compte ?</b> — Oui, pour publier et suivre les commandes.</li></ul>`,
     safe: `<b>🛡️ Sécurité</b><ul><li>Rencontrez-vous dans un lieu public.</li><li>Vérifiez l'article avant de payer.</li><li>N'envoyez jamais d'argent à l'avance à un inconnu.</li><li>Ne donnez jamais de données bancaires ni de code SMS.</li><li>Annonce suspecte ? Utilisez 🚩 Signaler.</li></ul>`,
-    legal: `<b>📜 Conditions & confidentialité</b><ul><li>Publication gratuite pour tous ; tous les revenus (mise en avant + AdSense + boutiques) reviennent uniquement au propriétaire de l'app.</li><li>Interdit : articles illégaux, fausses annonces, contenus offensants.</li><li>La transaction se fait entre acheteur et vendeur ; le site n'y participe pas.</li><li>Vos données (compte, annonces, photos) restent sur votre téléphone.</li><li>N'entrez pas de données sensibles (carte bancaire, mots de passe...).</li></ul>`,
+    legal: `<b>📜 Conditions & confidentialité</b><ul><li>Publication gratuite pour tous ; tous les revenus (mise en avant + AdSense + boutiques) reviennent uniquement au propriétaire de l'app.</li><li>Interdit : articles illégaux, fausses annonces, contenus offensants.</li><li>La transaction se fait entre acheteur et vendeur ; le site n'y participe pas.</li><li>Vos données (compte, annonces, photos) restent sur votre téléphone.</li><li>N'entrez pas de données sensibles (carte bancaire, mots de passe...).</li></ul<li>⚠️ Le site n’est pas responsable des transactions suspectes ou des arnaques.</li></ul>`,
     about: `<b>ℹ️ À propos de Souqna</b><ul><li>Marketplace marocaine : 22 catégories, 233 villes, 4 langues.</li><li>Fonctionne hors ligne (PWA) et s'installe sur l'écran d'accueil.</li><li>Par Achraf El hassani Azami — NOVA.</li></ul>`,
     feats: `<b>✅ Toutes les fonctions</b><ul><li>🔎 Recherche + filtres ville, catégorie, prix min/max, état (neuf/occasion) + tri.</li><li>🔔 Recherches enregistrées + ♥ favoris + 👤 page vendeur.</li><li>🛒 Commandes + accepter/refuser + « Vendu » + ⭐ note du vendeur.</li><li>📷 Photos compressées automatiquement + 233 villes + ville libre.</li><li>💬 WhatsApp + 📤 partage (le lien contient l'annonce).</li><li>🌙 Mode sombre + 4 langues.</li><li>💾 Sauvegarde/restauration + 🚩 signalement + 🛡️ sécurité + 📜 conditions.</li><li>📲 PWA installable et hors ligne.</li></ul>`
 
@@ -1552,7 +1558,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
     en: {
     faq: `<b>❓ FAQ</b><ul><li><b>Is posting free?</b> — Yes, for everyone; only featuring costs 20 DH.</li><li><b>How many cities?</b> — 159 Moroccan + 74 world cities, and you can type another city.</li><li><b>How to contact the seller?</b> — WhatsApp button in the ad or their phone number.</li><li><b>Where are ads stored?</b> — On your phone (no server); use “Backup”.</li><li><b>Do I need an account?</b> — Yes, to post and follow orders.</li></ul>`,
     safe: `<b>🛡️ Safety</b><ul><li>Meet in a public place.</li><li>Check the item before paying.</li><li>Never send money in advance to a stranger.</li><li>Never share bank details or SMS codes.</li><li>Suspicious ad? Use 🚩 Report.</li></ul>`,
-    legal: `<b>📜 Terms & privacy</b><ul><li>Posting is free for everyone; all revenue (featured ads + AdSense + shops) belongs only to the app owner.</li><li>Forbidden: illegal goods, fake ads, offensive content.</li><li>Deals are between buyer and seller; the site is not involved.</li><li>Your data (account, ads, photos) stays on your phone.</li><li>Do not enter sensitive data (bank card, passwords...).</li></ul>`,
+    legal: `<b>📜 Terms & privacy</b><ul><li>Posting is free for everyone; all revenue (featured ads + AdSense + shops) belongs only to the app owner.</li><li>Forbidden: illegal goods, fake ads, offensive content.</li><li>Deals are between buyer and seller; the site is not involved.</li><li>Your data (account, ads, photos) stays on your phone.</li><li>Do not enter sensitive data (bank card, passwords...).</li></ul<li>⚠️ The site is not responsible for suspicious transactions or scams.</li></ul>`,
     about: `<b>ℹ️ About Souqna</b><ul><li>Moroccan classifieds marketplace: 22 categories, 233 cities, 4 languages.</li><li>Works offline (PWA) and installs to your home screen.</li><li>By Achraf El hassani Azami — NOVA.</li></ul>`,
     feats: `<b>✅ All features</b><ul><li>🔎 Search + filters: city, category, min/max price, condition (new/used) + sorting.</li><li>🔔 Saved searches + ♥ favorites + 👤 seller page.</li><li>🛒 Orders + accept/refuse + “Sold” + ⭐ seller rating.</li><li>📷 Auto-compressed photos + 233 cities + custom city.</li><li>💬 WhatsApp + 📤 share (link carries the ad data).</li><li>🌙 Dark mode + 4 languages.</li><li>💾 Backup/restore + 🚩 report + 🛡️ safety + 📜 terms.</li><li>📲 Installable PWA, works offline.</li></ul>`
 
@@ -1560,7 +1566,7 @@ textarea#bkText{width:100%;min-height:130px;border:1.5px solid var(--line);borde
     es: {
     faq: `<b>❓ Preguntas frecuentes</b><ul><li><b>¿Publicar es gratis?</b> — Sí, para todos; solo destacar cuesta 20 DH.</li><li><b>¿Cuántas ciudades?</b> — 159 marroquíes + 74 mundiales, y puedes escribir otra.</li><li><b>¿Cómo contacto al vendedor?</b> — Botón de WhatsApp en el anuncio o su número.</li><li><b>¿Dónde se guardan los anuncios?</b> — En tu teléfono (sin servidor); usa «Copia de seguridad».</li><li><b>¿Necesito cuenta?</b> — Sí, para publicar y seguir pedidos.</li></ul>`,
     safe: `<b>🛡️ Seguridad</b><ul><li>Quedad en un lugar público.</li><li>Mira el artículo antes de pagar.</li><li>Nunca envíes dinero por adelantado a un desconocido.</li><li>No compartas datos bancarios ni códigos SMS.</li><li>¿Anuncio sospechoso? Usa 🚩 Reportar.</li></ul>`,
-    legal: `<b>📜 Términos y privacidad</b><ul><li>Publicar es gratis para todos; todos los ingresos (destacados + AdSense + tiendas) son solo del propietario de la app.</li><li>Prohibido: artículos ilegales, anuncios falsos, contenido ofensivo.</li><li>La operación es entre comprador y vendedor; el sitio no participa.</li><li>Tus datos (cuenta, anuncios, fotos) quedan en tu teléfono.</li><li>No introduzcas datos sensibles (tarjeta, contraseñas...).</li></ul>`,
+    legal: `<b>📜 Términos y privacidad</b><ul><li>Publicar es gratis para todos; todos los ingresos (destacados + AdSense + tiendas) son solo del propietario de la app.</li><li>Prohibido: artículos ilegales, anuncios falsos, contenido ofensivo.</li><li>La operación es entre comprador y vendedor; el sitio no participa.</li><li>Tus datos (cuenta, anuncios, fotos) quedan en tu teléfono.</li><li>No introduzcas datos sensibles (tarjeta, contraseñas...).</li></ul<li>⚠️ El sitio no se responsabiliza de transacciones sospechosas ni estafas.</li></ul>`,
     about: `<b>ℹ️ Sobre Souqna</b><ul><li>Marketplace marroquí: 22 categorías, 233 ciudades, 4 idiomas.</li><li>Funciona sin conexión (PWA) y se instala en la pantalla de inicio.</li><li>Por Achraf El hassani Azami — NOVA.</li></ul>`,
     feats: `<b>✅ Todas las funciones</b><ul><li>🔎 Búsqueda + filtros: ciudad, categoría, precio mín/máx, estado (nuevo/usado) + orden.</li><li>🔔 Búsquedas guardadas + ♥ favoritos + 👤 página del vendedor.</li><li>🛒 Pedidos + aceptar/rechazar + «Vendido» + ⭐ valoración del vendedor.</li><li>📷 Fotos comprimidas + 233 ciudades + ciudad libre.</li><li>💬 WhatsApp + 📤 compartir (el enlace lleva los datos del anuncio).</li><li>🌙 Modo oscuro + 4 idiomas.</li><li>💾 Copia/restaurar + 🚩 reportar + 🛡️ seguridad + 📜 términos.</li><li>📲 PWA instalable y sin conexión.</li></ul>`
 
