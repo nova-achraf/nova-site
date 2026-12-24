@@ -1,4 +1,4 @@
-const CACHE = 'souqna-v7';
+const CACHE = 'souqna-v8';
 const CORE = ['./souqna.html', './souqna-logo.webp', './souqna-icon-192.png', './souqna-icon-512.png', './souqna-manifest.json'];
 self.addEventListener('install', e => {
   e.waitUntil(
