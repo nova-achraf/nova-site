@@ -810,6 +810,26 @@ let convs={},curConv='main';
 function loadConvs(){try{convs=JSON.parse(localStorage.getItem('azami_convs')||'{}')}catch(e){convs={}}}
 function saveConvs(){try{localStorage.setItem('azami_convs',JSON.stringify(convs))}catch(e){}}
 loadConvs();
+/* تنقية المحادثات القديمة: الأخطاء ديال «API key» بقاو مسجّلين من نسخة قديمة — كنحيّدوهم */
+var OLD_ERR=/API key not valid|تحقق من المفتاح|المفتاح تحفظ|المفتاح ماشي صحيح|مفتاح API/i;
+function cleanOldErrors(){
+  var changed=false,list=Object.keys(convs);
+  for(var i=0;i<list.length;i++){
+    var c=convs[list[i]];if(!c)continue;
+    if(c.msgs&&c.msgs.length){
+      var b=c.msgs.length;
+      c.msgs=c.msgs.filter(function(m){return !(m&&m.r==='ai'&&OLD_ERR.test(m.t||''))});
+      if(c.msgs.length!==b)changed=true;
+    }
+    if(c.hist&&c.hist.length){
+      var hb=c.hist.length;
+      c.hist=c.hist.filter(function(h){var t=(h.parts||[]).map(function(p){return p.text||''}).join(' ');return !OLD_ERR.test(t)});
+      if(c.hist.length!==hb)changed=true;
+    }
+  }
+  if(changed)saveConvs();
+}
+cleanOldErrors();
 if(!convs[curConv])convs[curConv]={title:'المحادثة الرئيسية',msgs:[],hist:[]};
 function renderConvList(){
   var el=document.getElementById('convList');el.innerHTML='';
